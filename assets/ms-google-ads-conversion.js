@@ -1,5 +1,7 @@
 // Mensagem Studio: Google Ads conversion for WhatsApp contact clicks.
 (() => {
+  if (window.__MS_GOOGLE_ADS_CONVERSION__) return;
+  window.__MS_GOOGLE_ADS_CONVERSION__ = true;
   const googleAdsId = 'AW-18543181277';
   const conversionId = 'AW-18543181277/y2G4CJ36v7odEN37iYpF';
 
