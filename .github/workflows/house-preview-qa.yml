@@ -77,7 +77,9 @@ jobs:
               await p.goto(site+'/landing-pages/',{waitUntil:'domcontentloaded'});
               const prices=(await p.locator('.price-card .price').allTextContents()).map(s=>s.replace(/\s+/g,' ').trim());
               assert.deepEqual(prices,['A partir de R$ 200','A partir de R$ 300']);
-              assert.equal(await p.locator('.lp-demo-dialog').count()>0||await p.getByRole('button',{name:/janela/i}).count()>0,true);
+              assert.equal(await p.locator('button[data-demo-open]').count(),3);
+              await p.locator('button[data-demo-open]').first().click();
+              assert.equal(await p.locator('#inline-demo-window').evaluate(d=>d.open),true);
               console.log('Landing-page prices and interactive demo controls',prices);
             }finally{await b.close();}
           }
