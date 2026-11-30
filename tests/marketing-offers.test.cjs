@@ -53,12 +53,16 @@ test('catalog prices match the displayed offers and cart', () => {
   assert.match(web, /cart=cart\.filter\(/);
   assert.match(web, /p:current\[2\]/);
 });
-test('new web packages use starting prices without a discount or client editor', () => {
+test('web packages show the confirmed previous prices and retain the current starting prices', () => {
   for (const file of ['landing-pages/index.html', 'servicos/sites-html/index.html']) {
-    assert.doesNotMatch(read(file), /<s class="original-price">/);
+    const html = read(file);
+    assert.match(html, /DE: R\$ 600,00<\/s><span class="discount-price">POR: A partir de R\$ 200,00/);
+    assert.match(html, /DE: R\$ 900,00<\/s><span class="discount-price">POR: A partir de R\$ 300,00/);
+    if (file.includes('sites-html')) assert.match(html, /DE: R\$ 1\.500,00<\/s><span class="discount-price">POR: A partir de R\$ 500,00/);
     assert.doesNotMatch(read(file), /Editor independente|até 3 seções/);
     assert.match(read(file), /Landing Page Básica \(1 página\)/);
   }
+  assert.match(web, /const WEB_DE=/);
 });
 test('landing page and video keep working contact links and price styles', () => {
   for (const p of ['video-ia/index.html', 'landing-pages/index.html']) {
