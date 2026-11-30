@@ -1,0 +1,56 @@
+name: Stage preview catalog privately
+on:
+  push:
+    branches: [sync-preview-oficial-20261130]
+    paths: ['.github/workflows/stage-preview-catalogo-20261130.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/sync-preview-oficial-20261130'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ae4d570a6a10ca2bb679ac47599bd84323d24367
+      - name: Stage only the preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          git switch -c preview-catalogo-revisado-20261130
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root=Path('wix-preview')
+          assert (root/'index.html').is_file()
+          assert 'ms-casa-independent-preview' not in (root/'index.html').read_text()
+          script=re.compile(r'<script\b[^>]*>.*?</script\s*>',re.I|re.S)
+          track=('tracker.metricool.com/resources/be.js','ms-google-ads-conversion.js','googletagmanager.com/gtag/js','googletagmanager.com/gtm.js')
+          for p in root.rglob('*.html'):
+              s=p.read_bytes().decode('utf-8'); t=script.sub(lambda m:'' if any(k in m.group(0) for k in track) else m.group(0),s)
+              if t!=s:p.write_bytes(t.encode('utf-8'))
+          p=root/'servicos'/'index.html'
+          s=p.read_text()
+          def once(old,new):
+              global s
+              assert s.count(old)==1,old
+              s=s.replace(old,new,1)
+          once("['Web / HTML','Landing Page Básica (1 página)',200],['Web / HTML','Criação de sites',300],","['Web / HTML','Landing Page Básica (1 página)',200],['Web / HTML','Criação de sites',300],['Web / HTML','Site completo + domínio e hospedagem',500,'Escopo, extensão do domínio, período de hospedagem e condições de renovação definidos no orçamento.'],")
+          once("const SERVICE_DETAILS={","const SERVICE_DETAILS={\n'Site completo + domínio e hospedagem':['Precisa de um site com endereço próprio, pronto para publicar.','A Mensagem Studio desenvolve o site e configura o domínio e a hospedagem conforme o escopo.','A proposta especifica as páginas, os recursos, a extensão do domínio, o período de hospedagem e as condições de renovação.'],")
+          once('function priceHTML(s){',"const MOTION_DE={'Animação de logotipo':250,'Motion + VFX':350,'Pack 4 Vídeos':800};function priceHTML(s){if(Object.hasOwn(MOTION_DE,s[1]))return '<s>DE: '+brl(MOTION_DE[s[1]])+'</s><span class=\"promo\">POR: '+starting(s[2])+'</span><span class=\"offer\">50% de desconto</span>'; ")
+          assert all(x in s for x in ("'Animação de logotipo',125","'Motion + VFX',175","'Pack 4 Vídeos',400","'Vídeo IA Start (5–8 segundos)',100","'Vídeo com IA (15 segundos ou mais)',150"))
+          p.write_text(s)
+          p=root/'servicos'/'react-bits-rubber-segment'/'rubber-segment-services.css'
+          s=p.read_text()
+          for old,new in (('#54e3ae','#ffe66b'),('#35d39a','#ffda27'),('#060a0cdb','#0c1b36f5')):
+              assert old in s
+              s=s.replace(old,new)
+          p.write_text(s)
+          PY
+          git add -A -- wix-preview/
+          test -n "$(git diff --cached --name-only)"
+          test -z "$(git diff --cached --name-only | grep -v '^wix-preview/' || true)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preview: marca, preços Motion e novo pacote de site'
+          git push origin HEAD:refs/heads/preview-catalogo-revisado-20261130
