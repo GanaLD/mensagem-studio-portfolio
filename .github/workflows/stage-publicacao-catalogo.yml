@@ -8,51 +8,62 @@ permissions:
 jobs:
   stage:
     runs-on: ubuntu-latest
-    env:
-      BASE_SHA: f6d980056db83db532bac72e9e4f113397409398
-      VERIFIED_PUBLISHED_SHA: dde8bb9b16652d71c4b66e90eb7ba25df97df894
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Prepare the authorized changes only
+      - name: Stage Portuguese-only labels
         shell: bash
         run: |
           set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          paths=(servicos/index.html servicos/sites-html/index.html landing-pages/index.html)
-          if [[ "$VERIFIED_PUBLISHED_SHA" != 'not-yet-published' ]]; then
-            test "$(git rev-parse HEAD)" = "$VERIFIED_PUBLISHED_SHA"
-            backup=BACKUP-OFICIAL-MENSAGEMSTUDIO-SITE-2026-11-30-DE-POR-SITES
-            test -z "$(git ls-remote origin "refs/heads/$backup")"
-            git push origin "HEAD:refs/heads/$backup"
-            git fetch origin "refs/heads/$backup"
-            test "$(git rev-parse FETCH_HEAD)" = "$VERIFIED_PUBLISHED_SHA"
-            git switch -c sync-preview-de-por-sites-20261130 FETCH_HEAD
-            python3 - <<'PY'
+          test "$(git rev-parse HEAD)" = 1ea5c49b267a24745151c9ed7d5a138a8a7533d0
+          git switch -c padroniza-de-por-ptbr-20261130
+          python3 - <<'PY'
           from pathlib import Path
           import re
-          paths=('servicos/index.html','servicos/sites-html/index.html','landing-pages/index.html')
-          markers=('tracker.metricool.com/resources/be.js','ms-google-ads-conversion.js','googletagmanager.com/gtag/js','googletagmanager.com/gtm.js')
-          for path in paths:
-              s=Path(path).read_text()
-              if path.endswith('.html'):
-                  s=re.sub(r'<meta name="robots" content="[^"]*">','<meta name="robots" content="noindex,follow">',s,count=1,flags=re.I)
-                  if 'name="robots"' not in s.lower():
-                      s=re.sub(r'<head>','<head><meta name="robots" content="noindex,follow">',s,count=1,flags=re.I)
-                  s=re.sub(r'<head>','<head><meta name="ms-backup-source" content="production-mirror">',s,count=1,flags=re.I)
-                  for src in ('./','../','../../'):
-                      s=s.replace(src+'wix-preview/global-ui.js',src+'global-ui.js')
-                  s=s.replace('src="/global-ui.js','src="/wix-preview/global-ui.js').replace("src='/global-ui.js","src='/wix-preview/global-ui.js")
-                  s=re.sub(r'<script\b[^>]*>.*?</script\s*>',lambda m:'' if any(k in m[0] for k in markers) else m[0],s,flags=re.I|re.S)
-                  assert 'noindex,follow' in s and not any(k in s for k in markers)
-              Path('wix-preview',path).write_text(s)
+          pages={'servicos/index.html':15,'servicos/sites-html/index.html':3,'landing-pages/index.html':2,'servicos/motion-design-vfx/index.html':3,'servicos/identidade-visual-branding/index.html':2,'servicos/modelagem-3d-produto/index.html':3}
+          pat=re.compile(r'(<s(?:\s[^>]*)?>)(?:DE:\s*)?R\$[\s\u00a0]+([\d.]+,\d{2})(</s>)(<(?:span|strong)(?:\s[^>]*)?>)(?:POR:\s*)?(A partir de\s+)?R\$[\s\u00a0]+([\d.]+,\d{2})(</(?:span|strong)>)')
+          def convert(m):
+              start='a partir de ' if m[5] else ''
+              return f'{m[1]}De: R$\u00a0{m[2]}{m[3]}{m[4]}Por: {start}R$\u00a0{m[6]}{m[7]}'
+          def once(s,a,b):
+              assert s.count(a)==1,a
+              return s.replace(a,b,1)
+          for file,count in pages.items():
+              p=Path(file);s=p.read_text();t,n=pat.subn(convert,s)
+              assert n==count,(file,n,count)
+              if file=='servicos/index.html':
+                  start=t.index('function priceHTML(s){');end=t.index('function renderFilters()',start)
+                  assert start<end and 's[2]*2' in t[start:end]
+                  t=t[:start]+'''function promoPair(previous,current,exact=false){return '<s>De: '+brl(previous)+'</s><span class="promo">Por: '+(exact?'':'a partir de ')+brl(current)+'</span>'}
+          function priceHTML(s){if(s[0]==='Web / HTML'&&Object.hasOwn(WEB_DE,s[1]))return promoPair(WEB_DE[s[1]],s[2]);if(Object.hasOwn(MOTION_DE,s[1]))return promoPair(MOTION_DE[s[1]],s[2])+'<span class="offer">50% de desconto</span>';if(s[0]==='E-commerce')return promoPair(s[2]*2,s[2],true)+'<span class="offer">Oferta E-commerce</span>';const reference=PROMO_REFERENCE[s[1]];return reference?promoPair(reference,s[2])+'<span class="offer">Condição de lançamento</span>':starting(s[2])}
+          '''+t[end:]
+              def amounts(x): return re.findall(r'R\$[ \u00a0]([\d.,]+)',x)
+              assert amounts(s)==amounts(t),file
+              p.write_text(t)
+          p=Path('tests/marketing-offers.test.cjs');s=p.read_text()
+          for de,por in (('600','200'),('900','300'),(r'1\.500','500')):
+              s=once(s,fr'DE: R\$ {de},00<\/s><span class="discount-price">POR: A partir de R\$ {por},00',fr'De: R\$\u00a0{de},00<\/s><span class="discount-price">Por: a partir de R\$\u00a0{por},00')
+          s+=r'''
+          test('promotional labels use Brazilian Portuguese and preserve the starting-price qualifiers', () => {
+            const files = ['servicos/index.html', 'landing-pages/index.html', 'servicos/sites-html/index.html', 'servicos/motion-design-vfx/index.html', 'servicos/identidade-visual-branding/index.html', 'servicos/modelagem-3d-produto/index.html'];
+            for (const file of files) {
+              const html = read(file);
+              const pairs = [...html.matchAll(/<s(?:\s[^>]*)?>De: R\$\u00a0[\d.]+,\d{2}<\/s><(?:span|strong)(?:\s[^>]*)?>Por: (?:a partir de )?R\$\u00a0[\d.]+,\d{2}/g)];
+              assert.ok(pairs.length >= 2, 'Missing localized price pairs in ' + file);
+              assert.doesNotMatch(html, />(?:DE|POR): R\$/);
+            }
+            assert.match(web, /promoPair\(s\[2\]\*2,s\[2\],true\)/);
+            assert.doesNotMatch(read('video-ia/index.html'), /<s[^>]*>De: R\$/);
+          });
+          '''
+          p.write_text(s)
           PY
-            git add -- "${paths[@]/#/wix-preview/}"
-            test -n "$(git diff --cached --name-only)"
-            test -z "$(git diff --cached --name-only | grep -Ev '^wix-preview/(servicos|landing-pages)/' || true)"
-            git commit -m 'Sincroniza o catálogo do backup oficial publicado com o preview'
-            git push origin HEAD:refs/heads/sync-preview-de-por-sites-20261130
-            exit 0
-          fi
+          node --test tests/marketing-offers.test.cjs
+          git add -- servicos/index.html servicos/sites-html/index.html landing-pages/index.html servicos/motion-design-vfx/index.html servicos/identidade-visual-branding/index.html servicos/modelagem-3d-produto/index.html tests/marketing-offers.test.cjs
+          test "$(git diff --cached --name-only | wc -l)" = 7
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Padroniza os rótulos De e Por em português brasileiro'
+          git push origin HEAD:refs/heads/padroniza-de-por-ptbr-20261130
