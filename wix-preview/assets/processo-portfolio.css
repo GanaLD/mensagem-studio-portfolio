@@ -1,4 +1,4 @@
-#processo-criativo{width:min(1320px,100%);margin:28px auto 72px;padding:0 var(--pad);scroll-margin-top:85px;color:var(--fg)}
+#processo-criativo{position:relative;z-index:2;width:min(1320px,100%);margin:28px auto 72px;padding:0 var(--pad);scroll-margin-top:85px;color:var(--fg)}
 #processo-criativo .ms-processo-heading{max-width:69ch;margin:0 0 24px}
 #processo-criativo .ms-processo-kicker{display:block;color:#ffda27;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
 #processo-criativo h2{font-size:clamp(35px,7vw,82px);line-height:.94;letter-spacing:-.055em;margin:.14em 0 .2em}
