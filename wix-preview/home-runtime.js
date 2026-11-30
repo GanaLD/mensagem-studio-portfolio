@@ -4,7 +4,6 @@ const WHATSAPP_URL='https://wa.me/5541999999937?text=Ol%C3%A1%21%20Vim%20pelo%20
 const INSTAGRAM_URL='https://www.instagram.com/mensagem_studio/';
 const BEHANCE_URL='https://www.behance.net/gabrieldesigner42';
 const LINKEDIN_URL='https://www.linkedin.com/in/gabriel-slompo-136531286/';
-const MAGO_YT='G_2jdXfXxiI';
 const DERMACAST_YT='XVL_ToV0-uY';
 const MOTORS_VANS_INSTITUTIONAL='https://video.wixstatic.com/video/ef8a3a_cb8012857e1149e08ee02383f47e2fa3/file';
 const MOTORS_VANS_INSTITUTIONAL_POSTER='https://static.wixstatic.com/media/ef8a3a_cb8012857e1149e08ee02383f47e2fa3f000.jpg/v1/fill/w_1900,h_1080,al_c/ef8a3a_cb8012857e1149e08ee02383f47e2fa3f000.jpg';
@@ -61,16 +60,16 @@ function addStyles(){
   @keyframes ms3dFloorGlow{0%,100%{opacity:.62;transform:translateX(-50%) rotateX(78deg) scale(.94)}50%{opacity:1;transform:translateX(-50%) rotateX(78deg) scale(1.04)}}
   @keyframes msHeroLabelPulse{0%,100%{opacity:.66;filter:brightness(.9)}50%{opacity:1;filter:brightness(1.34)}}
   @keyframes msMeterSpark{0%,100%{transform:scale(.7);opacity:.52}50%{transform:scale(1.2);opacity:1}}
-  #motion .wrap{width:100%;max-width:none;padding-left:0;padding-right:0}
-  #motion .section-head{width:min(1600px,100%);margin-left:auto;margin-right:auto;padding-left:var(--pad);padding-right:var(--pad)}
-  #motion .section-head h2{max-width:12ch}
-  #motion .stage{position:relative;display:block;width:100vw;min-height:clamp(300px,56.25vw,900px);border-left:0;border-right:0;background:#020302;backdrop-filter:none;overflow:hidden}
-  #motion .stage-side{position:absolute;z-index:8;left:var(--pad);top:18px;display:flex;flex-direction:row;gap:8px;padding:0;border:0;background:transparent}
-  #motion .stage-side button{flex:0 0 auto;background:rgba(6,7,5,.68);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);padding:11px 14px}
-  #motion .stage-main{width:100%;height:clamp(300px,56.25vw,900px);min-height:0;display:block;background:#000}
-  #motion .stage-main iframe{display:block;width:100%;height:100%;min-height:0;border:0;background:#000}
-  #motion .stage-main #motionInstitutionalVideo{display:none;width:100%;height:100%;min-height:0;object-fit:contain;background:#000}
-  #motion .stage-note{z-index:8;right:var(--pad);bottom:18px}
+  #motion-videos .wrap{width:100%;max-width:none;padding-left:0;padding-right:0}
+  #motion-videos .section-head{width:min(1600px,100%);margin-left:auto;margin-right:auto;padding-left:var(--pad);padding-right:var(--pad)}
+  #motion-videos .section-head h2{max-width:12ch}
+  #motion-videos .stage{position:relative;display:block;width:100vw;min-height:clamp(300px,56.25vw,900px);border-left:0;border-right:0;background:#020302;backdrop-filter:none;overflow:hidden}
+  #motion-videos .stage-side{position:absolute;z-index:8;left:var(--pad);top:18px;display:flex;flex-direction:row;gap:8px;padding:0;border:0;background:transparent}
+  #motion-videos .stage-side button{flex:0 0 auto;background:rgba(6,7,5,.68);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);padding:11px 14px}
+  #motion-videos .stage-main{width:100%;height:clamp(300px,56.25vw,900px);min-height:0;display:block;background:#000}
+  #motion-videos .stage-main iframe{display:block;width:100%;height:100%;min-height:0;border:0;background:#000}
+  #motion-videos .stage-main #motionInstitutionalVideo{display:none;width:100%;height:100%;min-height:0;object-fit:contain;background:#000}
+  #motion-videos .stage-note{z-index:8;right:var(--pad);bottom:18px}
   #brief .brief-card{min-height:100%;padding:34px}
   #brief .step{grid-template-columns:54px 1fr;padding:20px 0}
   #brief .step p{max-width:58ch}
@@ -106,7 +105,7 @@ function addStyles(){
   #msHomeWhatsapp{width:58px!important;height:58px!important;min-height:58px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#ffda27!important;color:#fff!important;border:1px solid rgba(255,255,255,.34)!important;box-shadow:0 14px 42px rgba(0,0,0,.38),0 0 28px rgba(255,218,39,.24)!important;font-size:0!important}
   #msHomeWhatsapp i{display:none!important}#msHomeWhatsapp svg{width:30px;height:30px;display:block;fill:currentColor}
   @media(max-width:1024px){.ms3d-shell{min-height:570px;perspective:1450px}.ms3d-stage{height:410px}.ms3d-card{width:181px;height:240px;margin-left:-90.5px;margin-top:-120px}.ms3d-inner{padding:17px}.ms3d-edge{width:52px;height:52px}.brief-grid{grid-template-columns:1fr!important}}
-  @media(max-width:760px){.ms3d-shell{min-height:520px;perspective:none}.ms3d-shell:after{background:linear-gradient(90deg,#070806 0,transparent 4%,transparent 96%,#070806 100%)}.ms3d-stage{height:370px;transform-style:flat;overflow:visible}.ms3d-deck{transform-style:flat!important;transform:none!important}.ms3d-card{width:min(72vw,250px);height:300px;margin-left:calc(min(72vw,250px)/-2);margin-top:-150px;border-radius:21px;transform-style:flat!important;backface-visibility:visible!important}.ms3d-card.is-mobile-active{visibility:visible!important}.ms3d-inner{padding:18px;transform:none}.ms3d-copy{margin-top:26px;gap:9px}.ms3d-copy h3{font-size:27px;max-width:11ch}.ms3d-copy p{font-size:11px;line-height:1.42}.ms3d-foot{padding-top:12px;font-size:8px}.ms3d-edge{width:44px;height:44px;font-size:24px}.ms3d-edge.prev{left:8px}.ms3d-edge.next{right:8px}.ms3d-meta{bottom:4px;font-size:8px}.video-scroll-label{left:16px!important;right:16px;bottom:38px!important;font-size:10.5px!important;line-height:1.35}.video-scroll-meter{left:16px!important;right:16px!important}.ms-brief-action{min-height:72px;padding:0 18px}.ms-footer-links{display:grid;grid-template-columns:1fr 1fr}.ms-footer-link{width:100%}.ms-footer-meta{flex-direction:column}.stage-side{max-width:calc(100vw - 32px);overflow:auto}#motion .stage-side{left:16px;right:16px}#motion .stage-note{right:16px}#msHomeWhatsapp{width:54px!important;height:54px!important;min-height:54px!important;right:16px!important;bottom:16px!important}}
+  @media(max-width:760px){.ms3d-shell{min-height:520px;perspective:none}.ms3d-shell:after{background:linear-gradient(90deg,#070806 0,transparent 4%,transparent 96%,#070806 100%)}.ms3d-stage{height:370px;transform-style:flat;overflow:visible}.ms3d-deck{transform-style:flat!important;transform:none!important}.ms3d-card{width:min(72vw,250px);height:300px;margin-left:calc(min(72vw,250px)/-2);margin-top:-150px;border-radius:21px;transform-style:flat!important;backface-visibility:visible!important}.ms3d-card.is-mobile-active{visibility:visible!important}.ms3d-inner{padding:18px;transform:none}.ms3d-copy{margin-top:26px;gap:9px}.ms3d-copy h3{font-size:27px;max-width:11ch}.ms3d-copy p{font-size:11px;line-height:1.42}.ms3d-foot{padding-top:12px;font-size:8px}.ms3d-edge{width:44px;height:44px;font-size:24px}.ms3d-edge.prev{left:8px}.ms3d-edge.next{right:8px}.ms3d-meta{bottom:4px;font-size:8px}.video-scroll-label{left:16px!important;right:16px;bottom:38px!important;font-size:10.5px!important;line-height:1.35}.video-scroll-meter{left:16px!important;right:16px!important}.ms-brief-action{min-height:72px;padding:0 18px}.ms-footer-links{display:grid;grid-template-columns:1fr 1fr}.ms-footer-link{width:100%}.ms-footer-meta{flex-direction:column}.stage-side{max-width:calc(100vw - 32px);overflow:auto}#motion-videos .stage-side{left:16px;right:16px}#motion-videos .stage-note{right:16px}#msHomeWhatsapp{width:54px!important;height:54px!important;min-height:54px!important;right:16px!important;bottom:16px!important}}
   /* MOBILE SERVICES: native horizontal rail. Keeps the content visible even if the 3D carousel engine is unavailable. */
   @media(max-width:760px){
     .ms3d-shell{min-height:0!important;width:100%!important;margin-left:0!important;display:block!important;overflow:visible!important;perspective:none!important;touch-action:auto!important}
@@ -195,9 +194,7 @@ function upgradeServices(){
 
 function ytSrc(id,autoplay=false){return `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&enablejsapi=1&playsinline=1&mute=1${autoplay?'&autoplay=1':''}`}
 function upgradeMotion(){
-  const section=document.querySelector('#motion'),frame=document.querySelector('#ytFrame'),tabs=document.querySelector('#ytTabs');if(!section||!frame)return;
-  const h2=section.querySelector('.section-head h2');if(h2)h2.textContent='ASSISTA AO PROCESSO CRIATIVO';
-  const p=section.querySelector('.section-head p');if(p)p.textContent='Acompanhe o processo criativo em edição, composição e direção visual — da construção da imagem ao resultado final.';
+  const section=document.querySelector('#motion-videos'),frame=document.querySelector('#ytFrame'),tabs=document.querySelector('#ytTabs');if(!section||!frame)return;
 
   const target=frame.closest('.stage-main');
   let institutional=target?.querySelector('#motionInstitutionalVideo');
@@ -240,9 +237,7 @@ function upgradeMotion(){
 
   if(tabs){
     const dermacast=tabs.querySelector('button[data-yt="'+DERMACAST_YT+'"]');
-    const mago=tabs.querySelector('button[data-yt="'+MAGO_YT+'"]');
     if(dermacast)dermacast.textContent='DERMACAST';
-    if(mago)mago.textContent='Processo criativo';
 
     let institutionalButton=tabs.querySelector('button[data-video="motors-vans-institucional"]');
     if(!institutionalButton){
@@ -253,7 +248,7 @@ function upgradeMotion(){
       tabs.appendChild(institutionalButton);
     }
 
-    tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===mago));
+    tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===dermacast));
 
     if(tabs.dataset.msMotionTabsBound!=='1'){
       tabs.dataset.msMotionTabsBound='1';
@@ -266,11 +261,11 @@ function upgradeMotion(){
     }
   }
 
-  // PROCESSO CRIATIVO (mago) continua sendo a primeira mídia exibida.
+  // O Dermacast abre os vídeos que permanecem na Home.
   // A mídia só é hidratada quando a seção se aproxima da viewport.
   if(institutional){institutional.pause();institutional.style.display='none'}
   frame.style.display='block';
-  if(!frame.dataset.src)frame.dataset.src=ytSrc(MAGO_YT,false);
+  if(!frame.dataset.src)frame.dataset.src=ytSrc(DERMACAST_YT,false);
 
   if(target&&!matchMedia('(hover:none)').matches&&target.dataset.msMotionHoverBound!=='1'){
     target.dataset.msMotionHoverBound='1';
