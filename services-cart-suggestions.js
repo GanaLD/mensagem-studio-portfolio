@@ -26,7 +26,7 @@
     'Campanhas':['Motion + VFX','Pacote com 10 criativos','Edição de vídeo PRO'],
     'E-commerce':['Pacote com 20 fotos','Modelo 3D Produto','Banner para loja ou coleção'],
     'Narrativa Visual':['Storyboard com até 8 quadros','Edição de vídeo PRO','Motion + VFX'],
-    '3D':['Produto + vídeo render animado','Motion + VFX','HTML — sem domínio / sem publicação'],
+    '3D':['Produto + vídeo render animado','Motion + VFX','Landing Page Básica (1 página)'],
     'Web / HTML':['Manual essencial','Banner para loja ou coleção','Modelo 3D Produto']
   };
 
