@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Sites e Experiências Web | Demonstrações | Mensagem Studio</title>
@@ -23,6 +24,11 @@
 <link rel="stylesheet" href="/site-typography-v2.css?v=20260927-published-type-v2">
 <!-- Metricool website analytics -->
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"31b9a47339aaf75131c9c239395baba9"})});</script>
+<style id="inline-demo-window-style">
+button[data-demo-open].case-link{background:none;border:0;border-bottom:1px solid currentColor;padding:0;cursor:pointer;font:inherit;font-weight:700;color:#ffd914;text-align:left}button[data-demo-open]:focus-visible,.demo-window-close:focus-visible{outline:2px solid #ffd914;outline-offset:4px}html.inline-demo-open{overflow:hidden}
+.inline-demo-window{width:min(1080px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid #45494d;border-radius:16px;background:#111417;color:#fff;overflow:hidden}
+.inline-demo-window::backdrop{background:rgba(2,4,5,.82)}.demo-window-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#171b1e}.demo-window-bar h2{margin:0;font:700 clamp(15px,3vw,20px)/1.15 system-ui,sans-serif}.demo-window-close{min-height:40px;padding:4px 13px;border:1px solid #666;border-radius:8px;background:#22272a;color:white;cursor:pointer;font:600 14px system-ui,sans-serif}.demo-window-stage iframe{display:block;width:100%;height:min(70vh,720px);height:min(70dvh,720px);border:0;background:#101214}@media(max-width:600px){.inline-demo-window{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}.demo-window-stage iframe{height:74dvh}}
+</style>
 </head>
 <body data-project="html-editavel-templates-web">
   <header class="top">
@@ -79,7 +85,7 @@
                 <strong>Demonstração 01 — Cyber HTML</strong>
                 <p>Referência de visual cinematográfico para portfólios, campanhas e páginas de produto. O estúdio define identidade, conteúdo, mídia e chamadas para ação conforme o projeto.</p>
               </div>
-              <div class="caption-meta"><small>Demonstração interativa · 01</small></div>
+              <div class="caption-meta"><small>Demonstração interativa · 01</small> <button class="case-link" type="button" data-demo-open aria-haspopup="dialog">Abrir demonstração aqui</button></div>
             </div>
           </article>
 
@@ -92,7 +98,7 @@
                 <strong>Demonstração 02 — CAR HTML</strong>
                 <p>Referência para produtos, catálogos e lançamentos com hotspots, variações e exploração interativa. A aplicação desses recursos é definida pelo estúdio no escopo.</p>
               </div>
-              <div class="caption-meta"><small>Demonstração interativa · 02</small></div>
+              <div class="caption-meta"><small>Demonstração interativa · 02</small> <button class="case-link" type="button" data-demo-open aria-haspopup="dialog">Abrir demonstração aqui</button></div>
             </div>
           </article>
 
@@ -105,7 +111,7 @@
                 <strong>Demonstração 03 — LTX HTML Interativo</strong>
                 <p>Referência para apresentações, campanhas e experiências audiovisuais com interface glass, cenas em tela cheia e narrativa visual personalizada.</p>
               </div>
-              <div class="caption-meta"><small>Demonstração interativa · 03</small></div>
+              <div class="caption-meta"><small>Demonstração interativa · 03</small> <button class="case-link" type="button" data-demo-open aria-haspopup="dialog">Abrir demonstração aqui</button></div>
             </div>
           </article>
         </div>
@@ -160,5 +166,38 @@
   </footer>
 
   <script src="../../global-ui.js?v=20260923-r43-mobile-parity"></script>
+<dialog class="inline-demo-window" id="inline-demo-window" aria-labelledby="demo-window-title"><div class="demo-window-bar"><h2 id="demo-window-title">Demonstração interativa</h2><button class="demo-window-close" type="button" autofocus>Fechar</button></div><div class="demo-window-stage"></div></dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('inline-demo-window');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const title = dialog.querySelector('h2');
+  const stage = dialog.querySelector('.demo-window-stage');
+  let trigger = null;
+  for (const button of document.querySelectorAll('button[data-demo-open]')) {
+    button.addEventListener('click', () => {
+      const card = button.closest('.media-item');
+      const source = card.querySelector('iframe.project-embed');
+      if (!source || dialog.open) return;
+      const url = new URL(source.getAttribute('src'), document.baseURI);
+      if (url.origin !== location.origin) return;
+      const iframe = source.cloneNode(false);
+      iframe.src = url.href;
+      iframe.loading = 'eager';
+      title.textContent = card.querySelector('.caption strong').textContent;
+      stage.replaceChildren(iframe);
+      trigger = button;
+      dialog.showModal();
+      document.documentElement.classList.add('inline-demo-open');
+    });
+  }
+  dialog.querySelector('.demo-window-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    stage.replaceChildren();
+    document.documentElement.classList.remove('inline-demo-open');
+    trigger?.focus({preventScroll:true});
+  });
+})();
+</script>
 </body>
 </html>

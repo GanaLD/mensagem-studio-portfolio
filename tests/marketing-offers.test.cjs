@@ -62,7 +62,7 @@ test('new web packages use starting prices without a discount or client editor',
 test('landing page and video keep working contact links and price styles', () => {
   for (const p of ['video-ia/index.html', 'landing-pages/index.html']) {
     assert.match(read(p), /https:\/\/wa\.me\/5541999999937/);
-    assert.match(read(p), /assets\/lp-campaigns\.css\?v=[^"\s]+/);
+    assert.match(read(p), /assets\/lp-campaigns\.css\?v=20261116-lp/);
   }
   assert.match(read('assets/lp-campaigns.css'), /\.discount-price/);
   assert.match(read('servicos/service-page.css'), /\.discount-price/);
