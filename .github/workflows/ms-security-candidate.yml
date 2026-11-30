@@ -122,6 +122,8 @@ jobs:
               await page.goto(base+'/portfolio/camera-canon-t7-3d/',{waitUntil:'domcontentloaded'});
               const viewer=page.locator('model-viewer').first();
               await viewer.waitFor({state:'attached'});
+              await viewer.scrollIntoViewIfNeeded();
+              await page.waitForFunction(()=>Boolean(customElements.get('model-viewer')),{},{timeout:20000});
               await page.waitForFunction(()=>Array.from(document.querySelectorAll('model-viewer')).some(x=>x.loaded),{},{timeout:40000});
               console.log('PASS: 3D model loaded');
             }finally{await browser.close();}
