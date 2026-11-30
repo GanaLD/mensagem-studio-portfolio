@@ -1,5 +1,5 @@
 // Hero 4 production host: one scroll clock, gated visual readiness, deferred avatar.
-const CASA_RELEASE = '20261017-house-navigation-v1';
+const CASA_RELEASE = '20261130-house-webgl-fallback-v1';
 const hero = document.querySelector('#hero');
 const stage = document.querySelector('#msUnifiedHeroStage');
 const caseStage = document.querySelector('#heroCaseStage');
@@ -272,7 +272,7 @@ if (hero && stage && !window.MSCasaHero) {
   });
   frame.addEventListener('load', () => { updateLoadText(); postState(true); });
   const primeFilm = event => {
-    if (!mobileProfile || !state.loaded || state.visualReady || state.error) return;
+    if (!(mobileProfile || state.cinematicOnly) || !state.loaded || state.visualReady || state.error) return;
     // Invoke the same-origin child during the actual tap, before returning to
     // the event loop. An asynchronous message cannot carry Safari's gesture.
     try {

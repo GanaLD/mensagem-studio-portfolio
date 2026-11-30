@@ -62,3 +62,18 @@ linear-gradient(145deg,rgba(15,18,12,.96),rgba(7,8,6,.98));border:1px solid rgba
 .media-item.video-embed.portrait-video .media-visual{aspect-ratio:auto;min-height:0;display:grid;place-items:center}
 .media-item.video-embed.portrait-video .project-embed{width:min(100%,450px);height:auto;aspect-ratio:9/16;min-height:0;max-height:82svh}
 @media(max-width:650px){.media-item.video-embed.portrait-video .project-embed{width:min(100%,450px);height:auto;aspect-ratio:9/16;max-height:none}}
+
+/* Embed proportions follow each Behance source video individually. */
+.media-item.video-embed.landscape-video .media-visual{aspect-ratio:16/9;min-height:0;display:block}
+.media-item.video-embed.landscape-video .project-embed{width:100%;height:100%;aspect-ratio:16/9;min-height:0;max-height:none}
+.media-item.video-embed.portrait-video-4-5 .media-visual{aspect-ratio:auto;min-height:0;display:grid;place-items:center}
+.media-item.video-embed.portrait-video-4-5 .project-embed{width:min(100%,680px);height:auto;aspect-ratio:4/5;min-height:0;max-height:82svh}
+@media(max-width:650px){.media-item.video-embed.portrait-video-4-5 .project-embed{width:min(100%,560px);height:auto;aspect-ratio:4/5;max-height:none}}
+
+/* Keep Sketchfab's interactive model rendered inside the project page. */
+.media-item.sketchfab .media-visual{display:block;aspect-ratio:auto;min-height:0;background:#080907}
+.media-item.sketchfab .model-embed{display:block;width:100%;height:clamp(420px,72vh,820px);min-height:420px;aspect-ratio:16/9;border:0;background:#080907}
+.media-item.sketchfab .model-render-preview{position:relative;display:grid;place-items:center;min-height:clamp(280px,42vw,620px);border-top:1px solid var(--line);background:#0b0c0a}
+.media-item.sketchfab .model-render-preview img{display:block;width:100%;height:100%;max-height:620px;object-fit:contain;cursor:default}
+.media-item.sketchfab .model-render-preview span{position:absolute;left:16px;bottom:16px;padding:8px 11px;background:rgba(7,8,6,.82);color:var(--lime);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:650px){.media-item.sketchfab .model-embed{height:62svh;min-height:420px}.media-item.sketchfab .model-render-preview{min-height:62svh}}

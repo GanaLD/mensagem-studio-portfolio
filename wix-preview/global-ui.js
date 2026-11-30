@@ -748,6 +748,7 @@
         link_text:textLabel(el),
         link_url:url.href
       });
+
     }
 
     if(url.hash==='#briefing'){
@@ -801,3 +802,5 @@
 
   document.documentElement.dataset.msGlobalUi=VERSION;
 })();
+// Load the Google Ads WhatsApp conversion handler on this entry page.
+(()=>{if(document.querySelector('script[src*="ms-google-ads-conversion.js"]'))return;const s=document.createElement('script');s.src='/assets/ms-google-ads-conversion.js?v=20261128-sitewide';s.async=true;document.head.appendChild(s)})();
