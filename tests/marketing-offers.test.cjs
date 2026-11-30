@@ -17,7 +17,7 @@ const priceRows = [
   ['video-ia/index.html', [100, 150]],
   ['servicos/identidade-visual-branding/index.html', [250, 500]],
   ['servicos/modelagem-3d-produto/index.html', [100, 225, 400]],
-  ['servicos/sites-html/index.html', [200, 300]],
+  ['servicos/sites-html/index.html', [200, 300, 500]],
 ];
 
 for (const [file, expected] of priceRows) {
@@ -41,6 +41,7 @@ const catalog = [
   ['Ambiente 3D + produto + render', 400],
   ['Landing Page Básica (1 página)', 200],
   ['Criação de sites', 300],
+  ['Site completo + domínio e hospedagem', 500],
   ['Vídeo IA Start (5–8 segundos)', 100],
   ['Vídeo com IA (15 segundos ou mais)', 150],
 ];
