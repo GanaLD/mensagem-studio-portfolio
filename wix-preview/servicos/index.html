@@ -2357,7 +2357,7 @@ body.budget-open .filters-wrap.ms-rail-fixed{
 <!-- BUDGET_DRAWER_PRIORITY_FIX_END -->
 <link rel="stylesheet" href="/site-typography-v2.css?v=20260927-published-type-v2">
 <!-- Metricool website analytics -->
-<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"31b9a47339aaf75131c9c239395baba9"})});</script>
+
 <link rel="stylesheet" href="./react-bits-rubber-segment/rubber-segment-services.css?v=20260921-rubber-external-v7">
 </head>
 <body data-page="servicos" data-version="v4">
@@ -2452,10 +2452,11 @@ const SERVICES=[
 ['E-commerce','Imagem tratada de produto',25],['E-commerce','Pacote com 10 imagens de produto',200],['E-commerce','Kit visual para marketplace',175],['E-commerce','Banner para loja ou coleção',125],
 ['Narrativa Visual','Ilustração individual',200],['Narrativa Visual','Criação de personagem',300],['Narrativa Visual','Roteiro curto publicitário',250],['Narrativa Visual','Storyboard com até 8 quadros',400],
 ['3D','Modelo 3D Produto',100],['3D','Produto + vídeo render animado',225],['3D','Ambiente 3D + produto + render',400],
-['Web / HTML','Landing Page Básica (1 página)',200],['Web / HTML','Criação de sites',300],
+['Web / HTML','Landing Page Básica (1 página)',200],['Web / HTML','Criação de sites',300],['Web / HTML','Site completo + domínio e hospedagem',500,'Escopo, extensão do domínio, período de hospedagem e condições de renovação definidos no orçamento.'],
 ['Motion e VFX','Vídeo IA Start (5–8 segundos)',100,'Instruções e aparência confirmadas no orçamento.'],['Motion e VFX','Vídeo com IA (15 segundos ou mais)',150,'Instruções, aparência e duração confirmadas no orçamento.']
 ];
 const SERVICE_DETAILS={
+'Site completo + domínio e hospedagem':['Precisa de um site com endereço próprio, pronto para publicar.','A Mensagem Studio desenvolve o site e configura o domínio e a hospedagem conforme o escopo.','A proposta especifica as páginas, os recursos, a extensão do domínio, o período de hospedagem e as condições de renovação.'],
 'Arte avulsa para post ou story':['Precisa comunicar uma informação, promoção ou anúncio rapidamente, mas ainda não tem uma peça visual profissional.','Transformamos a mensagem em uma peça clara, profissional e alinhada à identidade da sua marca e ao objetivo da comunicação.','1 peça final para post ou story, no formato definido no briefing.'],
 'Carrossel com até 5 páginas':['Tem muita informação para comunicar e um único post não é suficiente.','Organizamos a mensagem em uma sequência visual que conduz a leitura sem sobrecarregar uma única imagem.','Carrossel com até 5 páginas, pronto para publicação.'],
 'Pacote com 10 criativos':['Precisa publicar com frequência, mas falta consistência visual e volume de conteúdo.','Criamos um conjunto de peças com a mesma direção visual para manter a comunicação ativa e reconhecível.','Até 10 peças visuais, conforme formatos e escopo definidos no briefing.'],
@@ -2517,7 +2518,7 @@ const filters=document.querySelector('#filters'),catalog=document.querySelector(
 const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});const starting=n=>'A partir de '+brl(n);const categories=CATS.slice(1);
 function save(){localStorage.setItem(KEY,JSON.stringify(cart))}function openDrawer(){drawer.classList.add('open');shade.classList.add('open');document.body.classList.add('budget-open');document.body.style.overflow='hidden';document.getElementById('cartBtn')?.setAttribute('aria-expanded','true')}function closeDrawer(){drawer.classList.remove('open');shade.classList.remove('open');document.body.classList.remove('budget-open');document.body.style.overflow='';document.getElementById('cartBtn')?.setAttribute('aria-expanded','false')}
 function servicePrice(s){return s[0]==='E-commerce'?brl(s[2]):starting(s[2])}
-const PROMO_REFERENCE={'Manual essencial':1500,'Manual completo':3000,'Modelo 3D Produto':200,'Produto + vídeo render animado':450,'Ambiente 3D + produto + render':800};function priceHTML(s){if(s[0]==='E-commerce')return `<s>${brl(s[2]*2)}</s><span class="promo">${brl(s[2])}</span><span class="offer">Oferta E-commerce</span>`;const reference=PROMO_REFERENCE[s[1]];return reference?`<s>${brl(reference)}</s><span class="promo">${starting(s[2])}</span><span class="offer">Condição de lançamento</span>`:starting(s[2])}
+const PROMO_REFERENCE={'Manual essencial':1500,'Manual completo':3000,'Modelo 3D Produto':200,'Produto + vídeo render animado':450,'Ambiente 3D + produto + render':800};const MOTION_DE={'Animação de logotipo':250,'Motion + VFX':350,'Pack 4 Vídeos':800};function priceHTML(s){if(Object.hasOwn(MOTION_DE,s[1]))return '<s>DE: '+brl(MOTION_DE[s[1]])+'</s><span class="promo">POR: '+starting(s[2])+'</span><span class="offer">50% de desconto</span>'; if(s[0]==='E-commerce')return `<s>${brl(s[2]*2)}</s><span class="promo">${brl(s[2])}</span><span class="offer">Oferta E-commerce</span>`;const reference=PROMO_REFERENCE[s[1]];return reference?`<s>${brl(reference)}</s><span class="promo">${starting(s[2])}</span><span class="offer">Condição de lançamento</span>`:starting(s[2])}
 function renderFilters(){filters.innerHTML=CATS.map(c=>`<button class="chip ${c===active?'on':''}" data-cat="${c}">${c}</button>`).join('')}
 function detailHTML(s,i){const d=SERVICE_DETAILS[s[1]]||['','',''];return `<div class="expand-hint" aria-hidden="true"><span>Entenda este serviço</span><b>+</b></div><div class="card-details" id="service-details-${i}"><div class="card-details-inner"><div class="detail-list"><div class="detail-block"><strong>Seu problema</strong><p>${d[0]}</p></div><div class="detail-block"><strong>Como resolvemos</strong><p>${d[1]}</p></div><div class="detail-block delivery"><strong>O que você recebe</strong><p>${d[2]}</p></div></div></div></div>`}
 function cardHTML(s){const i=SERVICES.indexOf(s);return `<article class="card" data-service-card="${i}" tabindex="0" aria-expanded="false" aria-controls="service-details-${i}"><span class="cat">${s[0]}</span><h3>${s[1]}</h3>${detailHTML(s,i)}<div class="price">${priceHTML(s)}</div>${s[3]?`<small class="note">${s[3]}</small>`:''}<button class="add" data-add="${i}">Adicionar ao orçamento</button></article>`}
@@ -2751,7 +2752,7 @@ if(quoteParams.get('orcamento')==='1'){
 })();
 </script>
 <!-- SERVICES_HERO_PROJECT_REEL_V6_JS_END -->
-<script defer src="/assets/ms-google-ads-conversion.js?v=20261118-whatsapp-conversion-3"></script>
+
 <script defer src="./react-bits-rubber-segment/rubber-segment-services.js?v=20260921-rubber-external-v7"></script>
 </body>
 </html>
