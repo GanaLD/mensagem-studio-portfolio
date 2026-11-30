@@ -199,18 +199,18 @@ window.MENSAGEM_PROJECTS = [
   },
 
   {
-    slug:'html-editavel-templates-web', sourceSlug:'html-editavel-templates-web', title:'HTML EDITÁVEL | TEMPLATES WEB', tag:'Web / HTML Customizado',
-    description:'Venda de sites HTML customizados a partir de templates de referência. Escolha Cyber Ronin, Experiência Automotiva ou LTX e personalize identidade visual, textos, imagens, vídeos, motion, interações e estrutura responsiva para sua marca.',
+    slug:'html-editavel-templates-web', sourceSlug:'html-editavel-templates-web', title:'SITES | EXPERIÊNCIAS WEB', tag:'Web / Desenvolvimento',
+    description:'Sites e landing pages desenvolvidos pela Mensagem Studio. Cyber Ronin, Experiência Automotiva e LTX são demonstrações de linguagem visual e interatividade para orientar o briefing.',
     details:[
-      {label:'Serviço',text:'Site HTML Customizado · Landing Page · Experiência Web'},
-      {label:'Personalização',text:'Layout · Cores · Tipografia · Conteúdo · Motion · Interações'},
-      {label:'Entrega',text:'HTML/CSS/JS · Código editável · Desktop · Tablet · Mobile'}
+      {label:'Serviço',text:'Sites · Landing Pages · Experiências Web'},
+      {label:'Desenvolvimento',text:'Layout · Cores · Tipografia · Conteúdo · Motion · Interações'},
+      {label:'Entrega',text:'Projeto responsivo · Desktop · Tablet · Mobile'}
     ],
     cover:'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260831_115955_2a9adb39-5e9b-4ced-96e2-6900eabe3de9.png&w=1920&q=85', coverVideo:'',
     media:[
-      {type:'EMBED',title:'Template 01 — Cyber Ronin',description:'Referência para site HTML customizado com visual cinematográfico, motion, microinterações e adaptação completa de marca e conteúdo.',url:'../cyber-ronin/demo.html'},
-      {type:'EMBED',title:'Template 02 — Experiência Automotiva',description:'Referência para páginas de produto, catálogos e lançamentos com hotspots, variações e exploração interativa customizável.',url:'./demo/index.html'},
-      {type:'EMBED',title:'Template 03 — LTX: O modelo de mundo',description:'Referência para experiências audiovisuais, campanhas e apresentações com interface glass, cenas em tela cheia e narrativa interativa.',url:'https://raw.githack.com/GanaLD/LTXhtml/main/index.html'}
+      {type:'EMBED',title:'Demonstração 01 — Cyber Ronin',description:'Referência de linguagem cinematográfica, motion e microinterações para projetos desenvolvidos pelo estúdio.',url:'../cyber-ronin/demo.html'},
+      {type:'EMBED',title:'Demonstração 02 — Experiência Automotiva',description:'Referência para páginas de produto, catálogos e lançamentos com hotspots, variações e exploração interativa.',url:'./demo/index.html'},
+      {type:'EMBED',title:'Demonstração 03 — LTX: O modelo de mundo',description:'Referência para experiências audiovisuais, campanhas e apresentações com interface glass, cenas em tela cheia e narrativa interativa.',url:'https://raw.githack.com/GanaLD/LTXhtml/main/index.html'}
     ]
   },
 
@@ -521,14 +521,14 @@ window.MENSAGEM_CASE_STUDIES = {
     "serviceHref": "../../servicos/"
   },
   "html-editavel-templates-web": {
-    "intro": "Sites HTML customizados vendidos a partir de templates de referência que aceleram a definição visual sem limitar a personalização final.",
-    "context": "O cliente pode partir de Cyber Ronin, Experiência Automotiva ou LTX como referência de linguagem, interação e estrutura para construir uma presença web própria.",
-    "objective": "Transformar uma referência visual em um site HTML personalizado para marca, produto, campanha, portfólio ou landing page.",
-    "solution": "A estrutura escolhida é adaptada com identidade visual, tipografia, cores, conteúdo, mídia, seções, CTAs, motion e interações de acordo com o objetivo comercial.",
-    "process": "Escolha da referência, briefing, customização visual e de conteúdo, desenvolvimento front-end, responsividade, testes e preparação da entrega ou publicação.",
+    "intro": "Demonstrações de sites e experiências web que orientam a direção visual de projetos desenvolvidos pelo estúdio.",
+    "context": "Cyber Ronin, Experiência Automotiva e LTX apresentam referências de linguagem, interação e estrutura para o briefing.",
+    "objective": "Desenvolver sites e landing pages alinhados à marca, ao conteúdo e ao objetivo de cada projeto.",
+    "solution": "O estúdio desenvolve identidade visual aplicada, conteúdo, mídia, seções, chamadas para ação, motion e interações conforme o escopo aprovado.",
+    "process": "Briefing, direção visual, desenvolvimento pelo estúdio, responsividade, testes e preparação da entrega conforme o escopo aprovado.",
     "tools": "HTML, CSS, JavaScript e tecnologias front-end selecionadas conforme a referência e a necessidade do projeto.",
-    "result": "Um site HTML customizado e responsivo, com código editável e experiência visual alinhada à marca do cliente.",
-    "serviceLabel": "Sites HTML Customizados e Experiências Web",
+    "result": "Um projeto web responsivo, desenvolvido pelo estúdio conforme a proposta aprovada.",
+    "serviceLabel": "Sites, Landing Pages e Experiências Web",
     "serviceHref": "../../servicos/sites-html/"
   },
   "produto-3d-egeo": {
