@@ -8,110 +8,36 @@ permissions:
 jobs:
   stage:
     runs-on: ubuntu-latest
-    env:
-      BASE_SHA: f6d980056db83db532bac72e9e4f113397409398
-      VERIFIED_PUBLISHED_SHA: not-yet-published
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Prepare the authorized changes only
-        shell: bash
+      - shell: bash
         run: |
           set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          paths=(servicos/index.html servicos/sites-html/index.html servicos/motion-design-vfx/index.html servicos/react-bits-rubber-segment/rubber-segment-services.css)
-          if [[ "$VERIFIED_PUBLISHED_SHA" != 'not-yet-published' ]]; then
-            test "$(git rev-parse HEAD)" = "$VERIFIED_PUBLISHED_SHA"
-            backup=BACKUP-OFICIAL-MENSAGEMSTUDIO-SITE-2026-11-30-CATALOGO
-            test -z "$(git ls-remote origin "refs/heads/$backup")"
-            git push origin "HEAD:refs/heads/$backup"
-            git fetch origin "refs/heads/$backup"
-            test "$(git rev-parse FETCH_HEAD)" = "$VERIFIED_PUBLISHED_SHA"
-            git switch -c sync-preview-catalogo-publicado-20261130 FETCH_HEAD
-            python3 - <<'PY'
-          from pathlib import Path
-          import re
-          paths=('servicos/index.html','servicos/sites-html/index.html','servicos/motion-design-vfx/index.html','servicos/react-bits-rubber-segment/rubber-segment-services.css')
-          markers=('tracker.metricool.com/resources/be.js','ms-google-ads-conversion.js','googletagmanager.com/gtag/js','googletagmanager.com/gtm.js')
-          for path in paths:
-              s=Path(path).read_text()
-              if path.endswith('.html'):
-                  s=re.sub(r'<meta name="robots" content="[^"]*">','<meta name="robots" content="noindex,follow">',s,count=1,flags=re.I)
-                  if 'name="robots"' not in s.lower():
-                      s=re.sub(r'<head>','<head><meta name="robots" content="noindex,follow">',s,count=1,flags=re.I)
-                  s=re.sub(r'<head>','<head><meta name="ms-backup-source" content="production-mirror">',s,count=1,flags=re.I)
-                  for src in ('./','../','../../'):
-                      s=s.replace(src+'wix-preview/global-ui.js',src+'global-ui.js')
-                  s=s.replace('src="/global-ui.js','src="/wix-preview/global-ui.js').replace("src='/global-ui.js","src='/wix-preview/global-ui.js")
-                  s=re.sub(r'<script\b[^>]*>.*?</script\s*>',lambda m:'' if any(k in m[0] for k in markers) else m[0],s,flags=re.I|re.S)
-                  assert 'noindex,follow' in s and not any(k in s for k in markers)
-              Path('wix-preview',path).write_text(s)
-          PY
-            git add -- "${paths[@]/#/wix-preview/}"
-            test -n "$(git diff --cached --name-only)"
-            test -z "$(git diff --cached --name-only | grep -v '^wix-preview/servicos/' || true)"
-            git commit -m 'Sincroniza o catálogo do backup oficial publicado com o preview'
-            git push origin HEAD:refs/heads/sync-preview-catalogo-publicado-20261130
-            exit 0
-          fi
-          test "$(git rev-parse HEAD)" = "$BASE_SHA"
-          git switch -c catalogo-oficial-20261130
+          test "$(git rev-parse HEAD)" = df8e22b84977706101a8fd295f42f3700dddcb49
+          git switch -c cores-catalogo-oficial-20261130
           python3 - <<'PY'
           from pathlib import Path
-          import re,json
-          label='Site completo + domínio e hospedagem'
-          note='Escopo, extensão do domínio, período de hospedagem e condições de renovação definidos no orçamento.'
-          desc='A Mensagem Studio desenvolve o site e configura o domínio e a hospedagem conforme o escopo. A proposta informa o período contratado e as condições de renovação.'
-          motion=[('Animação de logotipo',250,125),('Motion + VFX',350,175),('Pack 4 Vídeos',800,400)]
-          def change(s,old,new):
-              assert s.count(old)==1,old
-              return s.replace(old,new,1)
-          def promo(de,por):
-              return f'<s>DE: R$ {de},00</s><span class="promo">POR: A partir de R$ {por},00</span><span class="offer">50% de desconto</span>'
-          p=Path('servicos/index.html')
-          s=p.read_text()
-          s=change(s,'<b>37</b><span>serviços</span>','<b>38</b><span>serviços</span>')
-          s=change(s,'css?v=20260921-rubber-external-v7','css?v=20261130-catalogo-v8')
-          s=change(s,"150,'Instruções, aparência e duração confirmadas no orçamento.']\n];",f"150,'Instruções, aparência e duração confirmadas no orçamento.'],\n['Web / HTML','{label}',500,'{note}']\n];")
-          s=change(s,'const SERVICE_DETAILS={','const SERVICE_DETAILS={\n'+repr(label)+':'+repr(['Precisa de um site com endereço próprio, pronto para publicar.',desc,'A proposta especifica as páginas, os recursos, a extensão do domínio, o período de hospedagem e a renovação.'])+',')
-          s=change(s,'function priceHTML(s){',"const MOTION_DE={'Animação de logotipo':250,'Motion + VFX':350,'Pack 4 Vídeos':800};function priceHTML(s){if(Object.hasOwn(MOTION_DE,s[1]))return '<s>DE: '+brl(MOTION_DE[s[1]])+'</s><span class=\"promo\">POR: '+starting(s[2])+'</span><span class=\"offer\">50% de desconto</span>'; ")
-          for name,de,por in motion:
-              k=f'<h3>{name}</h3><div class="price">'
-              s=change(s,k+f'A partir de R$\u00a0{por},00</div>',k+promo(de,por)+'</div>')
-          k='data-add="34">Adicionar ao orçamento</button></article>'
-          s=change(s,k,k+f'<article class="card"><span class="cat">Web / HTML</span><h3>{label}</h3><div class="price">A partir de R$ 500,00</div><small class="note">{note}</small><button class="add" data-add="37">Adicionar ao orçamento</button></article>')
-          p.write_text(s)
-          p=Path('servicos/react-bits-rubber-segment/rubber-segment-services.css')
-          s=p.read_text()
-          for old,new in (('#54e3ae','#ffe66b'),('#35d39a','#ffda27'),('#060a0cdb','#0c1b36f5')):
-              assert old in s
-              s=s.replace(old,new)
-          p.write_text(s)
-          p=Path('servicos/sites-html/index.html')
-          s=p.read_text()
-          k='<div class="price">A partir de R$ 300,00</div></article>'
-          s=change(s,k,k+f'<article class="card"><small>03 · SITE COMPLETO</small><h3>{label}</h3><p>{desc}</p><div class="price">A partir de R$ 500,00</div></article>')
-          def add_offer(m):
-              j=json.loads(m[2])
-              service=next(x for x in j['@graph'] if x['@type']=='Service')
-              offers=service['offers']['itemListElement']
-              assert len(offers)==2
-              offers.append({'@type':'Offer','position':3,'name':label,'priceSpecification':{'@type':'PriceSpecification','priceCurrency':'BRL','minPrice':500},'url':service['url'],'description':desc})
-              return m[1]+json.dumps(j,ensure_ascii=False,separators=(',',':'))+m[3]
-          s,n=re.subn(r'(<script type="application/ld\+json">)([^<]+)(</script>)',add_offer,s)
-          assert n==1
-          p.write_text(s)
-          p=Path('servicos/motion-design-vfx/index.html')
-          s=p.read_text()
-          for _,de,por in motion:
-              k=f'<div class="price">A partir de R$\u00a0{por},00</div>'
-              s=change(s,k,f'<div class="price"><s style="display:block;font-size:.75em;color:var(--muted)">DE: R$ {de},00</s><span>POR: A partir de R$ {por},00</span><small style="display:block;margin-top:.35em">50% de desconto</small></div>')
-          p.write_text(s)
+          files=['preview-21st-shader/dist-rubber/rubber-segment-services.css','servicos/react-bits-rubber-segment/rubber-segment-services.css']
+          for f in files:
+              p=Path(f);s=p.read_text()
+              for old,new in (('#54e3ae','#ffe66b'),('#35d39a','#ffda27'),('#060a0cdb','#0c1b36f5')):
+                  assert old in s
+                  s=s.replace(old,new)
+              p.write_text(s)
+          assert Path(files[0]).read_bytes()==Path(files[1]).read_bytes()
+          for f in ('servicos/index.html','.github/workflows/ensure-services-rubber-segment.yml'):
+              p=Path(f);s=p.read_text();old='rubber-segment-services.css?v=20260921-rubber-external-v7';assert s.count(old)==1;s=s.replace(old,'rubber-segment-services.css?v=20261130-catalogo-v8')
+              if f.endswith('.yml'):
+                  s=s.replace('              Path("wix-preview/servicos/react-bits-rubber-segment"),\n','').replace('targets = [Path("servicos/index.html"), Path("wix-preview/servicos/index.html")]','targets = [Path("servicos/index.html")]').replace('            wix-preview/servicos/index.html \\\n','').replace('            servicos/react-bits-rubber-segment \\\n            wix-preview/servicos/react-bits-rubber-segment','            servicos/react-bits-rubber-segment')
+                  assert 'wix-preview' not in s
+              p.write_text(s)
           PY
-          git add -- "${paths[@]}"
+          git add -- servicos/index.html servicos/react-bits-rubber-segment/rubber-segment-services.css preview-21st-shader/dist-rubber/rubber-segment-services.css .github/workflows/ensure-services-rubber-segment.yml
           test "$(git diff --cached --name-only | wc -l)" = 4
           git diff --cached --check
-          git commit -m 'Publica o catálogo aprovado de Web e Motion'
-          git push origin HEAD:refs/heads/catalogo-oficial-20261130
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Mantém as cores aprovadas na origem do filtro oficial'
+          git push origin HEAD:refs/heads/cores-catalogo-oficial-20261130
