@@ -27,15 +27,12 @@ jobs:
                   s=s.replace(old,new)
               p.write_text(s)
           assert Path(files[0]).read_bytes()==Path(files[1]).read_bytes()
-          for f in ('servicos/index.html','.github/workflows/ensure-services-rubber-segment.yml'):
+          for f in ('servicos/index.html',):
               p=Path(f);s=p.read_text();old='rubber-segment-services.css?v=20260921-rubber-external-v7';assert s.count(old)==1;s=s.replace(old,'rubber-segment-services.css?v=20261130-catalogo-v8')
-              if f.endswith('.yml'):
-                  s=s.replace('              Path("wix-preview/servicos/react-bits-rubber-segment"),\n','').replace('targets = [Path("servicos/index.html"), Path("wix-preview/servicos/index.html")]','targets = [Path("servicos/index.html")]').replace('            wix-preview/servicos/index.html \\\n','').replace('            servicos/react-bits-rubber-segment \\\n            wix-preview/servicos/react-bits-rubber-segment','            servicos/react-bits-rubber-segment')
-                  assert 'wix-preview' not in s
               p.write_text(s)
           PY
-          git add -- servicos/index.html servicos/react-bits-rubber-segment/rubber-segment-services.css preview-21st-shader/dist-rubber/rubber-segment-services.css .github/workflows/ensure-services-rubber-segment.yml
-          test "$(git diff --cached --name-only | wc -l)" = 4
+          git add -- servicos/index.html servicos/react-bits-rubber-segment/rubber-segment-services.css preview-21st-shader/dist-rubber/rubber-segment-services.css
+          test "$(git diff --cached --name-only | wc -l)" = 3
           git diff --cached --check
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
