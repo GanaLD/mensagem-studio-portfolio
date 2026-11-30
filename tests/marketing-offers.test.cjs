@@ -56,9 +56,9 @@ test('catalog prices match the displayed offers and cart', () => {
 test('web packages show the confirmed previous prices and retain the current starting prices', () => {
   for (const file of ['landing-pages/index.html', 'servicos/sites-html/index.html']) {
     const html = read(file);
-    assert.match(html, /DE: R\$ 600,00<\/s><span class="discount-price">POR: A partir de R\$ 200,00/);
-    assert.match(html, /DE: R\$ 900,00<\/s><span class="discount-price">POR: A partir de R\$ 300,00/);
-    if (file.includes('sites-html')) assert.match(html, /DE: R\$ 1\.500,00<\/s><span class="discount-price">POR: A partir de R\$ 500,00/);
+    assert.match(html, /De: R\$\u00a0600,00<\/s><span class="discount-price">Por: a partir de R\$\u00a0200,00/);
+    assert.match(html, /De: R\$\u00a0900,00<\/s><span class="discount-price">Por: a partir de R\$\u00a0300,00/);
+    if (file.includes('sites-html')) assert.match(html, /De: R\$\u00a01\.500,00<\/s><span class="discount-price">Por: a partir de R\$\u00a0500,00/);
     assert.doesNotMatch(read(file), /Editor independente|até 3 seções/);
     assert.match(read(file), /Landing Page Básica \(1 página\)/);
   }
@@ -105,4 +105,16 @@ test('saved quotes remove the editor and use current prices without losing quant
     ], file);
     assert.equal(restored.reduce((sum, item) => sum + item.p * item.q, 0), 1200, file);
   }
+});
+
+test('promotional labels use Brazilian Portuguese and preserve the starting-price qualifiers', () => {
+  const files = ['servicos/index.html', 'landing-pages/index.html', 'servicos/sites-html/index.html', 'servicos/motion-design-vfx/index.html', 'servicos/identidade-visual-branding/index.html', 'servicos/modelagem-3d-produto/index.html'];
+  for (const file of files) {
+    const html = read(file);
+    const pairs = [...html.matchAll(/<s(?:\s[^>]*)?>De: R\$\u00a0[\d.]+,\d{2}<\/s><(?:span|strong)(?:\s[^>]*)?>Por: (?:a partir de )?R\$\u00a0[\d.]+,\d{2}/g)];
+    assert.ok(pairs.length >= 2, 'Missing localized price pairs in ' + file);
+    assert.doesNotMatch(html, />(?:DE|POR): R\$/);
+  }
+  assert.match(web, /promoPair\(s\[2\]\*2,s\[2\],true\)/);
+  assert.doesNotMatch(read('video-ia/index.html'), /<s[^>]*>De: R\$/);
 });
