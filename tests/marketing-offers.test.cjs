@@ -15,7 +15,7 @@ function schema(file) {
 const priceRows = [
   ['landing-pages/index.html', [399, 1199, 1399]],
   ['video-ia/index.html', [299]],
-  ['servicos/identidade-visual-branding/index.html', [750, 1500]],
+  ['servicos/identidade-visual-branding/index.html', [250, 500]],
   ['servicos/modelagem-3d-produto/index.html', [100, 225, 400]],
   ['servicos/sites-html/index.html', [399, 1199, 1399]],
 ];
@@ -34,8 +34,8 @@ for (const [file, expected] of priceRows) {
 }
 
 const catalog = [
-  ['Manual essencial', 750],
-  ['Manual completo', 1500],
+  ['Manual essencial', 250],
+  ['Manual completo', 500],
   ['Modelo 3D Produto', 100],
   ['Produto + vídeo render animado', 225],
   ['Ambiente 3D + produto + render', 400],
@@ -58,7 +58,7 @@ test('HTML essential is not falsely presented as the same R$ 900 product', () =>
 test('landing page and video keep working contact links and price styles', () => {
   for (const p of ['video-ia/index.html', 'landing-pages/index.html']) {
     assert.match(read(p), /https:\/\/wa\.me\/5541999999937/);
-    assert.match(read(p), /assets\/lp-campaigns\.css\?v=20261102/);
+    assert.match(read(p), /assets\/lp-campaigns\.css\?v=20261116-lp/);
   }
   assert.match(read('assets/lp-campaigns.css'), /\.discount-price/);
   assert.match(read('servicos/service-page.css'), /\.discount-price/);
