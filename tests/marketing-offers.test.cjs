@@ -13,11 +13,11 @@ function schema(file) {
   return JSON.parse(match[1])['@graph'];
 }
 const priceRows = [
-  ['landing-pages/index.html', [399, 1199, 1399]],
-  ['video-ia/index.html', [299]],
+  ['landing-pages/index.html', [200, 300]],
+  ['video-ia/index.html', [100, 150]],
   ['servicos/identidade-visual-branding/index.html', [250, 500]],
   ['servicos/modelagem-3d-produto/index.html', [100, 225, 400]],
-  ['servicos/sites-html/index.html', [399, 1199, 1399]],
+  ['servicos/sites-html/index.html', [200, 300]],
 ];
 
 for (const [file, expected] of priceRows) {
@@ -26,7 +26,7 @@ for (const [file, expected] of priceRows) {
     const service = graph.find(item => item['@type'] === 'Service');
     assert.ok(service, 'Missing Service schema');
     const offers = (service.hasOfferCatalog || service.offers).itemListElement;
-    assert.deepEqual(offers.map(offer => Number(offer.price)), expected);
+    assert.deepEqual(offers.map(offer => Number(offer.priceSpecification?.minPrice ?? offer.price)), expected);
     const html = read(file);
     assert.match(html, /rel="canonical" href="https:\/\/mensagemstudio\.shop\//);
     assert.match(html, /name="robots" content="index,follow/);
@@ -39,21 +39,25 @@ const catalog = [
   ['Modelo 3D Produto', 100],
   ['Produto + vídeo render animado', 225],
   ['Ambiente 3D + produto + render', 400],
-  ['Landing Page HTML Essencial (até 3 seções)', 399],
-  ['Editor independente + HTML', 1199],
-  ['HTML + domínio publicado*', 1399],
+  ['Landing Page Básica (1 página)', 200],
+  ['Criação de sites', 300],
+  ['Vídeo IA Start (5–8 segundos)', 100],
+  ['Vídeo com IA (15 segundos ou mais)', 150],
 ];
 test('catalog prices match the displayed offers and cart', () => {
   for (const [name, price] of catalog) {
     assert.ok(web.includes("'" + name + "'," + price), 'Missing catalog price: ' + name);
   }
   assert.match(web, /const PROMO_REFERENCE=/);
-  assert.match(web, /cart=cart\.map\(/);
+  assert.match(web, /cart=cart\.filter\(/);
   assert.match(web, /p:current\[2\]/);
 });
-test('HTML essential is not falsely presented as the same R$ 900 product', () => {
-  assert.doesNotMatch(read('landing-pages/index.html'), /<s class="original-price">R\$ 900<\/s>/);
-  assert.match(read('servicos/sites-html/index.html'), /até 3 seções/);
+test('new web packages use starting prices without a discount or client editor', () => {
+  for (const file of ['landing-pages/index.html', 'servicos/sites-html/index.html']) {
+    assert.doesNotMatch(read(file), /<s class="original-price">/);
+    assert.doesNotMatch(read(file), /Editor independente|até 3 seções/);
+    assert.match(read(file), /Landing Page Básica \(1 página\)/);
+  }
 });
 test('landing page and video keep working contact links and price styles', () => {
   for (const p of ['video-ia/index.html', 'landing-pages/index.html']) {
@@ -70,4 +74,30 @@ test('catalog pricing JavaScript compiles without syntax errors', () => {
   const pricingScript = scripts.find(match => match[1].includes('const SERVICES='));
   assert.ok(pricingScript, 'Main pricing script not found');
   assert.doesNotThrow(() => new vm.Script(pricingScript[1]));
+});
+
+test('saved quotes remove the editor and use current prices without losing quantities', () => {
+  const vm = require('node:vm');
+  const saved = [
+    { n: 'Editor independente + HTML', c: 'Web / HTML', p: 1199, q: 1 },
+    { n: 'Landing Page HTML Essencial (até 3 seções)', c: 'Web / HTML', p: 399, q: 2 },
+    { n: 'HTML + domínio publicado*', c: 'Web / HTML', p: 1399, q: 1 },
+    { n: 'Pacote com 10 imagens de produto', c: 'E-commerce', p: 200, q: 1 },
+    { n: 'Vídeo IA Start (5–8 segundos)', c: 'Motion e VFX', p: 299, q: 3 },
+  ];
+  for (const file of ['servicos/index.html', 'wix-preview/servicos/index.html']) {
+    const html = read(file);
+    const services = html.match(/const SERVICES=\[[\s\S]*?\n\];/)[0];
+    const restore = html.match(/const KEY='[\s\S]*?(?=\nconst filters)/)[0];
+    const restored = JSON.parse(vm.runInNewContext(services + '\n' + restore + '\nJSON.stringify(cart)', {
+      localStorage: { getItem: () => JSON.stringify(saved) },
+    }));
+    assert.deepEqual(restored.map(({ n, p, q }) => ({ n, p, q })), [
+      { n: 'Landing Page Básica (1 página)', p: 200, q: 2 },
+      { n: 'Criação de sites', p: 300, q: 1 },
+      { n: 'Pacote com 10 imagens de produto', p: 200, q: 1 },
+      { n: 'Vídeo IA Start (5–8 segundos)', p: 100, q: 3 },
+    ], file);
+    assert.equal(restored.reduce((sum, item) => sum + item.p * item.q, 0), 1200, file);
+  }
 });

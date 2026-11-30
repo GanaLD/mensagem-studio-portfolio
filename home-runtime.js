@@ -20,7 +20,7 @@ const AREAS=[
 ['09','E-commerce','Imagens de produto, kits de marketplace e banners comerciais.'],
 ['10','Narrativa Visual','Ilustração, personagens, roteiro publicitário e storyboard.'],
 ['11','3D','Modelagem de produto, render animado e ambientes 3D.'],
-['12','Web / HTML','HTML, editor independente e publicação com domínio.']
+['12','Web / HTML','Landing pages, sites e experiências web desenvolvidos pelo estúdio.']
 ];
 
 function addStyles(){
