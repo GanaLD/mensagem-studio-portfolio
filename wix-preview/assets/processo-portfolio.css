@@ -1,0 +1,13 @@
+#processo-criativo{position:relative;z-index:2;width:min(1320px,100%);margin:28px auto 72px;padding:0 var(--pad);scroll-margin-top:85px;color:var(--fg)}
+#processo-criativo .ms-processo-heading{max-width:69ch;margin:0 0 24px}
+#processo-criativo .ms-processo-kicker{display:block;color:#ffda27;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+#processo-criativo h2{font-size:clamp(35px,7vw,82px);line-height:.94;letter-spacing:-.055em;margin:.14em 0 .2em}
+#processo-criativo p{color:var(--muted);line-height:1.45}
+#processo-criativo .ms-processo-media{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;isolation:isolate;border:1px solid #ffffff24;background:#091105}
+#processo-criativo .ms-processo-media video,#processo-criativo .ms-processo-media iframe{width:100%;height:100%;display:block;border:0;object-fit:cover}
+#processo-criativo .ms-processo-media [hidden]{display:none!important}
+#processo-criativo .ms-processo-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:15px}
+#processo-criativo .ms-processo-actions a,#processo-criativo .ms-processo-actions button{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:1px solid #fff4;background:#111b22;color:var(--fg);font-weight:750;text-decoration:none;cursor:pointer}
+#processo-criativo .ms-processo-actions button{background:#ffda27;color:#111b22;border-color:#ffda27;font-size:inherit}
+#processo-criativo .ms-processo-actions :focus-visible{outline:2px solid #ffda27;outline-offset:4px}
+@media(max-width:600px){#processo-criativo{margin-bottom:58px}#processo-criativo .ms-processo-media{aspect-ratio:4/3}}
