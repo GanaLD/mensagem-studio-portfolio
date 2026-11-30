@@ -8,56 +8,51 @@ permissions:
 jobs:
   stage:
     runs-on: ubuntu-latest
+    env:
+      BASE_SHA: f6d980056db83db532bac72e9e4f113397409398
+      VERIFIED_PUBLISHED_SHA: dde8bb9b16652d71c4b66e90eb7ba25df97df894
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Prepare confirmed previous prices
+      - name: Prepare the authorized changes only
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = ff9b2d9effdd2192541f9b0c1d358c7ff5be5bdf
-          git switch -c precos-anteriores-sites-20261130
-          python3 - <<'PY'
-          from pathlib import Path
-          pairs=[('Landing Page Básica (1 página)',600,200),('Criação de sites',900,300),('Site completo + domínio e hospedagem',1500,500)]
-          def brl(n): return 'R$ '+format(n,',').replace(',','.')+',00'
-          def once(s,a,b):
-              assert s.count(a)==1,a
-              return s.replace(a,b,1)
-          def rows(s,name,de,por):
-              before=f'<h3>{name}</h3><div class="price">A partir de {brl(por)}</div>'
-              after=f'<h3>{name}</h3><div class="price"><s>DE: {brl(de)}</s><span class="promo">POR: A partir de {brl(por)}</span></div>'
-              return once(s,before,after)
-          p=Path('servicos/index.html')
-          s=p.read_text()
-          for pair in pairs: s=rows(s,*pair)
-          s=once(s,'const MOTION_DE=',"const WEB_DE={'Landing Page Básica (1 página)':600,'Criação de sites':900,'Site completo + domínio e hospedagem':1500};const MOTION_DE=")
-          s=once(s,'function priceHTML(s){',"function priceHTML(s){if(s[0]==='Web / HTML'&&Object.hasOwn(WEB_DE,s[1]))return '<s>DE: '+brl(WEB_DE[s[1]])+'</s><span class=\"promo\">POR: '+starting(s[2])+'</span>'; ")
-          p.write_text(s)
-          for file,limit in (('servicos/sites-html/index.html',3),('landing-pages/index.html',2)):
-              p=Path(file)
-              s=p.read_text()
-              for name,de,por in pairs[:limit]:
-                  before=f'<div class="price">A partir de {brl(por)}</div>' if limit==3 else f'<div class="price"><small>A partir de</small> <strong>R$ {por}</strong></div>'
-                  after=f'<div class="price"><s class="original-price">DE: {brl(de)}</s><span class="discount-price">POR: A partir de {brl(por)}</span></div>'
-                  s=once(s,before,after)
-              p.write_text(s)
-          p=Path('tests/marketing-offers.test.cjs')
-          s=p.read_text()
-          s=once(s,"test('new web packages use starting prices without a discount or client editor', () => {","test('web packages show the confirmed previous prices and retain the current starting prices', () => {")
-          s=once(s,'    assert.doesNotMatch(read(file), /<s class="original-price">/);','''    const html = read(file);
-              assert.match(html, /DE: R\\$ 600,00<\\/s><span class="discount-price">POR: A partir de R\\$ 200,00/);
-              assert.match(html, /DE: R\\$ 900,00<\\/s><span class="discount-price">POR: A partir de R\\$ 300,00/);
-              if (file.includes('sites-html')) assert.match(html, /DE: R\\$ 1\\.500,00<\\/s><span class="discount-price">POR: A partir de R\\$ 500,00/);''')
-          s=once(s,"    assert.match(read(file), /Landing Page Básica \\(1 página\\)/);\n  }\n});","    assert.match(read(file), /Landing Page Básica \\(1 página\\)/);\n  }\n  assert.match(web, /const WEB_DE=/);\n});")
-          p.write_text(s)
-          PY
-          node --test tests/marketing-offers.test.cjs
-          git add -- servicos/index.html servicos/sites-html/index.html landing-pages/index.html tests/marketing-offers.test.cjs
-          test "$(git diff --cached --name-only | wc -l)" = 4
-          git diff --cached --check
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Exibe preços anteriores confirmados das ofertas de Sites'
-          git push origin HEAD:refs/heads/precos-anteriores-sites-20261130
+          paths=(servicos/index.html servicos/sites-html/index.html landing-pages/index.html)
+          if [[ "$VERIFIED_PUBLISHED_SHA" != 'not-yet-published' ]]; then
+            test "$(git rev-parse HEAD)" = "$VERIFIED_PUBLISHED_SHA"
+            backup=BACKUP-OFICIAL-MENSAGEMSTUDIO-SITE-2026-11-30-DE-POR-SITES
+            test -z "$(git ls-remote origin "refs/heads/$backup")"
+            git push origin "HEAD:refs/heads/$backup"
+            git fetch origin "refs/heads/$backup"
+            test "$(git rev-parse FETCH_HEAD)" = "$VERIFIED_PUBLISHED_SHA"
+            git switch -c sync-preview-de-por-sites-20261130 FETCH_HEAD
+            python3 - <<'PY'
+          from pathlib import Path
+          import re
+          paths=('servicos/index.html','servicos/sites-html/index.html','landing-pages/index.html')
+          markers=('tracker.metricool.com/resources/be.js','ms-google-ads-conversion.js','googletagmanager.com/gtag/js','googletagmanager.com/gtm.js')
+          for path in paths:
+              s=Path(path).read_text()
+              if path.endswith('.html'):
+                  s=re.sub(r'<meta name="robots" content="[^"]*">','<meta name="robots" content="noindex,follow">',s,count=1,flags=re.I)
+                  if 'name="robots"' not in s.lower():
+                      s=re.sub(r'<head>','<head><meta name="robots" content="noindex,follow">',s,count=1,flags=re.I)
+                  s=re.sub(r'<head>','<head><meta name="ms-backup-source" content="production-mirror">',s,count=1,flags=re.I)
+                  for src in ('./','../','../../'):
+                      s=s.replace(src+'wix-preview/global-ui.js',src+'global-ui.js')
+                  s=s.replace('src="/global-ui.js','src="/wix-preview/global-ui.js').replace("src='/global-ui.js","src='/wix-preview/global-ui.js")
+                  s=re.sub(r'<script\b[^>]*>.*?</script\s*>',lambda m:'' if any(k in m[0] for k in markers) else m[0],s,flags=re.I|re.S)
+                  assert 'noindex,follow' in s and not any(k in s for k in markers)
+              Path('wix-preview',path).write_text(s)
+          PY
+            git add -- "${paths[@]/#/wix-preview/}"
+            test -n "$(git diff --cached --name-only)"
+            test -z "$(git diff --cached --name-only | grep -Ev '^wix-preview/(servicos|landing-pages)/' || true)"
+            git commit -m 'Sincroniza o catálogo do backup oficial publicado com o preview'
+            git push origin HEAD:refs/heads/sync-preview-de-por-sites-20261130
+            exit 0
+          fi
