@@ -1252,7 +1252,7 @@ body{overflow-x:clip!important}
 <!-- Metricool website analytics -->
 
 <link rel="stylesheet" href="./react-bits-border-glow/border-glow-service-cards.css?v=20260920-react-bits-border-glow-v2">
-<link rel="stylesheet" href="./assets/casa-processo.css?v=20261130-casa-processo-v1">
+<link rel="stylesheet" href="./assets/casa-processo.css?v=20261201-casa-processo-v2">
 </head>
 <body>
 <!-- HOME_SECTION_NAV_HTML_START -->
@@ -1343,8 +1343,14 @@ body{overflow-x:clip!important}
 </div></div></section>
 <section id="motion" class="section" data-casa-processo aria-labelledby="casa-processo-titulo">
   <div class="ms-processo-casa-stage">
-    <iframe title="Casa Mensagem Studio — ambiente 3D interativo" data-src="./assets/casa-hero/index.html?embed=hero4&amp;v=20261130-house-webgl-fallback-v1" referrerpolicy="same-origin" allow="autoplay" tabindex="-1" aria-hidden="true"></iframe>
+    <iframe title="Casa Mensagem Studio — ambiente 3D interativo" data-src="./assets/casa-hero/index.html?embed=hero4&amp;v=20261201-resume-v2" referrerpolicy="same-origin" allow="autoplay" tabindex="-1" aria-hidden="true"></iframe>
     <img class="ms-processo-casa-poster" width="1080" height="1920" loading="lazy" fetchpriority="low" decoding="async" src="./assets/casa-processo-poster.webp" alt="">
+    <div data-casa-gate hidden>
+      <div class="ms-processo-casa-loader-ring" aria-hidden="true"></div>
+      <strong>Preparando a entrada da Casa</strong>
+      <p data-casa-gate-detail role="status">Conectando ao visualizador 3D…</p>
+      <progress value="0" max="100" aria-label="Carregamento do ambiente da Casa"></progress>
+    </div>
     <div class="ms-processo-casa-copy">
       <div class="kicker">MENSAGEM STUDIO · EXPERIÊNCIA 3D</div>
       <h2 id="casa-processo-titulo">Casa na montanha.</h2>
@@ -1352,13 +1358,14 @@ body{overflow-x:clip!important}
       <div class="ms-processo-casa-actions">
         <button data-casa-start type="button" hidden>Iniciar percurso</button>
         <button data-casa-walk type="button" hidden>Andar no ambiente</button>
-        <button data-casa-stop type="button" hidden>Sair da exploração</button>
-        <a data-casa-next href="#motion-videos">Continuar pela página ↓</a>
+        <button data-casa-stop type="button" hidden>Voltar ao scroll</button>
+        <button data-casa-replay type="button" hidden>Rever a entrada</button>
+        <a data-casa-next href="#brief">Continuar pela página ↓</a>
       </div>
+      <p data-casa-instructions hidden>W/A/S/D para andar · Shift para correr · Espaço para pular · E para interagir · Esc para sair</p>
     </div>
   </div>
 </section>
-<section id="motion-videos" class="section"><div class="wrap"><div class="section-head"><div><div class="kicker">MOTION / VIDEO</div><h2>Mais vídeos do estúdio.</h2></div><p>Confira o Dermacast e o institucional. O <a href="./portfolio/#processo-criativo">Processo criativo</a> está no fim da página de Projetos.</p></div><div class="stage"><div class="stage-side" id="ytTabs"><button type="button" class="active" data-yt="XVL_ToV0-uY">DERMACAST</button><button type="button" data-video="motors-vans-institucional">INSTITUCIONAL</button></div><div class="stage-main"><iframe id="ytFrame" title="Dermacast e vídeos do estúdio" data-src="https://www.youtube.com/embed/XVL_ToV0-uY?rel=0&modestbranding=1&enablejsapi=1&playsinline=1&mute=1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><div class="stage-note">Selecione um vídeo</div></div></div></div></section>
 <section id="brief" class="section"><div class="wrap"><div class="section-head"><div><div class="kicker">BRIEFING</div><h2>Transforme referência em projeto.</h2></div><p>Fechamento da jornada: descoberta, escopo e produção.</p></div><div class="brief-grid"><div class="brief-card" id="processo"><div class="kicker">PROCESSO</div><h3>Do objetivo à produção.</h3><div class="steps"><div class="step"><b>01</b><p><strong>Descoberta</strong><br>Objetivo, contexto, referências e direção.</p></div><div class="step"><b>02</b><p><strong>Escopo</strong><br>Entregáveis, prazo, orçamento e revisões.</p></div><div class="step"><b>03</b><p><strong>Produção</strong><br>Design, motion, 3D e web conectados.</p></div></div></div><div class="brief-card" id="briefing"><div class="kicker">AÇÃO</div><h3>Começar projeto.</h3><p class="muted">Abra o briefing para detalhar a demanda ou monte primeiro uma solicitação de orçamento.</p><div class="cta-row" style="margin-top:28px"><a class="btn primary" href="./servicos/#briefing">Começar briefing <b>↗</b></a><a class="btn" href="./servicos/#orcamento">Solicitar orçamento <b>↗</b></a></div></div></div></div></section>
 <section id="landingReveal" class="landing-reveal" aria-label="Conclusão visual Cyber Angel"><div id="cyber-landing-sentinel" class="landing-reveal-sentinel" aria-hidden="true"></div></section>
 <section class="final-cta"><div class="wrap"><div class="kicker">MENSAGEM STUDIO · PROJETO COMPLETO</div><h2>Ideia em experiência.</h2><p>Studio de design gráfico em Curitiba: design, motion, 3D, web e direção visual conectados em uma única linguagem.</p><div class="cta-row" style="justify-content:center"><a class="btn primary" href="#hero">Rever do início <b>↑</b></a><a class="btn" href="./portfolio/">Ver projetos <b>↗</b></a></div></div><div class="bg-switcher final-cta-bg-switcher" aria-label="Alternar cenário de fundo"><span class="bg-switcher-label">FUNDO</span><button id="backgroundSwitcher" type="button" aria-label="Trocar fundo para 02"><span class="bg-switcher-button-copy">TROCAR FUNDO</span><span class="bg-switcher-current" id="backgroundState">01</span><i class="bg-switcher-arrow" aria-hidden="true">↔</i><span id="backgroundNext">02</span></button></div></section>
@@ -1717,7 +1724,7 @@ bindTabs('#pdfTabs',()=>{});
 </script>
 <script id="ms-deferred-embed-hydration">
 (()=>{
-  const frames=[...document.querySelectorAll('#pdfFrame[data-src],#ytFrame[data-src]')];
+  const frames=[...document.querySelectorAll('#pdfFrame[data-src]')];
   if(!frames.length)return;
   const hydrate=frame=>{const src=frame.dataset&&frame.dataset.src;if(src&&!frame.getAttribute('src'))frame.setAttribute('src',src)};
   if(!('IntersectionObserver' in window)){frames.forEach(hydrate);return;}
@@ -1807,11 +1814,11 @@ bindTabs('#pdfTabs',()=>{});
 })();
 </script>
 <script type="module" src="./catalog-sync.js?v=20261116-accessibility"></script>
-<style id="ms-home-whatsapp-style">#msHomeWhatsapp{position:fixed;right:24px;bottom:24px;z-index:130;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 18px;border-radius:999px;background:#ffda27;color:#07110a;font:800 11px/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 14px 42px rgba(0,0,0,.38),0 0 26px rgba(255,218,39,.18);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(10px);transition:transform .2s ease,filter .2s ease}#msHomeWhatsapp:hover{transform:translateY(-2px);filter:brightness(1.06)}#msHomeWhatsapp i{width:8px;height:8px;border-radius:50%;background:#07110a;opacity:.8}@media(max-width:760px){#msHomeWhatsapp{right:16px;bottom:max(78px,calc(66px + env(safe-area-inset-bottom)));min-height:46px;padding:0 15px}}</style><a id="msHomeWhatsapp" href="https://wa.me/5541999999937?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Mensagem%20Studio%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Falar com a Mensagem Studio pelo WhatsApp"><i></i>WhatsApp ↗</a><script src="./home-runtime.js?v=20261130-casa-processo-v1"></script>
+<style id="ms-home-whatsapp-style">#msHomeWhatsapp{position:fixed;right:24px;bottom:24px;z-index:130;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 18px;border-radius:999px;background:#ffda27;color:#07110a;font:800 11px/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 14px 42px rgba(0,0,0,.38),0 0 26px rgba(255,218,39,.18);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(10px);transition:transform .2s ease,filter .2s ease}#msHomeWhatsapp:hover{transform:translateY(-2px);filter:brightness(1.06)}#msHomeWhatsapp i{width:8px;height:8px;border-radius:50%;background:#07110a;opacity:.8}@media(max-width:760px){#msHomeWhatsapp{right:16px;bottom:max(78px,calc(66px + env(safe-area-inset-bottom)));min-height:46px;padding:0 15px}}</style><a id="msHomeWhatsapp" href="https://wa.me/5541999999937?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Mensagem%20Studio%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Falar com a Mensagem Studio pelo WhatsApp"><i></i>WhatsApp ↗</a><script src="./home-runtime.js?v=20261201-casa-processo-v2"></script>
 <script type="module" src="./react-bits-border-glow/border-glow-service-cards.js?v=20260920-react-bits-border-glow-v2"></script>
 <script type="module" src="./scroll-reveal.js?v=20261017-media-priority-v4"></script>
 <script src="./assets/ms-carousel-glass-buttons-v2.js?v=20261023-hero-blob-url-fix-v1" data-ms-carousel-glass-buttons-v2></script>
-<script src="./global-ui.js?v=20260923-r43-mobile-parity"></script>
+<script src="./global-ui.js?v=20261201-casa-processo-v2"></script>
 <!-- SEO-PUBLISH-SOURCE: wix-preview -->
 <script>
 (() => {
@@ -2332,6 +2339,6 @@ bindTabs('#pdfTabs',()=>{});
 </style>
 <!-- MS_DEPLOY_EXACT_VIDEO_SCROLL_LABEL_REMOVAL_V1 -->
 
-<script type="module" src="./assets/casa-processo.mjs?v=20261130-casa-processo-v1"></script>
+<script type="module" src="./assets/casa-processo.mjs?v=20261201-casa-processo-v2"></script>
 </body>
 </html>

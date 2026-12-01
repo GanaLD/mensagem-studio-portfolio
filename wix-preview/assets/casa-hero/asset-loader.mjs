@@ -10,7 +10,7 @@ async function digest(buffer){
 // opt into byte-identical transport parts through its HTML metadata only.
 export async function loadHouseAsset(loader,{url='./CASA_HERO.glb',onProgress,manifestURL=document.querySelector('meta[name="casa-asset-manifest"]')?.content}={}){
  if(!manifestURL)return loader.loadAsync(versionedAssetURL(url),onProgress);
- const manifestAbsolute=new URL(versionedAssetURL(manifestURL)),response=await fetch(manifestAbsolute,{cache:'force-cache'});
+ const manifestAbsolute=new URL(versionedAssetURL(manifestURL)),response=await fetch(manifestAbsolute,{cache:'force-cache',signal:AbortSignal.timeout(30000),priority:'high'});
  if(!response.ok)throw Error('Manifesto do ambiente indisponível: '+response.status);
  const manifest=await response.json();
  if(manifest.version===2){
@@ -40,29 +40,76 @@ export async function loadHouseAsset(loader,{url='./CASA_HERO.glb',onProgress,ma
  if(cursor!==manifest.bytes)throw Error('Tamanho total do ambiente divergente.');
  const assembled=new Uint8Array(manifest.bytes),partProgress=new Uint32Array(manifest.parts.length),abort=new AbortController();let lastPercent=-1,nextPart=0,encodedBytes=0,gzipParts=0;
  const progress=loaded=>{const percent=Math.floor(loaded/manifest.bytes*100);if(percent!==lastPercent){lastPercent=percent;onProgress?.({loaded,total:manifest.bytes,lengthComputable:true});}};
- const reportProgress=(index,loaded)=>{partProgress[index]=loaded;progress(partProgress.reduce((total,value)=>total+value,0));};
- async function loadPart(index){
-  const part=manifest.parts[index],useGzip=!!gzipURLs[index]&&typeof globalThis.DecompressionStream==='function',chunkResponse=await fetch(useGzip?gzipURLs[index]:partURLs[index],{cache:'force-cache',signal:abort.signal,priority:'low'});if(!chunkResponse.ok)throw Error('Parte do ambiente indisponível: '+part.url);
-  let encodedLoaded=0,body=chunkResponse.body;
-  if(useGzip){
-   if(!body)throw Error('A leitura comprimida precisa de transporte em fluxo.');
-   body=body.pipeThrough(new TransformStream({transform(chunk,controller){encodedLoaded+=chunk.byteLength;if(encodedLoaded>part.gzip.bytes)throw Error('Parte comprimida maior que o tamanho declarado.');controller.enqueue(chunk);}})).pipeThrough(new DecompressionStream('gzip'));
-  }
-  // Each part is a view into the final buffer: no second full-size chunk allocation or copy.
-  const reader=body?.getReader(),bytes=assembled.subarray(part.offset,part.offset+part.bytes);let loaded=0;
-  if(reader){
-   try{while(true){const {done,value}=await reader.read();if(done)break;if(value.byteLength>bytes.byteLength-loaded)throw Error('Parte maior que o tamanho declarado.');bytes.set(value,loaded);loaded+=value.byteLength;reportProgress(index,loaded);}}
-   catch(error){try{await reader.cancel();}catch{}throw error;}
-   finally{reader.releaseLock?.();}
-  }
-  else{const data=new Uint8Array(await chunkResponse.arrayBuffer());if(data.byteLength!==part.bytes)throw Error('Parte com tamanho divergente.');bytes.set(data);loaded=data.byteLength;reportProgress(index,loaded);}
-  if(useGzip&&encodedLoaded!==part.gzip.bytes)throw Error('Tamanho comprimido da parte divergente.');
-  if(loaded!==part.bytes||await digest(bytes)!==part.sha256)throw Error('Integridade da parte do ambiente divergente: '+part.url);
-  encodedBytes+=useGzip?encodedLoaded:loaded;if(useGzip)gzipParts++;
+ const reportProgress=(index,loaded)=>{partProgress[index]=Math.max(partProgress[index],loaded);progress(partProgress.reduce((total,value)=>total+value,0));};
+ const idleLimit=25000, retryLimit=3;
+ function streamGuard(parent){
+  const request=new AbortController();let timer=0;
+  const stop=()=>request.abort(parent.reason);
+  if(parent.aborted)stop();else parent.addEventListener('abort',stop,{once:true});
+  const arm=()=>{clearTimeout(timer);timer=setTimeout(()=>request.abort(new DOMException('Sem tráfego nesta parte do ambiente','TimeoutError')),idleLimit);};
+  return {signal:request.signal,arm,close(){clearTimeout(timer);parent.removeEventListener('abort',stop);}};
  }
- // Two independent streams fill disjoint views in the one final allocation.
- // The original part and whole-model digests remain the acceptance authority.
- const concurrency=Math.min(2,manifest.parts.length);
+ async function loadPart(index){
+  const part=manifest.parts[index],bytes=assembled.subarray(part.offset,part.offset+part.bytes);
+  let loaded=0,lastFailure;
+  for(let attempt=0;attempt<retryLimit;attempt++){
+   if(abort.signal.aborted)throw abort.signal.reason;
+   const guard=streamGuard(abort.signal);
+   const useGzip=attempt===0&&!!gzipURLs[index]&&typeof globalThis.DecompressionStream==='function';
+   let reader,encodedLoaded=0;
+   try{
+    const resumed=loaded>0&&!useGzip;
+    const headers=resumed?{Range:`bytes=${loaded}-${part.bytes-1}`}:{};
+    guard.arm();
+    const result=await fetch(useGzip?gzipURLs[index]:partURLs[index],{cache:attempt?'reload':'force-cache',signal:guard.signal,priority:'high',headers});
+    if(!result.ok)throw Error('Parte do ambiente indisponível: '+part.url);
+    if(resumed&&result.status===206){
+     const expected=`bytes ${loaded}-${part.bytes-1}/${part.bytes}`;
+     if(result.headers.get('Content-Range')!==expected){loaded=0;throw Error('A retomada recebeu um intervalo divergente.');}
+    }else if(resumed){loaded=0;}
+    let body=result.body;
+    if(useGzip){
+     if(!body)throw Error('A leitura comprimida precisa de transporte em fluxo.');
+     body=body.pipeThrough(new TransformStream({transform(chunk,controller){encodedLoaded+=chunk.byteLength;if(encodedLoaded>part.gzip.bytes)throw Error('Parte comprimida maior que o tamanho declarado.');controller.enqueue(chunk);}})).pipeThrough(new DecompressionStream('gzip'));
+    }
+    reader=body?.getReader();
+    if(reader){
+     while(loaded<bytes.byteLength){
+      guard.arm();
+      const {done,value}=await reader.read();if(done)break;
+      if(value.byteLength>bytes.byteLength-loaded){loaded=0;throw Error('Parte maior que o tamanho declarado.');}
+      bytes.set(value,loaded);loaded+=value.byteLength;reportProgress(index,loaded);
+     }
+    }else{
+     guard.arm();
+     const data=new Uint8Array(await result.arrayBuffer());
+     if(data.byteLength!==bytes.byteLength-loaded)throw Error('Parte com tamanho divergente.');
+     bytes.set(data,loaded);loaded+=data.byteLength;reportProgress(index,loaded);
+    }
+    if(useGzip&&encodedLoaded!==part.gzip.bytes)throw Error('Tamanho comprimido da parte divergente.');
+    if(loaded!==part.bytes)throw Error('Transferência incompleta.');
+    if(await digest(bytes)!==part.sha256){loaded=0;throw Error('Integridade da parte do ambiente divergente: '+part.url);}
+    encodedBytes+=useGzip?encodedLoaded:loaded;if(useGzip)gzipParts++;
+    return;
+   }catch(error){
+    lastFailure=error;
+    if(useGzip||loaded>=part.bytes)loaded=0;
+    if(abort.signal.aborted)throw abort.signal.reason;
+    if(attempt+1<retryLimit){
+     const sum=partProgress.reduce((total,value)=>total+value,0);
+     onProgress?.({loaded:sum,total:manifest.bytes,lengthComputable:true,retrying:true});
+    }
+   }finally{
+    guard.close();
+    if(reader){try{await reader.cancel();}catch{}reader.releaseLock?.();}
+   }
+  }
+  throw Error(`Não foi possível transferir a parte ${index+1} após novas tentativas.`,{cause:lastFailure});
+ }
+ // The scene is loaded only when approached. Independent streams can advance
+ // even when one response is slow, without changing the verified model bytes.
+ const connection=navigator.connection?.effectiveType||'';
+ const concurrency=Math.min(connection.endsWith('2g')?2:4,manifest.parts.length);
  async function pump(){while(nextPart<manifest.parts.length){const index=nextPart++;await loadPart(index);}}
  try{await Promise.all(Array.from({length:concurrency},pump));}catch(error){abort.abort();throw error;}
  const sha256=await digest(assembled);if(sha256!==manifest.sha256)throw Error('Integridade do modelo reconstruído divergente.');

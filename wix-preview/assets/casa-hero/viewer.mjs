@@ -13,7 +13,7 @@ import {createEnvironmentInteractions} from './interactions.mjs?v=20261014-http-
 import {partitionStaticScene} from './scene-chunks.mjs?v=20261014-http-parallel-v3';
 import {createHeroEmbedding} from './embedded-host.mjs?v=20261017-house-navigation-v1';
 import {createJumpController} from './jump-controller.mjs?v=20261014-http-parallel-v3';
-import {loadHouseAsset,versionedAssetURL} from './asset-loader.mjs?v=20261014-http-parallel-v3';
+import {loadHouseAsset,versionedAssetURL} from './asset-loader.mjs?v=20261201-resume-v2';
 import {buildOctreeCooperatively,createYieldBudget,yieldMainThread} from './async-octree.mjs?v=20261014-http-parallel-v3';
 
 const touch=matchMedia('(pointer:coarse)').matches;
@@ -599,7 +599,7 @@ try{
  heroPath=new THREE.CatmullRomCurve3(route.keyframes.map(k=>new THREE.Vector3(...k.position)),false,'centripetal');
  heroTargets=new THREE.CatmullRomCurve3(route.keyframes.map(k=>new THREE.Vector3(...k.target)),false,'centripetal');
  startLoadStage('environmentPayload');
- const house=await loadHouseAsset(loader,{url:'./CASA_HERO.glb',onProgress:e=>{if(e.total)setLoad('environment',Math.min(1,e.loaded/Math.max(e.loaded,e.total))*82,'Carregando ambiente…');}});
+ const house=await loadHouseAsset(loader,{url:'./CASA_HERO.glb',onProgress:e=>{if(e.total){const mb=n=>Math.floor(n/1000000);setLoad('environment',Math.min(1,e.loaded/Math.max(e.loaded,e.total))*82,`${e.retrying?'Retomando conexão':'Carregando ambiente'} · ${mb(e.loaded)} de ${mb(e.total)} MB ·`);}}});
  endLoadStage('environmentPayload');
  setLoad('environment',84,'Montando ambiente…');
  const embeddedVehicle=house.scene.getObjectByName('CASA_VEHICLE');

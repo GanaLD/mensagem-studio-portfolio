@@ -413,7 +413,7 @@
   let remaining=60000, visibleSince=performance.now(), popupTimer=0;
   function showContact(){
     if(popupAlreadyShown()||popupClosed) return;
-    if(document.querySelector('.drawer.open,.lightbox.open,.ms-menu-overlay.open')){remaining=9000;schedulePopup();return;}
+    if(window.MSCasaProcesso?.metrics?.().active||document.querySelector('.drawer.open,.lightbox.open,.ms-menu-overlay.open')){remaining=9000;schedulePopup();return;}
     popup.classList.add('open');popup.setAttribute('aria-hidden','false');
     markPopupShown();
   }

@@ -25,3 +25,22 @@
  .ms-processo-casa-stage::after{background:linear-gradient(0deg,#070e18ef 0%,transparent 61%)}
 }
 @media(prefers-reduced-motion:reduce){#motion[data-casa-processo]{min-height:100vh;min-height:100svh}}
+
+/* Same 400-screen-percent extension as the former HeroScroll Casa lane. */
+#motion[data-casa-processo]{min-height:500vh;min-height:500svh}
+.ms-processo-casa-stage iframe{z-index:1;transform:translateX(100%);will-change:transform}
+.ms-processo-casa-stage [data-casa-gate]{position:absolute;z-index:3;inset:0;display:grid;place-content:center;padding:28px;color:#eef3ff;text-align:center;background:radial-gradient(ellipse at center,#111c2be0,#030910d4 72%,#030910c4);pointer-events:none}
+.ms-processo-casa-stage [data-casa-gate][hidden]{display:none}
+.ms-processo-casa-loader-ring{margin:0 auto 22px;width:64px;height:64px;border-radius:50%;border:1px solid #ffda2745;border-top-color:#ffda27;box-shadow:0 0 36px #ffda2730;animation:casa-processo-turn 1.6s linear infinite}
+@keyframes casa-processo-turn{to{transform:rotate(360deg)}}
+.ms-processo-casa-stage [data-casa-gate] strong{font-size:clamp(25px,5vw,53px);line-height:1;letter-spacing:-.048em}
+.ms-processo-casa-stage [data-casa-gate] p{margin:13px 0;color:#eff5ff}
+.ms-processo-casa-stage [data-casa-gate] progress{display:block;margin:auto;width:min(65vw,290px);height:3px;accent-color:#ffda27}
+.ms-processo-casa-stage.is-loading .ms-processo-casa-copy{z-index:4}
+.ms-processo-casa-stage.is-loading .ms-processo-casa-copy h2,.ms-processo-casa-stage.is-loading .ms-processo-casa-copy .kicker,.ms-processo-casa-stage.is-loading .ms-processo-casa-copy [data-casa-status]{display:none}
+.ms-processo-casa-stage [data-casa-instructions]{margin:10px 0 0;color:#fff;font-size:12px;line-height:1.45}
+@media(max-width:760px){#motion[data-casa-processo]{min-height:500vh;min-height:500svh}}
+@media(prefers-reduced-motion:reduce){
+  #motion[data-casa-processo]{min-height:100vh;min-height:100svh}
+  .ms-processo-casa-loader-ring{animation:none}
+}
