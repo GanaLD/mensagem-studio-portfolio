@@ -2,7 +2,7 @@
 const house=document.querySelector('[data-casa-processo]');
 if(house){
   const stage=house.querySelector('.ms-processo-casa-stage'), frame=stage.querySelector('iframe');
-  const poster=stage.querySelector('.ms-processo-casa-poster'), copy=stage.querySelector('.ms-processo-casa-copy');
+  const copy=stage.querySelector('.ms-processo-casa-copy');
   const status=copy.querySelector('[data-casa-status]'), start=copy.querySelector('[data-casa-start]');
   const walk=copy.querySelector('[data-casa-walk]'), stop=copy.querySelector('[data-casa-stop]');
   const next=copy.querySelector('[data-casa-next]'), replay=copy.querySelector('[data-casa-replay]');
@@ -20,11 +20,11 @@ if(house){
   function renderEntry(value){
     if(reduced.matches){frame.style.transform='none';return;}
     if(!entry&&window.gsap){
-      entry=window.gsap.timeline({paused:true}).fromTo(frame,{x:0,xPercent:100},{x:0,xPercent:0,duration:1,ease:'none'},0);
+      entry=window.gsap.timeline({paused:true}).fromTo(frame,{y:0,yPercent:100},{y:0,yPercent:0,duration:1,ease:'none'},0);
       state.entryEngine='gsap';
     }
     if(entry)entry.progress(value,true);
-    else frame.style.transform=`translateX(${(1-value)*100}%)`;
+    else frame.style.transform=`translateY(${(1-value)*100}%)`;
   }
   function boot(){
     if(state.loaded&&!state.error)return;
