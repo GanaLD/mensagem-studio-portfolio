@@ -1,32 +1,57 @@
-// Preview host: the original House viewer and camera path, outside the hero.
+// Preview host: same House, same HeroScroll entrance and guided camera, in its own section.
 const house=document.querySelector('[data-casa-processo]');
 if(house){
-  const stage=house.querySelector('.ms-processo-casa-stage');
-  const frame=house.querySelector('iframe');
-  const poster=house.querySelector('.ms-processo-casa-poster');
-  const copy=house.querySelector('.ms-processo-casa-copy');
-  const status=house.querySelector('[data-casa-status]');
-  const start=house.querySelector('[data-casa-start]');
-  const walk=house.querySelector('[data-casa-walk]');
-  const stop=house.querySelector('[data-casa-stop]');
-  const next=house.querySelector('[data-casa-next]');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const origin=location.origin;
-  const state={loaded:false,visual:false,ready:false,cinematic:false,exploring:false,active:false,progress:0,blocked:false,error:false,playerError:false};
-  let raf=0,last='',zone=false;
+  const stage=house.querySelector('.ms-processo-casa-stage'), frame=stage.querySelector('iframe');
+  const poster=stage.querySelector('.ms-processo-casa-poster'), copy=stage.querySelector('.ms-processo-casa-copy');
+  const status=copy.querySelector('[data-casa-status]'), start=copy.querySelector('[data-casa-start]');
+  const walk=copy.querySelector('[data-casa-walk]'), stop=copy.querySelector('[data-casa-stop]');
+  const next=copy.querySelector('[data-casa-next]'), replay=copy.querySelector('[data-casa-replay]');
+  const gate=stage.querySelector('[data-casa-gate]'), gateText=gate.querySelector('[data-casa-gate-detail]');
+  const meter=gate.querySelector('progress'), instructions=copy.querySelector('[data-casa-instructions]');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)'), origin=location.origin;
   const clamp=x=>Math.max(0,Math.min(1,x));
+  const state={loaded:false,visual:false,ready:false,cinematic:false,exploring:false,active:false,progress:0,entryProgress:0,blocked:false,error:false,playerError:false,loadProgress:0,entryEngine:'css'};
+  let raf=0,last='',zone=false,entry=null,entryAnchor=null,entered=false,activation=0,frameTimer=0;
   function setStatus(text){if(status.textContent!==text)status.textContent=text;}
+  function setGate(text,n=null){
+    if(gateText.textContent!==text)gateText.textContent=text;
+    if(n!==null){meter.value=clamp(Number(n)/100)*100;state.loadProgress=meter.value;}
+  }
+  function renderEntry(value){
+    if(reduced.matches){frame.style.transform='none';return;}
+    if(!entry&&window.gsap){
+      entry=window.gsap.timeline({paused:true}).fromTo(frame,{x:0,xPercent:100},{x:0,xPercent:0,duration:1,ease:'none'},0);
+      state.entryEngine='gsap';
+    }
+    if(entry)entry.progress(value,true);
+    else frame.style.transform=`translateX(${(1-value)*100}%)`;
+  }
   function boot(){
     if(state.loaded&&!state.error)return;
-    Object.assign(state,{loaded:true,error:false,visual:false,ready:false,blocked:false,playerError:false});
-    last='';start.hidden=true;poster.style.opacity='1';frame.style.opacity='0';
-    setStatus('Preparando o percurso da Casa…');
+    Object.assign(state,{loaded:true,error:false,visual:false,ready:false,blocked:false,playerError:false,cinematic:false,loadProgress:0});
+    clearTimeout(frameTimer);activation++;
+    const current=activation;
+    // Covers module and auxiliary fetch startup; an active model stream has its own idle recovery.
+    frameTimer=setTimeout(()=>{
+      if(current===activation&&!state.visual&&!state.error&&state.loadProgress===0)fail('A conexão não iniciou o carregamento.');
+    },45000);
+    entered=false;entryAnchor=null;last='';start.hidden=true;frame.style.opacity='0';
+    setGate('Conectando ao visualizador 3D…',0);
     frame.src=frame.dataset.src;
+    schedule();
+  }
+  function fail(message){
+    clearTimeout(frameTimer);
+    Object.assign(state,{error:true,visual:false,ready:false,playerError:false,blocked:false});
+    stopExploring();frame.removeAttribute('src');frame.style.opacity='0';
+    start.hidden=false;start.textContent='Tentar novamente';
+    setGate(message+' Tente novamente ou continue pela página.');
+    schedule();
   }
   function stopExploring(focus=false){
     if(!state.exploring)return;
     state.exploring=false;
-    if(focus)walk.focus({preventScroll:true});
+    if(focus)requestAnimationFrame(()=>{if(!walk.hidden)walk.focus({preventScroll:true});});
     else frame.blur();
     schedule();
   }
@@ -34,40 +59,49 @@ if(house){
     raf=0;
     if(!zone&&!state.active&&!state.exploring)return;
     const top=house.getBoundingClientRect().top;
-    const travel=Math.max(1,house.offsetHeight-stage.offsetHeight);
-    // An ordinary sticky scene: its camera follows scroll without intercepting it.
-    const fraction=clamp(-top/travel);
-    const active=top<stage.offsetHeight*.60&&top+house.offsetHeight>stage.offsetHeight*.44&&!document.hidden;
+    const travel=Math.max(1,house.offsetHeight-stage.offsetHeight), fraction=clamp(-top/travel);
+    const active=top<stage.offsetHeight*.60&&top+house.offsetHeight>stage.offsetHeight*.45&&!document.hidden;
     if(state.exploring&&(!active||fraction<.68&&!reduced.matches))stopExploring();
     state.active=active;
-    state.progress=reduced.matches?1:state.exploring?1:clamp(fraction/.78);
+    if(state.visual&&top<=5&&active&&!entered){
+      entered=true;
+      // On a slow connection, resume the same entrance rather than jumping
+      // to the interior. A late arrival still has an explicit replay below.
+      entryAnchor=Math.min(fraction,.999);
+    }
+    const local=entryAnchor===null?0:clamp((fraction-entryAnchor)/(1-entryAnchor));
+    state.entryProgress=reduced.matches&&state.visual?1:state.exploring?1:clamp(local/.15);
+    state.progress=reduced.matches&&state.visual?1:state.exploring?1:clamp((local-.15)/.73);
+    if(state.visual)renderEntry(state.entryProgress);
     const key=[state.active,state.progress.toFixed(5),state.exploring].join(':');
     if(state.visual&&last!==key){
       frame.contentWindow?.postMessage({type:'MS_CASA_HERO_STATE',active:state.active,progress:state.progress,explore:state.exploring},origin);
       last=key;
     }
     const canWalk=state.visual&&state.ready&&!state.cinematic&&state.progress>=.995&&active&&!state.exploring;
-    walk.hidden=!canWalk&&!state.playerError;
+    walk.hidden=!canWalk&&!(state.playerError&&active);
     walk.textContent=state.playerError?'Tentar a exploração novamente':'Andar no ambiente';
     stop.hidden=!state.exploring;
+    instructions.hidden=!state.exploring;
+    replay.hidden=!state.visual||state.exploring||fraction<.36;
+    gate.hidden=!state.loaded||state.visual;
+    stage.classList.toggle('is-loading',!gate.hidden);
     stage.classList.toggle('is-exploring',state.exploring);
+    stage.style.setProperty('--casa-entry',String(state.entryProgress));
     frame.tabIndex=state.exploring?0:-1;
     frame.setAttribute('aria-hidden',String(!state.exploring));
   }
   function schedule(){if(!raf)raf=requestAnimationFrame(sync);}
-  function paint(){
-    if(!state.visual)return;
-    if(window.gsap&&!reduced.matches){
-      window.gsap.to(frame,{opacity:1,duration:.55,ease:'power1.out',overwrite:true});
-      window.gsap.to(poster,{opacity:0,duration:.62,ease:'power1.out',overwrite:true});
-    }else{frame.style.opacity='1';poster.style.opacity='0';}
-  }
   function prime(event){
-    if(!state.loaded||state.error){boot();schedule();return;}
+    if(!state.loaded||state.error){boot();return;}
     try{const film=frame.contentWindow?.__houseCinematic;if(film?.prime){film.prime({fromGesture:event.isTrusted});return;}}catch{}
     frame.contentWindow?.postMessage({type:'MS_CASA_HERO_PRIME'},origin);
   }
   start.addEventListener('click',prime);
+  replay.addEventListener('click',()=>{
+    entryAnchor=0;entered=true;
+    house.scrollIntoView({behavior:'instant',block:'start'});schedule();
+  });
   walk.addEventListener('click',()=>{
     if(state.playerError){
       state.playerError=false;walk.hidden=true;setStatus('Preparando personagem…');
@@ -80,36 +114,40 @@ if(house){
   next.addEventListener('click',()=>stopExploring());
   addEventListener('keydown',e=>{if(e.key==='Escape'&&state.exploring)stopExploring(true);});
   addEventListener('message',e=>{
-    if(e.origin!==origin||e.source!==frame.contentWindow)return;
+    if(e.origin!==origin||e.source!==frame.contentWindow||state.error)return;
     const data=e.data;
     switch(data?.type){
       case 'MS_CASA_HERO_CAPABILITIES': state.cinematic=data.cinematicOnly===true;break;
       case 'MS_CASA_HERO_MEDIA_BLOCKED':
-        state.blocked=data.gestureRequired===true;
-        start.hidden=!state.blocked;
+        clearTimeout(frameTimer);
+        state.blocked=data.gestureRequired===true;start.hidden=!state.blocked;
         start.textContent='Iniciar percurso';
-        if(state.blocked)setStatus('Toque para liberar o percurso de vídeo.');
+        if(state.blocked)setGate('Toque para liberar o percurso de vídeo.');
         break;
-      case 'MS_CASA_HERO_LOAD':
+      case 'MS_CASA_HERO_LOAD':{
         if(!state.blocked&&(!state.visual||data.phase==='player')){
           const label=typeof data.label==='string'&&data.label?data.label:'Preparando percurso…';
-          setStatus(Math.round(clamp((Number(data.progress)||0)/100)*100)+'% · '+label);
-        }break;
+          const p=Math.round(clamp((Number(data.progress)||0)/100)*100);
+          if(data.phase==='player')setStatus(label+' '+p+'%');
+          else setGate(label+' '+p+'%',p);
+        }
+        break;
+      }
       case 'MS_CASA_HERO_VISUAL_READY':
-        state.visual=true;state.blocked=false;state.error=false;last='';start.hidden=true;
-        setStatus(state.cinematic?'Percurso cinematográfico · role para acompanhar':'Role para percorrer a Casa');
-        paint();break;
+        clearTimeout(frameTimer);
+        Object.assign(state,{visual:true,blocked:false,error:false});last='';start.hidden=true;
+        renderEntry(0);frame.style.opacity='1';
+        setStatus(state.cinematic?'Percurso cinematográfico · role para acompanhar':'Role para acompanhar a entrada e percorrer a Casa.');
+        schedule();break;
       case 'MS_CASA_HERO_READY':
         state.ready=true;state.playerError=false;
-        setStatus(state.cinematic?'Percurso cinematográfico · role para acompanhar':'W/A/S/D para andar · mouse para olhar · Esc para sair');
+        setStatus(state.cinematic?'Percurso cinematográfico · role para acompanhar':'Ande no ambiente ou continue rolando.');
         break;
       case 'MS_CASA_HERO_PLAYER_ERROR':
         state.ready=false;state.playerError=true;stopExploring();setStatus('O passeio continua disponível. Você pode tentar os controles novamente.');break;
       case 'MS_CASA_HERO_ERROR':
-        state.error=true;state.visual=false;state.ready=false;state.playerError=false;stopExploring();
-        window.gsap?.killTweensOf([frame,poster]);frame.style.opacity='0';poster.style.opacity='1';start.hidden=false;
-        start.textContent='Tentar novamente';setStatus('O ambiente demorou a abrir. Você pode tentar novamente ou continuar pela página.');break;
-      case 'MS_CASA_HERO_EXIT': stopExploring(true);break;
+        fail('Não foi possível concluir o carregamento do ambiente.');break;
+      case 'MS_CASA_HERO_EXIT':stopExploring(true);break;
       case 'MS_CASA_HERO_SCROLL':
         if(state.exploring&&Number.isFinite(Number(data.deltaY)))window.scrollBy({top:Math.max(-1600,Math.min(1600,Number(data.deltaY))),behavior:'instant'});
         break;
@@ -120,16 +158,14 @@ if(house){
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(entries=>{
       zone=entries.some(e=>e.isIntersecting);
-      if(zone&&!reduced.matches&&!navigator.connection?.saveData)boot();
+      if(zone&&!state.loaded&&!reduced.matches&&!navigator.connection?.saveData)boot();
       schedule();
-    },{rootMargin:'440px 0px'});
+    },{rootMargin:'1000px 0px'});
     io.observe(house);
   }else{zone=true;}
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',schedule,{passive:true});
   document.addEventListener('visibilitychange',schedule);
-  requestAnimationFrame(()=>{if(window.gsap&&!reduced.matches)window.gsap.from(copy,{opacity:0,y:12,duration:.55,clearProps:'opacity,transform'});});
   start.hidden=false;
-  // Read-only health signal for preview diagnostics; no global input hooks.
   window.MSCasaProcesso={metrics:()=>({...state})};
 }
