@@ -1,15 +1,14 @@
 /* This preview-only scene inherits the existing 3D camera path and original artwork. */
-#motion[data-casa-processo]{position:relative;min-height:235vh;min-height:235svh;margin:0;padding:0;isolation:isolate;background:#101b16;content-visibility:visible;contain:none;scroll-margin-top:0}
-.ms-processo-casa-stage{position:sticky;inset-block-start:0;isolation:isolate;width:100%;height:100vh;height:100svh;overflow:hidden;background:#14201a}
-.ms-processo-casa-stage iframe,.ms-processo-casa-poster{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
+#motion[data-casa-processo]{position:relative;min-height:235vh;min-height:235svh;margin:0;padding:0;isolation:isolate;--casa-panel:#164dda;background:var(--casa-panel);content-visibility:visible;contain:none;scroll-margin-top:0}
+.ms-processo-casa-stage{position:sticky;inset-block-start:0;isolation:isolate;width:100%;height:100vh;height:100svh;overflow:hidden;background:var(--casa-panel)}
+.ms-processo-casa-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
 .ms-processo-casa-stage iframe{background:#14201a;opacity:0}
-.ms-processo-casa-poster{object-fit:cover;object-position:50% 50%}
 .ms-processo-casa-stage.is-exploring iframe{pointer-events:auto}
-.ms-processo-casa-stage::after{content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(90deg,#070e16a0 0%,transparent 78%),linear-gradient(0deg,#070e18e0 0%,transparent 44%);z-index:2}
+.ms-processo-casa-stage::after{content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(90deg,#070e16a0 0%,transparent 78%),linear-gradient(0deg,#070e18e0 0%,transparent 44%);clip-path:inset(calc((1 - var(--casa-entry,0)) * 100%) 0 0);z-index:2}
 .ms-processo-casa-stage.is-exploring::after{opacity:.34}
 .ms-processo-casa-copy{position:absolute;z-index:3;left:max(var(--pad,28px),env(safe-area-inset-left));bottom:max(54px,env(safe-area-inset-bottom));width:min(calc(100% - 2*var(--pad,28px)),660px);color:#f2f6ff;pointer-events:none}
 .ms-processo-casa-copy h2{margin:6px 0 0;font-size:clamp(43px,8.5vw,125px);line-height:.83;letter-spacing:-.06em;text-shadow:0 8px 60px #000}
-.ms-processo-casa-copy .kicker{color:#ffda27;font-weight:800;letter-spacing:.14em}
+.ms-processo-casa-copy .kicker{color:#ffda27;font-weight:800;letter-spacing:.14em;text-transform:none}
 .ms-processo-casa-copy [data-casa-status]{font-size:clamp(12px,1.4vw,15px);line-height:1.45;color:#eef3fa;margin:12px 0 0}
 .ms-processo-casa-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .ms-processo-casa-actions button,.ms-processo-casa-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border:1px solid #e0edff69;color:#f5f9ff;background:#080f19d9;font:700 12px/1.2 Inter,Arial,sans-serif;text-decoration:none;cursor:pointer;pointer-events:auto}
@@ -28,7 +27,7 @@
 
 /* Same 400-screen-percent extension as the former HeroScroll Casa lane. */
 #motion[data-casa-processo]{min-height:500vh;min-height:500svh}
-.ms-processo-casa-stage iframe{z-index:1;transform:translateX(100%);will-change:transform}
+.ms-processo-casa-stage iframe{z-index:1;transform:translateY(100%);will-change:transform}
 .ms-processo-casa-stage [data-casa-gate]{position:absolute;z-index:3;inset:0;display:grid;place-content:center;padding:28px;color:#eef3ff;text-align:center;background:radial-gradient(ellipse at center,#111c2be0,#030910d4 72%,#030910c4);pointer-events:none}
 .ms-processo-casa-stage [data-casa-gate][hidden]{display:none}
 .ms-processo-casa-loader-ring{margin:0 auto 22px;width:64px;height:64px;border-radius:50%;border:1px solid #ffda2745;border-top-color:#ffda27;box-shadow:0 0 36px #ffda2730;animation:casa-processo-turn 1.6s linear infinite}
