@@ -56,7 +56,7 @@ export async function loadHouseAsset(loader,{url='./CASA_HERO.glb',onProgress,ma
    if(abort.signal.aborted)throw abort.signal.reason;
    const guard=streamGuard(abort.signal);
    const useGzip=attempt===0&&!!gzipURLs[index]&&typeof globalThis.DecompressionStream==='function';
-   let reader,encodedLoaded=0;
+   let reader,completeStream=false,encodedLoaded=0;
    try{
     const resumed=loaded>0&&!useGzip;
     const headers=resumed?{Range:`bytes=${loaded}-${part.bytes-1}`}:{};
@@ -74,9 +74,11 @@ export async function loadHouseAsset(loader,{url='./CASA_HERO.glb',onProgress,ma
     }
     reader=body?.getReader();
     if(reader){
-     while(loaded<bytes.byteLength){
+     // A valid response must reach EOF. Canceling the exact-length stream early
+     // can mark a good request as aborted and prevent HTTP cache reuse.
+     while(true){
       guard.arm();
-      const {done,value}=await reader.read();if(done)break;
+      const {done,value}=await reader.read();if(done){completeStream=true;break;}
       if(value.byteLength>bytes.byteLength-loaded){loaded=0;throw Error('Parte maior que o tamanho declarado.');}
       bytes.set(value,loaded);loaded+=value.byteLength;reportProgress(index,loaded);
      }
@@ -101,7 +103,7 @@ export async function loadHouseAsset(loader,{url='./CASA_HERO.glb',onProgress,ma
     }
    }finally{
     guard.close();
-    if(reader){try{await reader.cancel();}catch{}reader.releaseLock?.();}
+    if(reader){if(!completeStream){try{await reader.cancel();}catch{}}reader.releaseLock?.();}
    }
   }
   throw Error(`Não foi possível transferir a parte ${index+1} após novas tentativas.`,{cause:lastFailure});
