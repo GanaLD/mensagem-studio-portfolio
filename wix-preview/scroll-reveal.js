@@ -168,15 +168,9 @@
     }
   });
 
-  // Shared media stages: PDF, 3D and Motion.
-  ['#pdf .stage','#three .stage','#motion .stage'].forEach((sel, i) => {
-    add(document.querySelector(sel), {variant:'scale', delay:80 + i * 25, line:true});
-  });
-
-  // Portfolio cards: stagger by visual order.
-  document.querySelectorAll('#projects .project').forEach((card, i) => {
-    add(card, {delay:Math.min(i * 85, 430)});
-  });
+  // Home block shells have one shared scroll entrance in blocos-home.mjs.
+  // Leave the legacy reveal for headlines and the existing Motion stage only.
+  add(document.querySelector('#motion .stage'), {variant:'scale', delay:130, line:true});
 
   // Briefing cards and steps are deliberately excluded from reveal animation.
 
