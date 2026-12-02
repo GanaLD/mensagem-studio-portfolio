@@ -1,6 +1,6 @@
 /* This preview-only scene inherits the existing 3D camera path and original artwork. */
-#motion[data-casa-processo]{position:relative;min-height:235vh;min-height:235svh;margin:0;padding:0;isolation:isolate;--casa-panel:#164dda;background:var(--casa-panel);content-visibility:visible;contain:none;scroll-margin-top:0}
-.ms-processo-casa-stage{position:sticky;inset-block-start:0;isolation:isolate;width:100%;height:100vh;height:100svh;overflow:hidden;background:var(--casa-panel)}
+#motion[data-casa-processo]{position:relative;min-height:235vh;min-height:235svh;margin:0;padding:0;isolation:isolate;content-visibility:visible;contain:none;scroll-margin-top:0}
+.ms-processo-casa-stage{position:sticky;inset-block-start:0;isolation:isolate;width:100%;height:100vh;height:100svh;overflow:hidden}
 .ms-processo-casa-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
 .ms-processo-casa-stage iframe{background:#14201a;opacity:0}
 .ms-processo-casa-stage.is-exploring iframe{pointer-events:auto}
