@@ -1252,7 +1252,7 @@ body{overflow-x:clip!important}
 <!-- Metricool website analytics -->
 
 <link rel="stylesheet" href="./react-bits-border-glow/border-glow-service-cards.css?v=20260920-react-bits-border-glow-v2">
-<link rel="stylesheet" href="./assets/casa-processo.css?v=20261201-casa-azul-v1">
+<link rel="stylesheet" href="./assets/casa-processo.css?v=20261202-casa-sem-bloco">
 </head>
 <body>
 <!-- HOME_SECTION_NAV_HTML_START -->
@@ -2217,10 +2217,17 @@ bindTabs('#pdfTabs',()=>{});
 #msUnifiedHeroStage .hero-sticky .video-scroll-meter{display:none!important}
 #msUnifiedHeroStage #heroVideo{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 50%!important}
 #msUnifiedHeroStage.is-cena-loading .cena-hero-shared-ui{visibility:hidden!important;opacity:0!important}
-#msCenaHeroGate{position:absolute;z-index:46;left:50%;bottom:max(116px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(430px,calc(100% - 32px));padding:18px;border:1px solid #ffda2780;background:#132348ea;box-shadow:0 0 24px #ffda2724;color:#f4f5ef;font:13px/1.5 Inter,Arial,sans-serif;text-align:center;pointer-events:auto;backdrop-filter:blur(12px)}
-#msCenaHeroGate[hidden]{display:none!important}
-#msCenaHeroGate p{margin:0 0 10px;color:#ffda27}
-#msCenaHeroGate button{min-height:44px;padding:10px 14px;margin:5px;border:1px solid #ffda2770;background:#101b35;color:#f4f5ef;font:700 11px Inter,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+#msCenaHeroGate{position:absolute;z-index:46;inset:0;display:grid;place-items:center;overflow:auto;padding:max(76px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at center,#111c2b,#030910 75%);color:#eef3ff;text-align:center;pointer-events:auto}
+#msCenaHeroGate[hidden],#msCenaHeroGate [hidden]{display:none!important}
+#msCenaHeroGate .ms-cena-loader-ring{margin:0 auto 22px;width:64px;height:64px;border-radius:50%;border:1px solid #ffda2745;border-top-color:#ffda27;box-shadow:0 0 36px #ffda2730;animation:ms-cena-notebook-turn 1.6s linear infinite}
+#msCenaHeroGate.is-error .ms-cena-loader-ring{animation:none;border-color:#ffda2759}
+@keyframes ms-cena-notebook-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#msCenaHeroGate .ms-cena-loader-ring{animation:none}}
+#msCenaHeroGate strong{display:block;font-size:clamp(27px,5vw,53px);line-height:1;letter-spacing:-.048em}
+#msCenaHeroGate p{margin:13px 0;color:#eff5ff;font-size:14px;line-height:1.5}
+#msCenaHeroGate progress{display:block;margin:0 auto 19px;width:min(65vw,290px);height:4px;accent-color:#ffda27}
+#msCenaHeroGate button{min-height:44px;padding:8px 13px;margin:3px;border:1px solid #e0edff69;background:#080f19d9;color:#f5f9ff;font:700 12px/1.2 Inter,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+#msCenaHeroGate button:focus-visible{outline:2px solid #ffda27;outline-offset:3px}
 @media(max-width:760px){
   #msUnifiedHeroStage{height:100svh}
   #msUnifiedHeroStage .cena-hero-1-sticky,#msUnifiedHeroStage .hero-sticky{height:100svh!important;min-height:100svh!important}
@@ -2246,10 +2253,31 @@ bindTabs('#pdfTabs',()=>{});
 
   const gate=document.createElement('div');
   gate.id='msCenaHeroGate';gate.hidden=true;
-  gate.innerHTML='<p role="status" aria-live="polite">Preparando a cena do notebook…</p><button type="button" data-retry hidden>Tentar novamente</button><button type="button" data-continue>Continuar pela página ↓</button>';
+  gate.innerHTML=`<div><div class="ms-cena-loader-ring" aria-hidden="true"></div>
+    <strong>Preparando a cena do notebook</strong>
+    <p role="status">Conectando ao visualizador 3D…</p>
+    <progress max="100" aria-label="Carregamento da cena do notebook"></progress>
+    <button type="button" data-retry hidden>Tentar novamente</button></div>`;
   stage.append(gate);
+  const gateStatus=gate.querySelector('p'),gateBar=gate.querySelector('progress'),retry=gate.querySelector('[data-retry]');
+  const loading=(label,progress)=>{
+    gateStatus.textContent=label;
+    if(Number.isFinite(progress))gateBar.value=progress;else gateBar.removeAttribute('value');
+  };
   const state={ready:false,error:false,bypassed:false,progress:0,waiting:false};
-  let raf=0,lastScene=-1,lastMode='',previousY=scrollY,correcting=false,pendingScroll=null;
+  // A direct section link is intentional; a normal Home visit starts with the full notebook.
+  const directSection=Boolean(location.hash&&document.getElementById(location.hash.slice(1))?.offsetTop>=heroSection.offsetTop);
+  let scrollLocked=!directSection,loadTimer=0,lastPercent=-1;
+  const arm=()=>{
+    clearTimeout(loadTimer);
+    if(!state.ready&&!state.error)loadTimer=setTimeout(()=>{
+      if(state.ready)return;
+      state.error=true;
+      loading('O ambiente 3D não terminou de carregar. Tente novamente.');
+      schedule();
+    },18000);
+  };
+  let raf=0,lastScene=-1,lastMode='',correcting=false,pendingScroll=null;
   const clamp=n=>Math.max(0,Math.min(1,n));
   const holdScroll=top=>{
     if(correcting){pendingScroll=top;return;}
@@ -2277,11 +2305,9 @@ bindTabs('#pdfTabs',()=>{});
     const handoffY=heroSection.offsetTop;
     const heroEnd=heroSection.offsetTop+Math.max(1,heroSection.offsetHeight-innerHeight);
     const span=Math.max(1,handoffY-sceneStart);
-    if(y<sceneStart-10||(state.bypassed&&y<=sceneStart+2&&previousY>sceneStart+2))state.bypassed=false;
-    const crossesPending=previousY<handoffY&&y>=handoffY&&y<=heroEnd;
-    state.waiting=!state.ready&&!state.bypassed&&((y>=sceneStart&&y<handoffY)||crossesPending);
+    if(!scrollLocked&&y<=sceneStart+2&&!location.hash)scrollLocked=true;
+    state.waiting=!state.ready&&(scrollLocked||(y>=sceneStart&&y<handoffY));
     if(state.waiting&&y>sceneStart){holdScroll(sceneStart);y=sceneStart;}
-    previousY=y;
     const scenePage=state.ready?clamp((y-sceneStart)/span):0;
     const sceneProgress=clamp(scenePage/.995);
     state.progress=sceneProgress;
@@ -2301,7 +2327,9 @@ bindTabs('#pdfTabs',()=>{});
     stage.classList.toggle('is-after',mode==='after');
     stage.classList.toggle('is-cena-loading',mode==='scene'&&!state.ready&&!state.bypassed);
     gate.hidden=mode!=='scene'||state.ready||state.bypassed;
-    gate.querySelector('[data-retry]').hidden=!state.error;
+    retry.hidden=!state.error;
+    gateBar.hidden=state.error;
+    gate.classList.toggle('is-error',state.error);
     stage.style.setProperty('--unified-hero-meter',String(mode==='scene'?sceneProgress:heroMeter()));
     postScene(mode==='scene'?sceneProgress:1);
   };
@@ -2310,14 +2338,23 @@ bindTabs('#pdfTabs',()=>{});
   addEventListener('resize',schedule,{passive:true});
   addEventListener('orientationchange',schedule,{passive:true});
   frame.addEventListener('load',()=>{lastScene=-1;queryScene();schedule()});
-  gate.querySelector('[data-continue]').addEventListener('click',()=>{state.bypassed=true;holdScroll(heroSection.offsetTop);schedule()});
-  gate.querySelector('[data-retry]').addEventListener('click',()=>{state.ready=false;state.error=false;state.bypassed=false;gate.querySelector('p').textContent='Preparando a cena do notebook…';frame.src=frame.dataset.src;lastScene=-1;schedule()});
+  retry.addEventListener('click',()=>{
+    state.ready=false;state.error=false;lastPercent=-1;
+    loading('Conectando ao visualizador 3D…');
+    const url=new URL(frame.dataset.src,location.href);url.searchParams.set('retry',Date.now());
+    frame.src=url.href;lastScene=-1;arm();schedule();
+  });
   addEventListener('message',event=>{
     if(event.source!==frame.contentWindow)return;
     const data=event.data;
-    if(data?.type==='MS_CENA_HERO_READY'){state.ready=true;state.error=false;}
-    else if(data?.type==='MS_CENA_HERO_ERROR'){state.ready=false;state.error=true;gate.querySelector('p').textContent='A cena não pôde ser preparada. Tente novamente ou continue pela página.';}
-    else if(data?.type==='MS_CENA_HERO_LOAD'&&!state.error){gate.querySelector('p').textContent=`Preparando a cena do notebook… ${Math.round(clamp(Number(data.progress)/100)*100)}%`;}
+    if(data?.type==='MS_CENA_HERO_READY'){state.ready=true;state.error=false;clearTimeout(loadTimer);}
+    else if(data?.type==='MS_CENA_HERO_ERROR'){state.ready=false;state.error=true;clearTimeout(loadTimer);loading('Não foi possível abrir o ambiente 3D. Tente novamente.');}
+    else if(data?.type==='MS_CENA_HERO_LOAD'&&!state.error&&!state.ready){
+      const value=Number(data.progress),p=Number.isFinite(value)?Math.min(99,Math.round(clamp(value/100)*100)):null;
+      const label=typeof data.label==='string'&&data.label.trim()?data.label:'Carregando o ambiente…';
+      loading(p===null||p===0?label:`${label} ${p}%`,p);
+      if(p!==null&&p>lastPercent){lastPercent=p;arm();}
+    }
     else if(data?.type==='MS_CENA_HERO_BOOT')queryScene();
     else return;
     lastScene=-1;schedule();
@@ -2325,6 +2362,7 @@ bindTabs('#pdfTabs',()=>{});
   window.MSCenaHero={get ready(){return state.ready},get bypassed(){return state.bypassed},metrics:()=>({...state,gateVisible:!gate.hidden})};
   /* Assign the source after moving the iframe and installing listeners: reparenting a loaded iframe restarts its document. */
   if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;
+  arm();
   queryScene();
   schedule();
 })();
