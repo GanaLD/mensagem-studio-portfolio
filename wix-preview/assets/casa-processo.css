@@ -12,8 +12,19 @@
 .ms-processo-casa-copy [data-casa-status]{font-size:clamp(12px,1.4vw,15px);line-height:1.45;color:#eef3fa;margin:12px 0 0}
 .ms-processo-casa-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .ms-processo-casa-actions button,.ms-processo-casa-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border:1px solid #e0edff69;color:#f5f9ff;background:#080f19d9;font:700 12px/1.2 Inter,Arial,sans-serif;text-decoration:none;cursor:pointer;pointer-events:auto}
-.ms-processo-casa-actions button[data-casa-walk],.ms-processo-casa-actions button[data-casa-start]{background:#ffda27;border-color:#ffda27;color:#101b2b}
+.ms-processo-casa-actions button[data-casa-start]{background:#ffda27;border-color:#ffda27;color:#101b2b}
 .ms-processo-casa-actions [hidden]{display:none!important}
+/* The real free-walk action is revealed in the center at the end of the guided route. */
+.ms-processo-casa-stage>[data-casa-walk]{position:absolute;top:50%;left:50%;z-index:4;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;gap:.7em;width:max-content;max-width:calc(100% - 36px);min-height:56px;padding:12px 22px;border:1px solid #ffeb83;border-radius:999px;background:#ffda27;color:#101b2b;box-shadow:0 6px 28px #030910ba,0 0 0 3px #ffda274f;font:800 clamp(15px,2.6vw,20px)/1.15 Inter,Arial,sans-serif;text-align:center;cursor:pointer;touch-action:manipulation;pointer-events:auto;animation:ms-casa-walk-pulse 2.1s ease-out 2}
+.ms-processo-casa-stage>[data-casa-walk]::after{content:"";flex:0 0 .48em;width:.48em;height:.48em;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-right:.18em}
+.ms-processo-casa-stage>[data-casa-walk][hidden]{display:none!important}
+.ms-processo-casa-stage>[data-casa-walk]:hover{background:#ffeb83}
+.ms-processo-casa-stage>[data-casa-walk]:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@keyframes ms-casa-walk-pulse{
+  0%,100%{box-shadow:0 6px 28px #030910ba,0 0 0 3px #ffda274f}
+  70%{box-shadow:0 6px 28px #030910ba,0 0 0 13px #ffda2700}
+}
+@media(prefers-reduced-motion:reduce){.ms-processo-casa-stage>[data-casa-walk]{animation:none}}
 .ms-processo-casa-actions :focus-visible{outline:2px solid #ffda27;outline-offset:3px}
 .ms-processo-casa-stage.is-exploring .ms-processo-casa-copy{left:auto;right:var(--pad,24px);top:max(78px,env(safe-area-inset-top));bottom:auto;width:auto}
 .ms-processo-casa-stage.is-exploring .ms-processo-casa-copy h2,.ms-processo-casa-stage.is-exploring .kicker,.ms-processo-casa-stage.is-exploring [data-casa-status]{display:none}

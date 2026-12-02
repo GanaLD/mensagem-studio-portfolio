@@ -5,6 +5,13 @@ if(house){
   const copy=stage.querySelector('.ms-processo-casa-copy');
   const status=copy.querySelector('[data-casa-status]'), start=copy.querySelector('[data-casa-start]');
   const walk=copy.querySelector('[data-casa-walk]'), stop=copy.querySelector('[data-casa-stop]');
+  const retryPlayer=document.createElement('button');
+  retryPlayer.type='button';retryPlayer.hidden=true;
+  retryPlayer.dataset.casaRetryPlayer='';
+  retryPlayer.textContent='Tentar a exploração novamente';
+  walk.before(retryPlayer);
+  // Keep recovery in the actions row; only the actual walk action belongs at center stage.
+  stage.insertBefore(walk,copy);
   const next=copy.querySelector('[data-casa-next]'), replay=copy.querySelector('[data-casa-replay]');
   const gate=stage.querySelector('[data-casa-gate]'), gateText=gate.querySelector('[data-casa-gate-detail]');
   const meter=gate.querySelector('progress'), instructions=copy.querySelector('[data-casa-instructions]');
@@ -51,10 +58,14 @@ if(house){
   function stopExploring(focus=false){
     if(!state.exploring)return;
     state.exploring=false;
-    if(focus)requestAnimationFrame(()=>{if(!walk.hidden)walk.focus({preventScroll:true});});
-    else frame.blur();
+    if(!focus)frame.blur();
     schedule();
+    if(focus)requestAnimationFrame(()=>{
+      const target=!walk.hidden?walk:!retryPlayer.hidden?retryPlayer:next;
+      target.focus({preventScroll:true});
+    });
   }
+  const canStartWalk=()=>state.visual&&state.ready&&!state.cinematic&&!state.playerError&&state.entryProgress===1&&state.progress===1&&state.active&&!state.exploring;
   function sync(){
     raf=0;
     if(!zone&&!state.active&&!state.exploring)return;
@@ -78,9 +89,12 @@ if(house){
       frame.contentWindow?.postMessage({type:'MS_CASA_HERO_STATE',active:state.active,progress:state.progress,explore:state.exploring},origin);
       last=key;
     }
-    const canWalk=state.visual&&state.ready&&!state.cinematic&&state.progress>=.995&&active&&!state.exploring;
-    walk.hidden=!canWalk&&!(state.playerError&&active);
-    walk.textContent=state.playerError?'Tentar a exploração novamente':'Andar no ambiente';
+    const canWalk=canStartWalk();
+    walk.hidden=!canWalk;
+    retryPlayer.hidden=!(state.visual&&state.playerError&&active&&!state.cinematic);
+    if(state.visual&&state.ready&&!state.cinematic){
+      setStatus(canWalk?'Percurso concluído. Clique em Andar no ambiente para explorar.':'Role para acompanhar a entrada e percorrer a Casa.');
+    }
     stop.hidden=!state.exploring;
     instructions.hidden=!state.exploring;
     replay.hidden=!state.visual||state.exploring||fraction<.36;
@@ -102,12 +116,13 @@ if(house){
     entryAnchor=0;entered=true;
     house.scrollIntoView({behavior:'instant',block:'start'});schedule();
   });
+  retryPlayer.addEventListener('click',()=>{
+    if(!state.visual||!state.playerError||state.cinematic)return;
+    state.playerError=false;retryPlayer.hidden=true;setStatus('Preparando personagem…');
+    frame.contentWindow?.postMessage({type:'MS_CASA_HERO_RETRY_PLAYER'},origin);
+  });
   walk.addEventListener('click',()=>{
-    if(state.playerError){
-      state.playerError=false;walk.hidden=true;setStatus('Preparando personagem…');
-      frame.contentWindow?.postMessage({type:'MS_CASA_HERO_RETRY_PLAYER'},origin);return;
-    }
-    if(!state.visual||!state.ready||state.cinematic||state.progress<.995)return;
+    if(!canStartWalk())return;
     state.exploring=true;sync();frame.focus({preventScroll:true});
   });
   stop.addEventListener('click',()=>stopExploring(true));
@@ -141,7 +156,7 @@ if(house){
         schedule();break;
       case 'MS_CASA_HERO_READY':
         state.ready=true;state.playerError=false;
-        setStatus(state.cinematic?'Percurso cinematográfico · role para acompanhar':'Ande no ambiente ou continue rolando.');
+        if(state.cinematic)setStatus('Percurso cinematográfico · role para acompanhar');
         break;
       case 'MS_CASA_HERO_PLAYER_ERROR':
         state.ready=false;state.playerError=true;stopExploring();setStatus('O passeio continua disponível. Você pode tentar os controles novamente.');break;

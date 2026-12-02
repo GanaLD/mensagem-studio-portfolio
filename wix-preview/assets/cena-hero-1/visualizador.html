@@ -41,6 +41,26 @@ html.ms-cena-hero-embedded #loading{display:none!important}
 (()=>{
   const TYPE='MS_CENA_HERO_PROGRESS';
   let pending=0,announced=false,timer=0,lastLoad=-1,lastLoadLabel='Carregando o ambiente…';
+  let paintPending=false,paintEpoch=0;
+  const probe=document.createElement('canvas');
+  probe.width=24;probe.height=14;
+  const pixels=probe.getContext('2d',{willReadFrequently:true});
+  const frameExists=api=>{
+    const renderer=api.renderer,canvas=renderer?.domElement,context=renderer?.getContext();
+    if(!pixels||!canvas||!canvas.width||!canvas.height||!context||context.isContextLost())return false;
+    // Capture the actual rendered frame while the WebGL drawing buffer is still valid.
+    renderer.render(api.scene,api.camera);
+    pixels.clearRect(0,0,24,14);
+    pixels.drawImage(canvas,0,0,24,14);
+    const data=pixels.getImageData(0,0,24,14).data;
+    let dark=255,light=0,visible=0;
+    for(let i=0;i<data.length;i+=4){
+      if(data[i+3]<128)continue;
+      const luma=(data[i]*3+data[i+1]*6+data[i+2])/10;
+      dark=Math.min(dark,luma);light=Math.max(light,luma);if(luma>20)visible++;
+    }
+    return visible>=30&&light-dark>=18&&!context.isContextLost();
+  };
   const clamp=n=>Math.max(0,Math.min(1,Number(n)||0));
   const post=message=>{try{parent.postMessage(message,'*')}catch(_){}};
   const stopPolling=()=>{if(timer){clearInterval(timer);timer=0}};
@@ -48,22 +68,39 @@ html.ms-cena-hero-embedded #loading{display:none!important}
     const api=window.sceneReview;
     if(!api||api.ready!==true||window.__notebookContextLost||typeof api.setProgress!=='function')return false;
     api.setProgress(clamp(pending));
-    if(!announced){announced=true;window.__notebookLoadError=null;post({type:'MS_CENA_HERO_LOAD',progress:100,label:'Cena pronta'});post({type:'MS_CENA_HERO_READY'})}
-    stopPolling();return true;
+    if(announced)return true;
+    if(paintPending)return false;
+    paintPending=true;
+    const epoch=paintEpoch;
+    requestAnimationFrame(()=>{
+      if(epoch!==paintEpoch)return;
+      try {
+        if(!frameExists(api)){paintPending=false;return;}
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          if(epoch!==paintEpoch)return;
+          paintPending=false;
+          if(window.sceneReview!==api||!api.ready||window.__notebookContextLost||api.renderer.getContext().isContextLost())return;
+          announced=true;window.__notebookLoadError=null;stopPolling();
+          post({type:'MS_CENA_HERO_READY',visibleFrame:true});
+        }));
+      }catch(error){reportError(error?.message||'Não foi possível desenhar o ambiente 3D.');}
+    });
+    return false;
   };
   const reportError=(message,recoverable=false)=>{
-    announced=false;stopPolling();if(window.sceneReview)window.sceneReview.ready=false;window.__notebookLoadError=String(message||'Não foi possível carregar a cena.');
+    announced=false;paintPending=false;paintEpoch++;stopPolling();if(window.sceneReview)window.sceneReview.ready=false;window.__notebookLoadError=String(message||'Não foi possível carregar a cena.');
     post({type:'MS_CENA_HERO_ERROR',message:window.__notebookLoadError,recoverable});
   };
   const respondStatus=()=>{
     const api=window.sceneReview;
-    if(api?.ready===true&&!window.__notebookContextLost&&typeof api.setProgress==='function')post({type:'MS_CENA_HERO_READY'});
+    if(announced&&api?.ready===true&&!window.__notebookContextLost)post({type:'MS_CENA_HERO_READY',visibleFrame:true});
+    else if(api?.ready===true&&!window.__notebookContextLost)apply();
     else if(window.__notebookLoadError)post({type:'MS_CENA_HERO_ERROR',message:window.__notebookLoadError,recoverable:window.__notebookContextLost===true});
     else post({type:'MS_CENA_HERO_LOAD',progress:Math.max(0,lastLoad),label:lastLoadLabel});
   };
   addEventListener('ms-notebook-load',event=>{
     const progress=Math.round(clamp(Number(event.detail?.progress)/100)*100);
-    lastLoadLabel=String(event.detail?.label||'Carregando o ambiente…');
+    lastLoadLabel=progress>=100?'Preparando o primeiro quadro…':String(event.detail?.label||'Carregando o ambiente…');
     if(progress===lastLoad)return;lastLoad=progress;
     post({type:'MS_CENA_HERO_LOAD',progress,label:lastLoadLabel});
   });
