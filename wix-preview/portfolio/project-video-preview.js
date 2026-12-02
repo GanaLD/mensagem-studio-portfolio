@@ -140,5 +140,5 @@
   };
 
   // Keep one scroll animation: the full cards rise into their grid slots.
-  load('./projects-services-footer.js?v=20261202-cristo-olho-v1', 'projects-services-footer-production-v1');
+  load('./projects-services-footer.js?v=20261202-mago-olho-cristo', 'projects-services-footer-production-v1');
 })();
