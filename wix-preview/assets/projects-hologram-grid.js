@@ -99,8 +99,8 @@ import * as THREE from "./motion/vendor/three/three.module.min.js";
   const globeGroup = new THREE.Group();
   orbitGroup.add(globeGroup);
 
-  const lime = 0xc9ff36;
-  const aqua = 0x7effe3;
+  const lime = 0xffda27;
+  const aqua = 0x759cff;
 
   const outerGeometry = new THREE.SphereGeometry(3.18, 38, 26);
   const outerMaterial = new THREE.MeshBasicMaterial({
