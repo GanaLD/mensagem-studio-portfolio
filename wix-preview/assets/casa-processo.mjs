@@ -5,20 +5,26 @@ if(house){
   const copy=stage.querySelector('.ms-processo-casa-copy');
   const status=copy.querySelector('[data-casa-status]'), start=copy.querySelector('[data-casa-start]');
   const walk=copy.querySelector('[data-casa-walk]'), stop=copy.querySelector('[data-casa-stop]');
+  const handoff=document.createElement('div');
+  handoff.className='ms-casa-handoff';handoff.hidden=true;
+  const handoffLabel=document.createElement('span');
+  handoffLabel.className='ms-casa-handoff-label';handoffLabel.textContent='Exploração livre · 3D';
+  const handoffNotice=document.createElement('p');
+  handoffNotice.className='ms-casa-handoff-notice';handoffNotice.setAttribute('role','status');handoffNotice.hidden=true;
   const retryPlayer=document.createElement('button');
   retryPlayer.type='button';retryPlayer.hidden=true;
   retryPlayer.dataset.casaRetryPlayer='';
-  retryPlayer.textContent='Tentar a exploração novamente';
-  walk.before(retryPlayer);
-  // Keep recovery in the actions row; only the actual walk action belongs at center stage.
-  stage.insertBefore(walk,copy);
+  retryPlayer.textContent='Tentar novamente';
+  walk.textContent='Entrar na casa';
+  handoff.append(handoffLabel,walk,handoffNotice,retryPlayer);
+  stage.insertBefore(handoff,copy);
   const next=copy.querySelector('[data-casa-next]'), replay=copy.querySelector('[data-casa-replay]');
   const gate=stage.querySelector('[data-casa-gate]'), gateText=gate.querySelector('[data-casa-gate-detail]');
   const meter=gate.querySelector('progress'), instructions=copy.querySelector('[data-casa-instructions]');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'), origin=location.origin;
   const clamp=x=>Math.max(0,Math.min(1,x));
   const state={loaded:false,visual:false,ready:false,cinematic:false,exploring:false,active:false,progress:0,entryProgress:0,blocked:false,error:false,playerError:false,loadProgress:0,entryEngine:'css'};
-  let raf=0,last='',zone=false,entry=null,entryAnchor=null,entered=false,activation=0,frameTimer=0;
+  let raf=0,last='',zone=false,entry=null,entryAnchor=null,trackStartUnits=0,entered=false,activation=0,frameTimer=0;
   function setStatus(text){if(status.textContent!==text)status.textContent=text;}
   function setGate(text,n=null){
     if(gateText.textContent!==text)gateText.textContent=text;
@@ -42,7 +48,8 @@ if(house){
     frameTimer=setTimeout(()=>{
       if(current===activation&&!state.visual&&!state.error&&state.loadProgress===0)fail('A conexão não iniciou o carregamento.');
     },45000);
-    entered=false;entryAnchor=null;last='';start.hidden=true;frame.style.opacity='0';
+    entered=false;entryAnchor=null;trackStartUnits=0;last='';start.hidden=true;frame.style.opacity='0';
+    house.style.removeProperty('--casa-runway-min');
     setGate('Conectando ao visualizador 3D…',0);
     frame.src=frame.dataset.src;
     schedule();
@@ -51,6 +58,7 @@ if(house){
     clearTimeout(frameTimer);
     Object.assign(state,{error:true,visual:false,ready:false,playerError:false,blocked:false});
     stopExploring();frame.removeAttribute('src');frame.style.opacity='0';
+    house.style.removeProperty('--casa-runway-min');
     start.hidden=false;start.textContent='Tentar novamente';
     setGate(message+' Tente novamente ou continue pela página.');
     schedule();
@@ -69,31 +77,50 @@ if(house){
   function sync(){
     raf=0;
     if(!zone&&!state.active&&!state.exploring)return;
-    const top=house.getBoundingClientRect().top;
-    const travel=Math.max(1,house.offsetHeight-stage.offsetHeight), fraction=clamp(-top/travel);
-    const active=top<stage.offsetHeight*.60&&top+house.offsetHeight>stage.offsetHeight*.45&&!document.hidden;
-    if(state.exploring&&(!active||fraction<.68&&!reduced.matches))stopExploring();
+    const top=house.getBoundingClientRect().top, height=Math.max(1,stage.offsetHeight);
+    const travel=Math.max(1,house.offsetHeight-height), fraction=clamp(-top/travel);
+    const active=top<height*.60&&top+house.offsetHeight>height*.45&&!document.hidden;
     state.active=active;
     if(state.visual&&top<=5&&active&&!entered){
       entered=true;
-      // On a slow connection, resume the same entrance rather than jumping
-      // to the interior. A late arrival still has an explicit replay below.
+      // Begin from the first frame, even when the visual viewer was slow to arrive.
       entryAnchor=Math.min(fraction,.999);
+      trackStartUnits=Math.max(0,-top)/height;
     }
-    const local=entryAnchor===null?0:clamp((fraction-entryAnchor)/(1-entryAnchor));
+    const desktopTrack=state.visual&&!state.cinematic&&!reduced.matches&&entered;
+    const trackUnits=Math.max(1.45,3-trackStartUnits);
+    // Reserve a full viewport for the handoff without making the normal route longer.
+    // If the scene started late, grow only enough to fit the animation and the same handoff.
+    const runway=desktopTrack&&trackStartUnits+trackUnits>3?`${Math.ceil(height*(2+trackStartUnits+trackUnits))}px`:'';
+    if(house.style.getPropertyValue('--casa-runway-min')!==runway)house.style.setProperty('--casa-runway-min',runway);
+    const local=entryAnchor===null?0:desktopTrack?clamp((-top/height-trackStartUnits)/trackUnits):clamp((fraction-entryAnchor)/(1-entryAnchor));
+    if(state.exploring&&(!active||desktopTrack&&local<.9))stopExploring();
     state.entryProgress=reduced.matches&&state.visual?1:state.exploring?1:clamp(local/.15);
-    state.progress=reduced.matches&&state.visual?1:state.exploring?1:clamp((local-.15)/.73);
+    state.progress=reduced.matches&&state.visual?1:state.exploring?1:desktopTrack?clamp((local-.15)/.85):clamp((local-.15)/.73);
     if(state.visual)renderEntry(state.entryProgress);
     const key=[state.active,state.progress.toFixed(5),state.exploring].join(':');
     if(state.visual&&last!==key){
       frame.contentWindow?.postMessage({type:'MS_CASA_HERO_STATE',active:state.active,progress:state.progress,explore:state.exploring},origin);
       last=key;
     }
+    const completed=state.visual&&active&&state.entryProgress===1&&state.progress===1&&!state.exploring;
+    const showHandoff=completed&&!state.cinematic;
     const canWalk=canStartWalk();
+    const showRetry=showHandoff&&state.playerError;
+    const noticeText=showRetry?'Não foi possível preparar os controles 3D.':'Preparando os controles 3D…';
+    if(showHandoff&&!canWalk&&handoffNotice.textContent!==noticeText)handoffNotice.textContent=noticeText;
+    handoff.hidden=!showHandoff;
+    handoff.classList.toggle('is-pending',showHandoff&&!canWalk&&!showRetry);
+    handoffNotice.hidden=!showHandoff||canWalk;
+    if(canWalk&&document.activeElement===retryPlayer)requestAnimationFrame(()=>{if(!walk.hidden)walk.focus({preventScroll:true});});
     walk.hidden=!canWalk;
-    retryPlayer.hidden=!(state.visual&&state.playerError&&active&&!state.cinematic);
-    if(state.visual&&state.ready&&!state.cinematic){
-      setStatus(canWalk?'Percurso concluído. Clique em Andar no ambiente para explorar.':'Role para acompanhar a entrada e percorrer a Casa.');
+    retryPlayer.hidden=!showRetry;
+    if(state.visual&&state.cinematic){
+      setStatus(completed?'Percurso concluído. Neste dispositivo, a Casa funciona no modo vídeo.':'Percurso cinematográfico · role para acompanhar.');
+    }else if(completed){
+      setStatus('Percurso guiado concluído.');
+    }else if(state.visual&&state.ready){
+      setStatus('Role para acompanhar a entrada e percorrer a Casa.');
     }
     stop.hidden=!state.exploring;
     instructions.hidden=!state.exploring;
@@ -113,13 +140,13 @@ if(house){
   }
   start.addEventListener('click',prime);
   replay.addEventListener('click',()=>{
-    entryAnchor=0;entered=true;
+    entryAnchor=0;trackStartUnits=0;entered=true;
     house.scrollIntoView({behavior:'instant',block:'start'});schedule();
   });
   retryPlayer.addEventListener('click',()=>{
     if(!state.visual||!state.playerError||state.cinematic)return;
-    state.playerError=false;retryPlayer.hidden=true;setStatus('Preparando personagem…');
-    frame.contentWindow?.postMessage({type:'MS_CASA_HERO_RETRY_PLAYER'},origin);
+    state.playerError=false;setStatus('Preparando personagem…');
+    frame.contentWindow?.postMessage({type:'MS_CASA_HERO_RETRY_PLAYER'},origin);schedule();
   });
   walk.addEventListener('click',()=>{
     if(!canStartWalk())return;
@@ -181,6 +208,7 @@ if(house){
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',schedule,{passive:true});
   document.addEventListener('visibilitychange',schedule);
+  reduced.addEventListener?.('change',schedule);
   start.hidden=false;
   window.MSCasaProcesso={metrics:()=>({...state})};
 }
