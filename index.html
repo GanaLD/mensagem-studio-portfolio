@@ -868,7 +868,6 @@ body{overflow-x:clip!important}
 #hero>.hero-sticky{position:-webkit-sticky!important;position:sticky!important;top:0!important;height:100vh!important;min-height:100vh!important;overflow:hidden!important}
 @supports (height:100dvh){#hero>.hero-sticky{height:100dvh!important;min-height:100dvh!important}}
 </style>
-<link rel="stylesheet" href="./react-bits-border-glow/border-glow-service-cards.css?v=20260920-react-bits-border-glow-v2">
 
 <style id="ms-mobile-hotfix-20260923">
 /* MOBILE PARITY V2 — desktop implementations adapted to touch without reverting visual language. */
@@ -1170,7 +1169,7 @@ body{overflow-x:clip!important}
 @media(max-width:760px){
   /* Keep the GSAP case canvas fully painted on mobile, especially case 02. */
   #word .word-case-panel[data-word-case="1"]{background:#050605!important}
-  #word .word-case-panel[data-word-case="1"] .word-case-mago{
+  #word .word-case-panel[data-word-case="1"] .word-case-manipulacao{
     display:block!important;
     width:100%!important;
     height:100%!important;
@@ -1253,6 +1252,47 @@ body{overflow-x:clip!important}
 </style>
 <!-- Metricool website analytics -->
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"31b9a47339aaf75131c9c239395baba9"})});</script>
+
+<link rel="stylesheet" href="./react-bits-border-glow/border-glow-service-cards.css?v=20260920-react-bits-border-glow-v2">
+<link rel="stylesheet" href="./assets/casa-processo.css?v=20261202-entrar-na-casa">
+<link rel="stylesheet" href="./assets/blocos-home.css?v=20261202-azul-amarelo">
+<style id="ms-touch-polish">
+@media(max-width:760px){
+  #services .ms-mobile-services-rail{
+    --ms-touch-card-width:min(78vw,280px);
+    padding-inline:calc((100% - var(--ms-touch-card-width))/2)!important;
+    scroll-padding-inline:0!important;
+    touch-action:pan-x pan-y;
+  }
+  #services .ms-mobile-service-card{
+    flex-basis:var(--ms-touch-card-width)!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+    transform:perspective(800px) rotateY(var(--ms-card-tilt,0deg)) scale(var(--ms-card-scale,1))!important;
+  }
+  #services .ms-mobile-service-card:focus-visible{outline:2px solid #ffda27;outline-offset:3px}
+  #msServicesMobileFallback .ms-touch-cue{display:flex;align-items:center;justify-content:space-between;
+    gap:8px;padding:0 max(18px,calc((100% - 510px)/2));margin:0;color:#e5edff;
+    font:700 11px/1.5 Inter,Arial,sans-serif;letter-spacing:.05em}
+  #msServicesMobileFallback .ms-touch-index{color:#ffda27;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #word.ms-word-mobile-gsap{height:calc(100svh + 300vw);min-height:0}
+  #word.ms-word-mobile-gsap .word-sticky{position:sticky;top:0;height:100svh}
+  #word.ms-word-mobile-gsap :is(.word-case-visuals,.word-copy-track){width:400%}
+  #word.ms-word-mobile-gsap :is(.word-case-panel,.word-case-copy){width:25%;flex-basis:25%}
+  #word .word-main{overflow-wrap:anywhere}
+  #word:not(.ms-word-mobile-gsap) .word-sticky{height:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(70svh,auto)}
+  #word:not(.ms-word-mobile-gsap) :is(.word-case-visuals,.word-copy-track){display:contents}
+  #word:not(.ms-word-mobile-gsap) .word-shade{display:none}
+  #word:not(.ms-word-mobile-gsap) :is(.word-case-panel,.word-case-copy){grid-column:1;width:100%;height:auto}
+  #word:not(.ms-word-mobile-gsap) .word-case-copy{background:linear-gradient(90deg,#050605a8,#05060520);opacity:1!important;visibility:visible!important}
+  #word:not(.ms-word-mobile-gsap) [data-word-case="0"],#word:not(.ms-word-mobile-gsap) [data-word-copy="0"]{grid-row:1}
+  #word:not(.ms-word-mobile-gsap) [data-word-case="1"],#word:not(.ms-word-mobile-gsap) [data-word-copy="1"]{grid-row:2}
+  #word:not(.ms-word-mobile-gsap) [data-word-case="2"],#word:not(.ms-word-mobile-gsap) [data-word-copy="2"]{grid-row:3}
+  #word:not(.ms-word-mobile-gsap) [data-word-case="3"],#word:not(.ms-word-mobile-gsap) [data-word-copy="3"]{grid-row:4}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+  #services .ms-mobile-service-card{transform:none!important}
+}
+</style>
 </head>
 <body>
 <!-- HOME_SECTION_NAV_HTML_START -->
@@ -1270,7 +1310,7 @@ body{overflow-x:clip!important}
     <iframe
       id="cenaHero1Frame"
       title="Cena Hero 1 — experiência 3D Mensagem Studio"
-      data-src="./assets/cena-hero-1/visualizador.html?embed=hero1&v=20261017-lossless-v6"
+      data-src="./assets/cena-hero-1/visualizador.html?embed=hero1&v=20261202-first-frame-3d"
       loading="eager"
       referrerpolicy="same-origin"
       sandbox="allow-scripts"
@@ -1283,7 +1323,7 @@ body{overflow-x:clip!important}
   </div>
 </section>
 <!-- CENA_HERO_1_PRODUCTION_END -->
-<section id="hero" class="content-layer"><div class="hero-sticky"><video id="heroVideo" class="hero-video" muted playsinline webkit-playsinline preload="none" poster="https://static.wixstatic.com/media/7992dba1-ceca-4a21-b8e6-14a673addafc/v1/fill/w_1080,h_1049,al_c/7992dba1-ceca-4a21-b8e6-14a673addafc" data-chunk-prefix="./assets/hero/hero-scroll"></video><div id="heroFullMedia" class="hero-full-media" aria-hidden="true"><img id="heroFullImage" alt=""><video id="heroFullVideo" muted loop playsinline preload="metadata"></video><iframe id="heroFullYouTube" class="hero-full-youtube" title="Showcase audiovisual" tabindex="-1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><span id="heroFullBadge" class="hero-full-badge"><i></i><b>PODCAST</b></span></div><div class="hero-shade"></div><div id="heroCaseStage" class="hero-case-stage"><div class="wrap hero-grid"><div class="hero-copy"><div class="kicker" id="heroCat">HTML</div><h2 id="heroTitle">IMERSÃO COMPLETA</h2><p id="heroDesc">esse HTML é um projeto imersivo e um serviço contratável para sua empresa.</p><div class="cta-row"><a class="btn primary ms-carousel-glass-btn" href="#projects">Ver projeto <b>↗</b></a><a class="btn ms-carousel-glass-btn" href="#services">Serviços <b>↓</b></a></div></div><div class="hero-art is-immersive"><img id="heroArt" alt="Projeto em destaque" src="https://static.wixstatic.com/media/7992dba1-ceca-4a21-b8e6-14a673addafc/v1/fill/w_1080,h_1049,al_c/7992dba1-ceca-4a21-b8e6-14a673addafc" width="1080" height="1049"><div id="heroImmersiveWrap" class="hero-immersive-wrap"><iframe id="heroImmersiveFrame" class="hero-immersive-character" title="Personagem 3D animado com asas" tabindex="-1" data-src="./assets/hero-immersive-3d/character.html?sequence=20261017-lossless-v2"></iframe><span id="heroImmersiveStatus" class="hero-immersive-status" role="status" aria-live="polite">Carregando personagem…</span></div><video id="heroCardVideo" class="hero-card-video" muted loop playsinline preload="none" src="./assets/hero/dermacast-laila.mp4"></video><model-viewer id="heroModel3D" class="hero-model-3d" data-src="./assets/hero-weapon/WEAPON_CYBERPUNK.glb" data-original-src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/76776a9a-dca3-45ab-9fef-8619cbb9b76a.glb" touch-action="pan-y" alt="Objeto 3D Arma Cyberpunk" camera-controls auto-rotate rotation-per-second="10deg" interaction-prompt="none" shadow-intensity="1.15" shadow-softness="0.8" exposure="1.05" environment-image="neutral" camera-target="auto auto auto" camera-orbit="0deg 75deg 103%" field-of-view="28deg" loading="eager"></model-viewer><span class="hero-3d-interaction" aria-hidden="true"><i></i><span><b>INTERAÇÃO 3D</b><small>ARRASTE · GIRE · ZOOM</small></span></span><span class="hero-podcast-badge" aria-hidden="true"><i></i><span><b>PODCAST</b></span></span></div></div></div><div class="hero-progress" id="heroProgress"><i class="on"></i><i></i></div><div class="hero-scroll-cue" aria-hidden="true"><span class="cue-label">Role para controlar</span><span class="cue-mouse"><span class="cue-wheel"></span></span><span class="cue-arrow"></span></div><div class="video-scroll-meter"><i></i></div></div></section>
+<section id="hero" class="content-layer"><div class="hero-sticky"><video id="heroVideo" class="hero-video" muted playsinline webkit-playsinline preload="none" poster="https://static.wixstatic.com/media/7992dba1-ceca-4a21-b8e6-14a673addafc/v1/fill/w_1080,h_1049,al_c/7992dba1-ceca-4a21-b8e6-14a673addafc" data-chunk-prefix="./assets/hero/hero-scroll"></video><div id="heroFullMedia" class="hero-full-media" aria-hidden="true"><img id="heroFullImage" alt=""><video id="heroFullVideo" muted loop playsinline preload="metadata"></video><iframe id="heroFullYouTube" class="hero-full-youtube" title="Showcase audiovisual" tabindex="-1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><span id="heroFullBadge" class="hero-full-badge"><i></i><b>PODCAST</b></span></div><div class="hero-shade"></div><div id="heroCaseStage" class="hero-case-stage"><div class="wrap hero-grid"><div class="hero-copy"><div class="kicker" id="heroCat">HTML</div><h2 id="heroTitle">IMERSÃO COMPLETA</h2><p id="heroDesc">esse HTML é um projeto imersivo e um serviço contratável para sua empresa.</p><div class="cta-row"><a class="btn primary ms-carousel-glass-btn" href="#projects">Ver projeto <b>↗</b></a><a class="btn ms-carousel-glass-btn" href="#services">Serviços <b>↓</b></a></div></div><div class="hero-art is-immersive"><img id="heroArt" alt="Projeto em destaque" src="https://static.wixstatic.com/media/7992dba1-ceca-4a21-b8e6-14a673addafc/v1/fill/w_1080,h_1049,al_c/7992dba1-ceca-4a21-b8e6-14a673addafc" width="1080" height="1049"><div id="heroImmersiveWrap" class="hero-immersive-wrap"><iframe id="heroImmersiveFrame" class="hero-immersive-character" title="Personagem 3D animado com asas" tabindex="-1" data-src="./assets/hero-immersive-3d/character.html?sequence=20261202-early-3d"></iframe><span id="heroImmersiveStatus" class="hero-immersive-status" role="status" aria-live="polite">Carregando personagem…</span></div><video id="heroCardVideo" class="hero-card-video" muted loop playsinline preload="none" src="./assets/hero/dermacast-laila.mp4"></video><model-viewer id="heroModel3D" class="hero-model-3d" data-src="./assets/hero-weapon/WEAPON_CYBERPUNK.glb" data-original-src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/76776a9a-dca3-45ab-9fef-8619cbb9b76a.glb" touch-action="pan-y" alt="Objeto 3D Arma Cyberpunk" camera-controls auto-rotate rotation-per-second="10deg" interaction-prompt="none" shadow-intensity="1.15" shadow-softness="0.8" exposure="1.05" environment-image="neutral" camera-target="auto auto auto" camera-orbit="0deg 75deg 103%" field-of-view="28deg" loading="eager"></model-viewer><span class="hero-3d-interaction" aria-hidden="true"><i></i><span><b>INTERAÇÃO 3D</b><small>ARRASTE · GIRE · ZOOM</small></span></span><span class="hero-podcast-badge" aria-hidden="true"><i></i><span><b>PODCAST</b></span></span></div></div></div><div class="hero-progress" id="heroProgress"><i class="on"></i><i></i></div><div class="hero-scroll-cue" aria-hidden="true"><span class="cue-label">Role para controlar</span><span class="cue-mouse"><span class="cue-wheel"></span></span><span class="cue-arrow"></span></div><div class="video-scroll-meter"><i></i></div></div></section>
 <section id="services" class="section content-layer"><div class="wrap"><div class="section-head"><div><div class="kicker">SERVIÇOS</div><h2>Do conceito à entrega.</h2></div><p>Uma frente integrada de design studio e creative studio para branding, direção de arte, vídeos, IA, 3D, web e experiências digitais.</p></div><div class="services-grid"><a class="service" href="./servicos/identidade-visual-branding/"><span class="num">01</span><div><h3>Branding</h3><p>Identidade visual, direção de arte, sistemas gráficos e posicionamento.</p></div></a><a class="service" href="./servicos/direcao-arte-campanhas/"><span class="num">02</span><div><h3>Imagem & KV</h3><p>Campanhas, peças publicitárias, manipulação, composição e key visuals.</p></div></a><a class="service" href="./servicos/fotos-ecommerce/"><span class="num">03</span><div><h3>E-commerce</h3><p>Tratamento, padronização e direção visual de produto para marketplaces e lojas online.</p></div></a><a class="service" href="./servicos/motion-design-vfx/"><span class="num">04</span><div><h3>Motion & Vídeo</h3><p>Motion design, VFX, animação e peças audiovisuais para campanhas e lançamentos.</p></div></a><a class="service" href="./servicos/modelagem-3d-produto/"><span class="num">05</span><div><h3>3D / CGI</h3><p>Modelagem, materiais, render, animação e experiências de produto em 3D.</p></div></a><a class="service" href="./servicos/sites-html/"><span class="num">06</span><div><h3>Web & Experiências</h3><p>Landing pages, sites e experiências digitais desenvolvidos pelo estúdio.</p></div></a></div><div id="msServicesMobileFallback" aria-label="Serviços em cards 3D para mobile"><div class="ms-mobile-services-rail"><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">01</span><h3>Social Media</h3><p>Posts, stories, carrosséis e pacotes de criativos.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">02</span><h3>Vídeo</h3><p>Reels, edição com motion, legendas, efeitos e vídeo PRO.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">03</span><h3>Produção</h3><p>Diária de serviços para captação e produção audiovisual.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">04</span><h3>Motion e VFX</h3><p>Animação de logotipo, motion design, VFX e packs de vídeo.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">05</span><h3>Fotos</h3><p>Correção, retoque avançado e pacotes de fotografia.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">06</span><h3>Manipulação</h3><p>Montagem, composição publicitária e composição complexa.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">07</span><h3>Identidade</h3><p>Manuais de identidade visual essenciais e completos.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">08</span><h3>Campanhas</h3><p>Key visual, pacotes visuais e direção de arte.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">09</span><h3>E-commerce</h3><p>Imagens de produto, kits de marketplace e banners comerciais.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">10</span><h3>Narrativa Visual</h3><p>Ilustração, personagens, roteiro publicitário e storyboard.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">11</span><h3>3D</h3><p>Modelagem de produto, render animado e ambientes 3D.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">12</span><h3>Web / HTML</h3><p>Landing pages, sites e experiências web pelo estúdio.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div></div><p class="service-landing-links" style="margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.7">Conheça também: <a href="/video-ia/" style="color:var(--green);text-decoration:underline;text-underline-offset:4px">Vídeos publicitários com IA</a><span aria-hidden="true"> · </span><a href="/landing-pages/" style="color:var(--green);text-decoration:underline;text-underline-offset:4px">Landing Pages HTML</a></p></div></section>
 <section id="word" class="content-layer word-case-showcase" aria-label="Cases em destaque">
   <div class="word-sticky">
@@ -1291,8 +1331,8 @@ body{overflow-x:clip!important}
       <article class="word-case-panel is-active" data-word-case="0" data-background-image="url('https://static.wixstatic.com/media/ef8a3a_7f3ede99644440579b983500bc76cd87f000.jpg/v1/fill/w_1920,h_1080,al_c/ef8a3a_7f3ede99644440579b983500bc76cd87f000.jpg')">
         <video class="word-case-media word-case-video" muted playsinline preload="none" poster="https://static.wixstatic.com/media/ef8a3a_7f3ede99644440579b983500bc76cd87f000.jpg/v1/fill/w_1920,h_1080,al_c/ef8a3a_7f3ede99644440579b983500bc76cd87f000.jpg" data-src="https://video.wixstatic.com/video/ef8a3a_7f3ede99644440579b983500bc76cd87/1080p/mp4/file.mp4" data-start="65" data-end="78"></video>
       </article>
-      <article class="word-case-panel" data-word-case="1" data-background-image="url('https://i.ytimg.com/vi/G_2jdXfXxiI/maxresdefault.jpg')">
-        <video class="word-case-media word-case-video word-case-mago" muted loop playsinline webkit-playsinline preload="none" poster="https://i.ytimg.com/vi/G_2jdXfXxiI/maxresdefault.jpg" data-src="/assets/mago-gsap-10s.mp4"></video>
+      <article class="word-case-panel" data-word-case="1" data-background-image="url('https://static.wixstatic.com/media/ef8a3a_1fb5082116104ec08b7e3a25b0f17011f000.jpg/v1/fill/w_1280,h_720,al_c/ef8a3a_1fb5082116104ec08b7e3a25b0f17011f000.jpg')">
+        <img class="word-case-media word-case-manipulacao" loading="lazy" decoding="async" fetchpriority="low" data-src="https://static.wixstatic.com/media/ef8a3a_1fb5082116104ec08b7e3a25b0f17011f000.jpg/v1/fill/w_1280,h_720,al_c/ef8a3a_1fb5082116104ec08b7e3a25b0f17011f000.jpg" alt="">
       </article>
       <article class="word-case-panel" data-word-case="2" data-background-image="url('https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/d3377fec-7932-4859-8a1c-fc4daedbcdcc.png')">
         <img class="word-case-media" loading="lazy" decoding="async" fetchpriority="low" data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/d3377fec-7932-4859-8a1c-fc4daedbcdcc.png" alt="">
@@ -1341,7 +1381,30 @@ body{overflow-x:clip!important}
 <a class="project has-preview" href="./portfolio/esporte-fitness/"><div class="project-media"><img class="project-cover" loading="lazy" decoding="async" src="https://static.wixstatic.com/media/ef8a3a_7215a0a68ae841d6ad1a8cf912660138f000.jpg/v1/fill/w_1600,h_900,al_c/ef8a3a_7215a0a68ae841d6ad1a8cf912660138f000.jpg" srcset="https://static.wixstatic.com/media/ef8a3a_7215a0a68ae841d6ad1a8cf912660138f000.jpg/v1/fill/w_640%2Ch_360%2Cal_c/ef8a3a_7215a0a68ae841d6ad1a8cf912660138f000.jpg 640w, https://static.wixstatic.com/media/ef8a3a_7215a0a68ae841d6ad1a8cf912660138f000.jpg/v1/fill/w_960%2Ch_540%2Cal_c/ef8a3a_7215a0a68ae841d6ad1a8cf912660138f000.jpg 960w, https://static.wixstatic.com/media/ef8a3a_7215a0a68ae841d6ad1a8cf912660138f000.jpg/v1/fill/w_1280%2Ch_720%2Cal_c/ef8a3a_7215a0a68ae841d6ad1a8cf912660138f000.jpg 1280w, https://static.wixstatic.com/media/ef8a3a_7215a0a68ae841d6ad1a8cf912660138f000.jpg/v1/fill/w_1600%2Ch_900%2Cal_c/ef8a3a_7215a0a68ae841d6ad1a8cf912660138f000.jpg 1600w, https://static.wixstatic.com/media/ef8a3a_7215a0a68ae841d6ad1a8cf912660138f000.jpg/v1/fill/w_1920%2Ch_1080%2Cal_c/ef8a3a_7215a0a68ae841d6ad1a8cf912660138f000.jpg 1920w" sizes="(max-width:760px) calc(100vw - 36px), (max-width:1024px) 50vw, 66vw" width="1600" height="900" alt="Esporte Fitness"><video class="project-preview" muted loop playsinline webkit-playsinline preload="none" data-poster="https://static.wixstatic.com/media/ef8a3a_7215a0a68ae841d6ad1a8cf912660138f000.jpg/v1/fill/w_2160,h_2700,al_c/ef8a3a_7215a0a68ae841d6ad1a8cf912660138f000.jpg" data-src="https://video.wixstatic.com/video/42b13f40-78c5-40dc-82a8-4f09790259e5/file" data-preview-fallback="https://video.wixstatic.com/video/ef8a3a_f57409b1be21499eba6d825c07371206/file"></video><span class="project-open">VER PROJETO ↗</span></div><div class="project-text"><small>Produto / Campanha</small><h3>Composição Publicitária | Produto Fitness</h3><p>Inserção de produto em ambientes realistas com direção de arte para campanhas fitness.</p></div></a>
 <a class="project has-preview" href="./portfolio/creatina-growth/"><div class="project-media"><img class="project-cover" loading="lazy" decoding="async" src="https://static.wixstatic.com/media/ef8a3a_b49679eaa9a2447dad19a3624ba5c58df000.jpg/v1/fill/w_1280,h_960,al_c/ef8a3a_b49679eaa9a2447dad19a3624ba5c58df000.jpg" srcset="https://static.wixstatic.com/media/ef8a3a_b49679eaa9a2447dad19a3624ba5c58df000.jpg/v1/fill/w_480%2Ch_360%2Cal_c/ef8a3a_b49679eaa9a2447dad19a3624ba5c58df000.jpg 480w, https://static.wixstatic.com/media/ef8a3a_b49679eaa9a2447dad19a3624ba5c58df000.jpg/v1/fill/w_720%2Ch_540%2Cal_c/ef8a3a_b49679eaa9a2447dad19a3624ba5c58df000.jpg 720w, https://static.wixstatic.com/media/ef8a3a_b49679eaa9a2447dad19a3624ba5c58df000.jpg/v1/fill/w_960%2Ch_720%2Cal_c/ef8a3a_b49679eaa9a2447dad19a3624ba5c58df000.jpg 960w, https://static.wixstatic.com/media/ef8a3a_b49679eaa9a2447dad19a3624ba5c58df000.jpg/v1/fill/w_1280%2Ch_960%2Cal_c/ef8a3a_b49679eaa9a2447dad19a3624ba5c58df000.jpg 1280w, https://static.wixstatic.com/media/ef8a3a_b49679eaa9a2447dad19a3624ba5c58df000.jpg/v1/fill/w_1600%2Ch_1200%2Cal_c/ef8a3a_b49679eaa9a2447dad19a3624ba5c58df000.jpg 1600w" sizes="(max-width:760px) calc(100vw - 36px), (max-width:1024px) 50vw, 34vw" width="1280" height="960" alt="Creatina Growth"><video class="project-preview" muted loop playsinline webkit-playsinline preload="none" data-poster="https://static.wixstatic.com/media/ef8a3a_b49679eaa9a2447dad19a3624ba5c58df000.jpg/v1/fill/w_1080,h_1920,al_c/ef8a3a_b49679eaa9a2447dad19a3624ba5c58df000.jpg" data-src="https://video.wixstatic.com/video/7f7e07df-24f9-4ce3-ad9e-f6adf44228e6/file" data-preview-fallback="https://video.wixstatic.com/video/ef8a3a_bb66b77e34da4a2188503e76e05eed12/file"></video><span class="project-open">VER PROJETO ↗</span></div><div class="project-text"><small>Produto / Motion Design</small><h3>Vídeo de Produto | Creatina Growth</h3><p>Vídeo de produto, motion design e direção de arte para campanha fitness e social media.</p></div></a>
 </div></div></section>
-<section id="motion" class="section"><div class="wrap"><div class="section-head"><div><div class="kicker">MOTION / VIDEO</div><h2>Movimento como linguagem.</h2></div><p>O showcase audiovisual fica isolado depois dos projetos para funcionar como uma nova mudança de ritmo.</p></div><div class="stage"><div class="stage-side" id="ytTabs"><button data-yt="XVL_ToV0-uY">DERMACAST</button><button class="active" data-yt="G_2jdXfXxiI">Processo criativo</button><button data-video="motors-vans-institucional">INSTITUCIONAL</button></div><div class="stage-main"><iframe id="ytFrame" title="YouTube Showcase" data-src="https://www.youtube.com/embed/G_2jdXfXxiI?rel=0&modestbranding=1&enablejsapi=1&playsinline=1&mute=1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><div class="stage-note">Selecione um vídeo</div></div></div></div></section>
+<section id="motion" class="section" data-casa-processo aria-labelledby="casa-processo-titulo">
+  <div class="ms-processo-casa-stage">
+    <iframe title="Casa Mensagem Studio — ambiente 3D interativo" data-src="./assets/casa-hero/index.html?embed=hero4&amp;v=20261202-casa-warmup" referrerpolicy="same-origin" allow="autoplay" tabindex="-1" aria-hidden="true"></iframe>
+    <div data-casa-gate hidden>
+      <div class="ms-processo-casa-loader-ring" aria-hidden="true"></div>
+      <strong>Preparando a entrada da Casa</strong>
+      <p data-casa-gate-detail role="status">Conectando ao visualizador 3D…</p>
+      <progress value="0" max="100" aria-label="Carregamento do ambiente da Casa"></progress>
+    </div>
+    <div class="ms-processo-casa-copy">
+      <div class="kicker">Imersão completa</div>
+      <h2 id="casa-processo-titulo">GAME 3D</h2>
+      <p data-casa-status role="status">Role para acompanhar o percurso.</p>
+      <div class="ms-processo-casa-actions">
+        <button data-casa-start type="button" hidden>Iniciar percurso</button>
+        <button data-casa-walk type="button" hidden>Entrar na casa</button>
+        <button data-casa-stop type="button" hidden>Voltar ao scroll</button>
+        <button data-casa-replay type="button" hidden>Rever a entrada</button>
+        <a data-casa-next href="#brief">Continuar pela página ↓</a>
+      </div>
+      <p data-casa-instructions hidden>W/A/S/D para andar · Shift para correr · Espaço para pular · E para interagir · Esc para sair</p>
+    </div>
+  </div>
+</section>
 <section id="brief" class="section"><div class="wrap"><div class="section-head"><div><div class="kicker">BRIEFING</div><h2>Transforme referência em projeto.</h2></div><p>Fechamento da jornada: descoberta, escopo e produção.</p></div><div class="brief-grid"><div class="brief-card" id="processo"><div class="kicker">PROCESSO</div><h3>Do objetivo à produção.</h3><div class="steps"><div class="step"><b>01</b><p><strong>Descoberta</strong><br>Objetivo, contexto, referências e direção.</p></div><div class="step"><b>02</b><p><strong>Escopo</strong><br>Entregáveis, prazo, orçamento e revisões.</p></div><div class="step"><b>03</b><p><strong>Produção</strong><br>Design, motion, 3D e web conectados.</p></div></div></div><div class="brief-card" id="briefing"><div class="kicker">AÇÃO</div><h3>Começar projeto.</h3><p class="muted">Abra o briefing para detalhar a demanda ou monte primeiro uma solicitação de orçamento.</p><div class="cta-row" style="margin-top:28px"><a class="btn primary" href="./servicos/#briefing">Começar briefing <b>↗</b></a><a class="btn" href="./servicos/#orcamento">Solicitar orçamento <b>↗</b></a></div></div></div></div></section>
 <section id="landingReveal" class="landing-reveal" aria-label="Conclusão visual Cyber Angel"><div id="cyber-landing-sentinel" class="landing-reveal-sentinel" aria-hidden="true"></div></section>
 <section class="final-cta"><div class="wrap"><div class="kicker">MENSAGEM STUDIO · PROJETO COMPLETO</div><h2>Ideia em experiência.</h2><p>Studio de design gráfico em Curitiba: design, motion, 3D, web e direção visual conectados em uma única linguagem.</p><div class="cta-row" style="justify-content:center"><a class="btn primary" href="#hero">Rever do início <b>↑</b></a><a class="btn" href="./portfolio/">Ver projetos <b>↗</b></a></div></div><div class="bg-switcher final-cta-bg-switcher" aria-label="Alternar cenário de fundo"><span class="bg-switcher-label">FUNDO</span><button id="backgroundSwitcher" type="button" aria-label="Trocar fundo para 02"><span class="bg-switcher-button-copy">TROCAR FUNDO</span><span class="bg-switcher-current" id="backgroundState">01</span><i class="bg-switcher-arrow" aria-hidden="true">↔</i><span id="backgroundNext">02</span></button></div></section>
@@ -1352,7 +1415,7 @@ const heroStates=[
 {cat:'HTML',title:'IMERSÃO COMPLETA',desc:'esse HTML é um projeto imersivo e um serviço contratável para sua empresa.',img:'https://static.wixstatic.com/media/7992dba1-ceca-4a21-b8e6-14a673addafc/v1/fill/w_1080,h_1049,al_c/7992dba1-ceca-4a21-b8e6-14a673addafc',name:'IMERSÃO COMPLETA',immersive:true},
 {cat:'3D',title:'OBJETOS 3D',desc:'Construa seu produto, prototipo ou ambientação em 3D pronta para animar ou interagir',img:'https://static.wixstatic.com/media/ef8a3a_3b5d4efb1f4a43359248351337a59d6c~mv2.png/v1/fill/w_896,h_1152,al_c/ef8a3a_3b5d4efb1f4a43359248351337a59d6c~mv2.png',name:'OBJETOS 3D',model3d:true,model:'https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/76776a9a-dca3-45ab-9fef-8619cbb9b76a.glb'},
 {cat:'VÍDEO / VFX',title:'EDIÇÃO DE VÍDEO E VFX',desc:'Edição, composição e efeitos visuais para transformar cenas em vídeos com ritmo, impacto e acabamento cinematográfico.',img:'https://static.wixstatic.com/media/ef8a3a_7f3ede99644440579b983500bc76cd87f000.jpg/v1/fill/w_1920,h_1080,al_c/ef8a3a_7f3ede99644440579b983500bc76cd87f000.jpg',name:'EDIÇÃO DE VÍDEO E VFX',fullBleed:true,fullVideo:'https://video.wixstatic.com/video/ef8a3a_7f3ede99644440579b983500bc76cd87/1080p/mp4/file.mp4',videoStart:65,videoEnd:78,podcast:true,relaxedTitle:true,objectPosition:'50% 50%'},
-{cat:'MANIPULAÇÃO DE IMAGEM',title:'FOTOS, TRATAMENTO E MONTAGEM',desc:'Tratamento padronizado para lojas, e-commerce, marketplaces e catálogos.',img:'https://i.ytimg.com/vi/G_2jdXfXxiI/maxresdefault.jpg',name:'FOTOS, TRATAMENTO E MONTAGEM',fullBleed:true,fullYouTube:'G_2jdXfXxiI',relaxedTitle:true,objectPosition:'50% 50%'},
+{cat:'MANIPULAÇÃO DE IMAGEM',title:'FOTOS, TRATAMENTO E MONTAGEM',desc:'Tratamento padronizado para lojas, e-commerce, marketplaces e catálogos.',img:'https://static.wixstatic.com/media/ef8a3a_1fb5082116104ec08b7e3a25b0f17011f000.jpg/v1/fill/w_1280,h_720,al_c/ef8a3a_1fb5082116104ec08b7e3a25b0f17011f000.jpg',name:'FOTOS, TRATAMENTO E MONTAGEM',fullBleed:true,relaxedTitle:true,objectPosition:'50% 50%'},
 {cat:'SOCIAL MEDIA',title:'BANNER POST E CARROSSEL',desc:'Conteúdo visual estratégico para redes sociais, campanhas e marcas que precisam comunicar com consistência e impacto.',img:'https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/d3377fec-7932-4859-8a1c-fc4daedbcdcc.png',name:'SOCIAL MEDIA',fullBleed:true,objectPosition:'50% 50%'},
 {cat:'KEY VISUAL',title:'CAMPANHAS COMPLETAS',desc:'Branding, percepção de marca e direção de arte conectados em campanhas completas para produto, posicionamento e comunicação visual.',img:'https://static.wixstatic.com/media/ef8a3a_f57409b1be21499eba6d825c07371206f000.jpg/v1/fill/w_1920,h_1080,al_c/ef8a3a_f57409b1be21499eba6d825c07371206f000.jpg',name:'CAMPANHAS COMPLETAS',fullBleed:true,fullVideo:'https://video.wixstatic.com/video/ef8a3a_f57409b1be21499eba6d825c07371206/file',objectPosition:'50% 50%'}
 ];
@@ -1388,9 +1451,14 @@ function hydrateHeroVideo(){
     renderScroll();
   });
 }
-hydrateHeroVideo();
+// Give the notebook's first frame the connection and GPU before warming later scenes.
 addEventListener('message',event=>{
-  if(event.source===document.getElementById('cenaHero1Frame')?.contentWindow&&event.data?.type==='MS_CENA_HERO_READY')hydrateHeroVideo();
+  if(event.source!==document.getElementById('cenaHero1Frame')?.contentWindow||event.data?.type!=='MS_CENA_HERO_READY'||event.data.visibleFrame!==true)return;
+  const followsNotebook=scrollY<hero.offsetTop+hero.offsetHeight;
+  if(followsNotebook){
+    hydrateHeroVideo();
+    loadHeroImmersiveCharacter();
+  }
 });
 function heroVideoEndForSpan(span){return heroScrollTiming(span).filmEnd/Math.max(1,span)}
 // Retiming the character must not advance the approved background film to black.
@@ -1452,7 +1520,7 @@ function setHeroState(state){if(state===lastState)return;lastState=state;const s
 const BACKGROUND_STORAGE_KEY='mensagemstudio-background';let backgroundProgress=0,activeBackground='01';try{if(localStorage.getItem(BACKGROUND_STORAGE_KEY)==='02')activeBackground='02'}catch(e){}const backgroundFrames={'01':cyberAngel,'02':cyberAngelLegacy};function ensureBackgroundFrame(code){const frame=backgroundFrames[code];if(!frame)return;const src=frame.dataset&&frame.dataset.src;if(src&&!frame.getAttribute('src'))frame.setAttribute('src',src)}function postBackground(frame,message){if(frame&&frame.contentWindow)frame.contentWindow.postMessage(message,'*')}function syncBackgroundFrame(code,instant=false){const frame=backgroundFrames[code];postBackground(frame,{type:'cyber-angel-progress',progress:backgroundProgress,instant})}function applyBackground(code,persist=true,hydrate=true){const next=code==='02'?'02':'01';if(hydrate)ensureBackgroundFrame(next);activeBackground=next;Object.entries(backgroundFrames).forEach(([key,frame])=>{if(!frame)return;const on=key===next;frame.classList.toggle('is-active',on);postBackground(frame,{type:'cyber-angel-active',active:on});if(on)postBackground(frame,{type:'cyber-angel-progress',progress:backgroundProgress,instant:true})});gmc.dataset.background=next;if(backgroundState)backgroundState.textContent=next;if(backgroundNext)backgroundNext.textContent=next==='01'?'02':'01';if(backgroundSwitcher)backgroundSwitcher.setAttribute('aria-label','Trocar fundo para '+(next==='01'?'02':'01'));if(persist){try{localStorage.setItem(BACKGROUND_STORAGE_KEY,next)}catch(e){}}}function getLandingEndScroll(y){if(!landingSentinel)return Math.max(afterWord.offsetTop+1,y+innerHeight);const sentinelDocY=y+landingSentinel.getBoundingClientRect().top;return sentinelDocY-innerHeight*.58}function updateGlobalCanvas(y){const start=afterWord.offsetTop-innerHeight*.08,end=Math.max(start+1,getLandingEndScroll(y));const reveal=clamp((y-start)/(innerHeight*.34));const p=clamp((y-start)/(end-start));backgroundProgress=p;document.documentElement.style.setProperty('--gmc-alpha',String(reveal));syncBackgroundFrame(activeBackground,false);gmc.dataset.progress=p.toFixed(4);gmc.dataset.landingEnd=Math.round(end);gmc.dataset.visible=reveal>.02?'true':'false'}
 function renderScroll(){
   raf=0;let y=scrollY;
-  if(window.MSCenaHero?.ready||window.MSCenaHero?.bypassed)hydrateHeroVideo();
+  if(window.MSCenaHero?.ready&&y<hero.offsetTop+hero.offsetHeight)hydrateHeroVideo();
   const hs=hero.offsetTop,hh=Math.max(1,window.MSCasaHero?.legacySpan??hero.offsetHeight-innerHeight),timing=heroScrollTiming(hh);
   const characterStart=hs+timing.characterStart,characterEnd=hs+timing.characterEnd;
   if(y<characterStart-32)heroImmersiveBypassed=false;
@@ -1478,7 +1546,7 @@ function renderScroll(){
     document.documentElement.style.setProperty('--hero-state-progress',local);setHeroState(state);
     if(state===0){loadHeroImmersiveCharacter();syncHeroImmersive(local)}else if(heroImmersiveReady){syncHeroImmersive(1)}
   }
-  if(innerWidth<=760&&y>=word.offsetTop-innerHeight*1.25)ensureBackgroundFrame(activeBackground);
+  if(y>=word.offsetTop-innerHeight*1.25)ensureBackgroundFrame(activeBackground);
   updateGlobalCanvas(y);requestScrub();window.MSCasaHero?.sync();
 }
 let heroWeaponPromise=null,heroWeaponOriginalFallback=false;
@@ -1506,11 +1574,11 @@ heroModel3D?.addEventListener('error',()=>{
 let heroModelViewerWarm=false;function warmHeroModelViewer(){if(heroModelViewerWarm)return;heroModelViewerWarm=true;const p=window.MSModelViewer?.load?.();if(p&&typeof p.catch==='function')p.catch(()=>{heroModelViewerWarm=false})}
 let scrubRaf=0;function requestScrub(){if(!scrubRaf&&videoReady&&!document.hidden)scrubRaf=requestAnimationFrame(scrubStep)}function scrubStep(){scrubRaf=0;if(!videoReady||document.hidden)return;const mobile=innerWidth<=760,delta=targetVideoTime-smoothVideoTime;smoothVideoTime+=delta*(mobile?.34:.115);const seekGate=mobile?.006:.014;if(Math.abs(video.currentTime-smoothVideoTime)>seekGate&&!video.seeking){try{video.currentTime=smoothVideoTime}catch(e){}}if(Math.abs(delta)>(mobile?.002:.004)||video.seeking)requestScrub()}
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(renderScroll)},{passive:true});addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(renderScroll)});addEventListener('pointermove',e=>{px=(e.clientX/Math.max(1,innerWidth)-.5)*2;py=(e.clientY/Math.max(1,innerHeight)-.5)*2},{passive:true});
-Object.entries(backgroundFrames).forEach(([key,frame])=>{if(!frame)return;frame.addEventListener('load',()=>{postBackground(frame,{type:'cyber-angel-active',active:key===activeBackground});if(key===activeBackground)postBackground(frame,{type:'cyber-angel-progress',progress:backgroundProgress,instant:true})})});backgroundSwitcher&&backgroundSwitcher.addEventListener('click',()=>applyBackground(activeBackground==='01'?'02':'01',true,true));applyBackground(activeBackground,false,innerWidth>760);cyberAngel&&cyberAngel.addEventListener('load',()=>updateGlobalCanvas(scrollY));
+Object.entries(backgroundFrames).forEach(([key,frame])=>{if(!frame)return;frame.addEventListener('load',()=>{postBackground(frame,{type:'cyber-angel-active',active:key===activeBackground});if(key===activeBackground)postBackground(frame,{type:'cyber-angel-progress',progress:backgroundProgress,instant:true})})});backgroundSwitcher&&backgroundSwitcher.addEventListener('click',()=>applyBackground(activeBackground==='01'?'02':'01',true,true));applyBackground(activeBackground,false,false);cyberAngel&&cyberAngel.addEventListener('load',()=>updateGlobalCanvas(scrollY));
 video.addEventListener('loadedmetadata',()=>{clearTimeout(heroVideoWatchdog);video.pause();videoReady=true;videoDegraded=false;const hs=hero.offsetTop,hh=Math.max(1,window.MSCasaHero?.legacySpan??hero.offsetHeight-innerHeight),p=clamp((scrollY-hs)/hh),videoP=heroMediaProgressForScroll(scrollY,hh);smoothVideoTime=targetVideoTime=videoP*Math.max(.01,video.duration-.045);video.currentTime=smoothVideoTime;renderScroll()});video.addEventListener('play',()=>{if(!videoPriming)video.pause()});const primeHeroVideo=()=>{if(innerWidth>760||videoPriming||!videoReady)return;videoPriming=true;try{if(video.currentTime===0)video.currentTime=.01}catch(e){}const p=video.play();const done=()=>{try{video.pause()}catch(e){}videoPriming=false;renderScroll();requestScrub()};if(p&&p.then)p.then(done).catch(()=>{videoPriming=false;videoDegraded=true;renderScroll()});else done()};addEventListener('touchstart',primeHeroVideo,{once:true,passive:true});addEventListener('pointerdown',primeHeroVideo,{once:true,passive:true});video.addEventListener('error',()=>{clearTimeout(heroVideoWatchdog);videoReady=false;videoDegraded=true;renderScroll()});setHeroState(0);renderScroll();requestScrub();
 function bindTabs(root,cb){const host=document.querySelector(root);if(!host)return;host.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll(root+' button').forEach(x=>x.classList.remove('active'));b.classList.add('active');cb(b)})}
 bindTabs('#pdfTabs',()=>{});
-bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtube.com/embed/'+b.dataset.yt+'?rel=0&modestbranding=1'});
+
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -1523,7 +1591,16 @@ bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtu
   const panels=[...document.querySelectorAll('#word .word-case-panel')];
   const copies=[...document.querySelectorAll('#word .word-case-copy')];
   const dots=[...document.querySelectorAll('#wordDots i')];
-  if(!section||!track||!copyTrack||panels.length!==4||copies.length!==4||!window.gsap||!window.ScrollTrigger)return;
+  if(!section||!track||!copyTrack||panels.length!==4||copies.length!==4)return;
+  const compact=matchMedia('(max-width:760px)');
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const canAnimate=!!(window.gsap&&window.ScrollTrigger);
+  if(compact.matches&&(!canAnimate||reduced.matches)){
+    section.querySelectorAll('img.word-case-media[data-src]').forEach(img=>{img.src=img.dataset.src});
+    return;
+  }
+  if(!canAnimate)return;
+
 
   gsap.registerPlugin(ScrollTrigger);
 
@@ -1619,7 +1696,9 @@ bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtu
   // the final case, exposing black space on the right.
   const horizontalDistance=()=>Math.max(1,(panels.length-1)*sticky.clientWidth);
 
-  const tl=gsap.timeline({
+  let tl,mobileFrame=0;
+  const buildDesktop=()=>{
+    tl=gsap.timeline({
     defaults:{ease:'power3.inOut'},
     scrollTrigger:{
       trigger:section,
@@ -1658,6 +1737,41 @@ bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtu
     tl.to(nextCopy,{autoAlpha:1,duration:.24,ease:'power2.out'},t+.72);
   }
 
+  };
+
+  const moveTrack=gsap.quickSetter(track,'x','px'),moveCopy=gsap.quickSetter(copyTrack,'x','px');
+  const paintMobile=()=>{
+    mobileFrame=0;
+    if(!compact.matches)return;
+    const top=section.getBoundingClientRect().top;
+    const length=Math.max(1,section.clientHeight-sticky.clientHeight);
+    const position=Math.min(1,Math.max(0,-top/length))*(panels.length-1);
+    const x=-position*sticky.clientWidth;
+    moveTrack(x);moveCopy(x);
+    copies.forEach((copy,i)=>{
+      const f=i===0?1:Math.max(0,Math.min(1,(position-i+.68)/.24));
+      const alpha=1-(1-f)*(1-f);
+      copy.style.opacity=String(alpha);
+      copy.style.visibility=alpha?'visible':'hidden';
+    });
+    try{syncMedia(Math.round(position))}catch(_){}
+  };
+  const queueMobile=()=>{if(compact.matches&&!mobileFrame)mobileFrame=requestAnimationFrame(paintMobile);};
+  addEventListener('scroll',queueMobile,{passive:true});
+  addEventListener('resize',queueMobile,{passive:true});
+  addEventListener('pageshow',queueMobile);
+  const mountShowcase=()=>{
+    if(tl){tl.scrollTrigger.kill(true);tl.kill();tl=null;}
+    syncMedia(-1);
+    gsap.set([track,copyTrack],{x:0,xPercent:0});
+    gsap.set(copies,{autoAlpha:0});gsap.set(copies[0],{autoAlpha:1});
+    const mobile=compact.matches;
+    section.classList.toggle('ms-word-mobile-gsap',mobile);
+    if(mobile)queueMobile();else buildDesktop();
+  };
+  if(compact.matches)mountShowcase();else buildDesktop();
+  compact.addEventListener('change',()=>{mountShowcase();ScrollTrigger.refresh();});
+
   const near=new IntersectionObserver(entries=>{
     if(entries.some(entry=>entry.isIntersecting))hydrateMedia();
   },{rootMargin:'1800px 0px',threshold:.01});
@@ -1665,7 +1779,12 @@ bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtu
 
   requestAnimationFrame(()=>requestAnimationFrame(()=>ScrollTrigger.refresh()));
   addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
-  addEventListener('resize',()=>ScrollTrigger.refresh(),{passive:true});
+  let refreshWidth=document.documentElement.clientWidth;
+  addEventListener('resize',()=>{
+    const width=document.documentElement.clientWidth;
+    if(!compact.matches||width!==refreshWidth)ScrollTrigger.refresh();
+    refreshWidth=width;
+  },{passive:true});
   addEventListener('pagehide',()=>{
     near.disconnect();
     videos.forEach(v=>v.pause());
@@ -1700,7 +1819,7 @@ bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtu
 </script>
 <script id="ms-deferred-embed-hydration">
 (()=>{
-  const frames=[...document.querySelectorAll('#pdfFrame[data-src],#ytFrame[data-src]')];
+  const frames=[...document.querySelectorAll('#pdfFrame[data-src]')];
   if(!frames.length)return;
   const hydrate=frame=>{const src=frame.dataset&&frame.dataset.src;if(src&&!frame.getAttribute('src'))frame.setAttribute('src',src)};
   if(!('IntersectionObserver' in window)){frames.forEach(hydrate);return;}
@@ -1790,9 +1909,9 @@ bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtu
 })();
 </script>
 <script type="module" src="./catalog-sync.js?v=20261116-accessibility"></script>
-<style id="ms-home-whatsapp-style">#msHomeWhatsapp{position:fixed;right:24px;bottom:24px;z-index:130;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 18px;border-radius:999px;background:#ffda27;color:#07110a;font:800 11px/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 14px 42px rgba(0,0,0,.38),0 0 26px rgba(255,218,39,.18);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(10px);transition:transform .2s ease,filter .2s ease}#msHomeWhatsapp:hover{transform:translateY(-2px);filter:brightness(1.06)}#msHomeWhatsapp i{width:8px;height:8px;border-radius:50%;background:#07110a;opacity:.8}@media(max-width:760px){#msHomeWhatsapp{right:16px;bottom:max(78px,calc(66px + env(safe-area-inset-bottom)));min-height:46px;padding:0 15px}}</style><a id="msHomeWhatsapp" href="https://wa.me/5541999999937?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Mensagem%20Studio%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Falar com a Mensagem Studio pelo WhatsApp"><i></i>WhatsApp ↗</a><script src="./home-runtime.js?v=20261130-offers"></script>
+<style id="ms-home-whatsapp-style">#msHomeWhatsapp{position:fixed;right:24px;bottom:24px;z-index:130;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 18px;border-radius:999px;background:#ffda27;color:#07110a;font:800 11px/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 14px 42px rgba(0,0,0,.38),0 0 26px rgba(255,218,39,.18);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(10px);transition:transform .2s ease,filter .2s ease}#msHomeWhatsapp:hover{transform:translateY(-2px);filter:brightness(1.06)}#msHomeWhatsapp i{width:8px;height:8px;border-radius:50%;background:#07110a;opacity:.8}@media(max-width:760px){#msHomeWhatsapp{right:16px;bottom:max(78px,calc(66px + env(safe-area-inset-bottom)));min-height:46px;padding:0 15px}}</style><a id="msHomeWhatsapp" href="https://wa.me/5541999999937?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Mensagem%20Studio%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Falar com a Mensagem Studio pelo WhatsApp"><i></i>WhatsApp ↗</a><script src="./home-runtime.js?v=20261201-casa-processo-v2"></script>
 <script type="module" src="./react-bits-border-glow/border-glow-service-cards.js?v=20260920-react-bits-border-glow-v2"></script>
-<script type="module" src="./scroll-reveal.js?v=20261017-media-priority-v4"></script>
+<script type="module" src="./scroll-reveal.js?v=20261202-blocos-encaixe"></script>
 <script src="./assets/ms-carousel-glass-buttons-v2.js?v=20261023-hero-blob-url-fix-v1" data-ms-carousel-glass-buttons-v2></script>
 <script src="./global-ui.js?v=20260923-r43-mobile-parity"></script>
 <!-- SEO-PUBLISH-SOURCE: wix-preview -->
@@ -1958,7 +2077,7 @@ bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtu
     {id:'pdf',label:'BRAND BOOK'},
     {id:'three',label:'3D'},
     {id:'projects',label:'PROJETOS'},
-    {id:'motion',label:'PROCESSO'},
+    {id:'motion',label:'CASA'},
     {id:'briefing',label:'BRIEFING'}
   ].filter(item=>document.getElementById(item.id));
 
@@ -2175,7 +2294,12 @@ bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtu
 /* HERO 1 and HeroScroll are now two sources inside ONE fixed viewport. Neither section moves on screen. */
 #cenaHero1,#hero{margin-top:0!important;background:transparent!important;z-index:auto!important}
 #msUnifiedHeroStage{position:fixed;inset:0;z-index:4;overflow:hidden;background:#050605;pointer-events:none;contain:layout paint style}
+/* Release the pinned Hero viewport into the next section instead of hiding it one screen early. */
+#msUnifiedHeroStage.is-hero2{transform:translate3d(0,min(0px,calc(var(--unified-hero-bottom,100lvh) - 100%)),0)}
 #msUnifiedHeroStage.is-after{display:none!important}
+#msUnifiedHeroStage.is-exiting .cena-hero-shared-ui{visibility:hidden!important;opacity:0!important}
+/* Keep the existing floating cards and their timings; only tighten their entrance. */
+#services.section{padding-block-start:clamp(56px,6vw,96px)}
 #msUnifiedHeroStage .cena-hero-1-sticky,
 #msUnifiedHeroStage .hero-sticky{position:absolute!important;inset:0!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;transform:none!important;transition:none!important}
 #msUnifiedHeroStage .cena-hero-1-sticky{z-index:2!important;opacity:1!important;visibility:visible!important;background:#050605!important}
@@ -2194,10 +2318,17 @@ bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtu
 #msUnifiedHeroStage .hero-sticky .video-scroll-meter{display:none!important}
 #msUnifiedHeroStage #heroVideo{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 50%!important}
 #msUnifiedHeroStage.is-cena-loading .cena-hero-shared-ui{visibility:hidden!important;opacity:0!important}
-#msCenaHeroGate{position:absolute;z-index:46;left:50%;bottom:max(116px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(430px,calc(100% - 32px));padding:18px;border:1px solid #ffda2780;background:#132348ea;box-shadow:0 0 24px #ffda2724;color:#f4f5ef;font:13px/1.5 Inter,Arial,sans-serif;text-align:center;pointer-events:auto;backdrop-filter:blur(12px)}
-#msCenaHeroGate[hidden]{display:none!important}
-#msCenaHeroGate p{margin:0 0 10px;color:#ffda27}
-#msCenaHeroGate button{min-height:44px;padding:10px 14px;margin:5px;border:1px solid #ffda2770;background:#101b35;color:#f4f5ef;font:700 11px Inter,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+#msCenaHeroGate{position:absolute;z-index:46;inset:0;display:grid;place-items:center;overflow:auto;padding:max(76px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at center,#111c2b,#030910 75%);color:#eef3ff;text-align:center;pointer-events:auto}
+#msCenaHeroGate[hidden],#msCenaHeroGate [hidden]{display:none!important}
+#msCenaHeroGate .ms-cena-loader-ring{margin:0 auto 22px;width:64px;height:64px;border-radius:50%;border:1px solid #ffda2745;border-top-color:#ffda27;box-shadow:0 0 36px #ffda2730;animation:ms-cena-notebook-turn 1.6s linear infinite}
+#msCenaHeroGate.is-error .ms-cena-loader-ring{animation:none;border-color:#ffda2759}
+@keyframes ms-cena-notebook-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#msCenaHeroGate .ms-cena-loader-ring{animation:none}}
+#msCenaHeroGate strong{display:block;font-size:clamp(27px,5vw,53px);line-height:1;letter-spacing:-.048em}
+#msCenaHeroGate p{margin:13px 0;color:#eff5ff;font-size:14px;line-height:1.5}
+#msCenaHeroGate progress{display:block;margin:0 auto 19px;width:min(65vw,290px);height:4px;accent-color:#ffda27}
+#msCenaHeroGate button{min-height:44px;padding:8px 13px;margin:3px;border:1px solid #e0edff69;background:#080f19d9;color:#f5f9ff;font:700 12px/1.2 Inter,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+#msCenaHeroGate button:focus-visible{outline:2px solid #ffda27;outline-offset:3px}
 @media(max-width:760px){
   #msUnifiedHeroStage{height:100svh}
   #msUnifiedHeroStage .cena-hero-1-sticky,#msUnifiedHeroStage .hero-sticky{height:100svh!important;min-height:100svh!important}
@@ -2223,10 +2354,31 @@ bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtu
 
   const gate=document.createElement('div');
   gate.id='msCenaHeroGate';gate.hidden=true;
-  gate.innerHTML='<p role="status" aria-live="polite">Preparando a cena do notebook…</p><button type="button" data-retry hidden>Tentar novamente</button><button type="button" data-continue>Continuar pela página ↓</button>';
+  gate.innerHTML=`<div><div class="ms-cena-loader-ring" aria-hidden="true"></div>
+    <strong>Preparando a cena do notebook</strong>
+    <p role="status">Conectando ao visualizador 3D…</p>
+    <progress max="100" aria-label="Carregamento da cena do notebook"></progress>
+    <button type="button" data-retry hidden>Tentar novamente</button></div>`;
   stage.append(gate);
+  const gateStatus=gate.querySelector('p'),gateBar=gate.querySelector('progress'),retry=gate.querySelector('[data-retry]');
+  const loading=(label,progress)=>{
+    gateStatus.textContent=label;
+    if(Number.isFinite(progress))gateBar.value=progress;else gateBar.removeAttribute('value');
+  };
   const state={ready:false,error:false,bypassed:false,progress:0,waiting:false};
-  let raf=0,lastScene=-1,lastMode='',previousY=scrollY,correcting=false,pendingScroll=null;
+  // A direct section link is intentional; a normal Home visit starts with the full notebook.
+  const directSection=Boolean(location.hash&&document.getElementById(location.hash.slice(1))?.offsetTop>=heroSection.offsetTop);
+  let scrollLocked=!directSection,loadTimer=0,lastPercent=-1;
+  const arm=()=>{
+    clearTimeout(loadTimer);
+    if(!state.ready&&!state.error)loadTimer=setTimeout(()=>{
+      if(state.ready)return;
+      state.error=true;
+      loading('O ambiente 3D não terminou de carregar. Tente novamente.');
+      schedule();
+    },18000);
+  };
+  let raf=0,lastScene=-1,lastMode='',correcting=false,pendingScroll=null;
   const clamp=n=>Math.max(0,Math.min(1,n));
   const holdScroll=top=>{
     if(correcting){pendingScroll=top;return;}
@@ -2252,17 +2404,17 @@ bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtu
     let y=scrollY;
     const sceneStart=sceneSection.offsetTop;
     const handoffY=heroSection.offsetTop;
-    const heroEnd=heroSection.offsetTop+Math.max(1,heroSection.offsetHeight-innerHeight);
+    const heroBottom=handoffY+heroSection.offsetHeight;
+    const heroEnd=Math.max(handoffY+1,heroBottom-innerHeight);
     const span=Math.max(1,handoffY-sceneStart);
-    if(y<sceneStart-10||(state.bypassed&&y<=sceneStart+2&&previousY>sceneStart+2))state.bypassed=false;
-    const crossesPending=previousY<handoffY&&y>=handoffY;
-    state.waiting=!state.ready&&!state.bypassed&&((y>=sceneStart&&y<handoffY)||crossesPending);
+    if(!scrollLocked&&y<=sceneStart+2&&!location.hash)scrollLocked=true;
+    state.waiting=!state.ready&&(scrollLocked||(y>=sceneStart&&y<handoffY));
     if(state.waiting&&y>sceneStart){holdScroll(sceneStart);y=sceneStart;}
-    previousY=y;
     const scenePage=state.ready?clamp((y-sceneStart)/span):0;
     const sceneProgress=clamp(scenePage/.995);
     state.progress=sceneProgress;
-    const mode=y<handoffY?'scene':(y<=heroEnd?'hero2':'after');
+    const mode=y<handoffY?'scene':(y<heroBottom?'hero2':'after');
+    const exiting=mode==='hero2'&&y>heroEnd;
 
     if(mode!==lastMode){
       if(mode==='hero2'&&video){
@@ -2276,9 +2428,13 @@ bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtu
 
     stage.classList.toggle('is-hero2',mode==='hero2');
     stage.classList.toggle('is-after',mode==='after');
+    stage.classList.toggle('is-exiting',exiting);
+    if(mode==='hero2')stage.style.setProperty('--unified-hero-bottom',`${Math.max(0,heroBottom-y)}px`);
     stage.classList.toggle('is-cena-loading',mode==='scene'&&!state.ready&&!state.bypassed);
     gate.hidden=mode!=='scene'||state.ready||state.bypassed;
-    gate.querySelector('[data-retry]').hidden=!state.error;
+    retry.hidden=!state.error;
+    gateBar.hidden=state.error;
+    gate.classList.toggle('is-error',state.error);
     stage.style.setProperty('--unified-hero-meter',String(mode==='scene'?sceneProgress:heroMeter()));
     postScene(mode==='scene'?sceneProgress:1);
   };
@@ -2287,14 +2443,23 @@ bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtu
   addEventListener('resize',schedule,{passive:true});
   addEventListener('orientationchange',schedule,{passive:true});
   frame.addEventListener('load',()=>{lastScene=-1;queryScene();schedule()});
-  gate.querySelector('[data-continue]').addEventListener('click',()=>{state.bypassed=true;holdScroll(heroSection.offsetTop);schedule()});
-  gate.querySelector('[data-retry]').addEventListener('click',()=>{state.ready=false;state.error=false;state.bypassed=false;gate.querySelector('p').textContent='Preparando a cena do notebook…';frame.src=frame.dataset.src;lastScene=-1;schedule()});
+  retry.addEventListener('click',()=>{
+    state.ready=false;state.error=false;lastPercent=-1;
+    loading('Conectando ao visualizador 3D…');
+    const url=new URL(frame.dataset.src,location.href);url.searchParams.set('retry',Date.now());
+    frame.src=url.href;lastScene=-1;arm();schedule();
+  });
   addEventListener('message',event=>{
     if(event.source!==frame.contentWindow)return;
     const data=event.data;
-    if(data?.type==='MS_CENA_HERO_READY'){state.ready=true;state.error=false;}
-    else if(data?.type==='MS_CENA_HERO_ERROR'){state.ready=false;state.error=true;gate.querySelector('p').textContent='A cena não pôde ser preparada. Tente novamente ou continue pela página.';}
-    else if(data?.type==='MS_CENA_HERO_LOAD'&&!state.error){gate.querySelector('p').textContent=`Preparando a cena do notebook… ${Math.round(clamp(Number(data.progress)/100)*100)}%`;}
+    if(data?.type==='MS_CENA_HERO_READY'&&data.visibleFrame===true){state.ready=true;state.error=false;clearTimeout(loadTimer);}
+    else if(data?.type==='MS_CENA_HERO_ERROR'){state.ready=false;state.error=true;clearTimeout(loadTimer);loading('Não foi possível abrir o ambiente 3D. Tente novamente.');}
+    else if(data?.type==='MS_CENA_HERO_LOAD'&&!state.error&&!state.ready){
+      const value=Number(data.progress),p=Number.isFinite(value)?Math.min(99,Math.round(clamp(value/100)*100)):null;
+      const label=typeof data.label==='string'&&data.label.trim()?data.label:'Carregando o ambiente…';
+      loading(p===null||p===0?label:`${label} ${p}%`,p);
+      if(p!==null&&p>lastPercent){lastPercent=p;arm();}
+    }
     else if(data?.type==='MS_CENA_HERO_BOOT')queryScene();
     else return;
     lastScene=-1;schedule();
@@ -2302,6 +2467,7 @@ bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtu
   window.MSCenaHero={get ready(){return state.ready},get bypassed(){return state.bypassed},metrics:()=>({...state,gateVisible:!gate.hidden})};
   /* Assign the source after moving the iframe and installing listeners: reparenting a loaded iframe restarts its document. */
   if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;
+  arm();
   queryScene();
   schedule();
 })();
@@ -2313,9 +2479,55 @@ bindTabs('#ytTabs',b=>{document.querySelector('#ytFrame').src='https://www.youtu
 #hero{height:1138.9vh!important}
 @media(max-width:760px){#hero{height:1111svh!important}}
 </style>
-<link rel="stylesheet" href="./assets/casa-hero-host.css?v=20261017-house-navigation-v1">
-<script type="module" src="./assets/casa-hero-host.mjs?v=20261130-house-webgl-fallback-v1"></script>
 <!-- MS_DEPLOY_EXACT_VIDEO_SCROLL_LABEL_REMOVAL_V1 -->
 <script defer src="/assets/ms-google-ads-conversion.js?v=20261118-whatsapp-conversion-3"></script>
+
+<script type="module" src="./assets/casa-processo.mjs?v=20261202-entrar-na-casa"></script>
+<script type="module" src="./assets/blocos-home.mjs?v=20261202-azul-amarelo"></script>
+<script id="ms-touch-services">
+(()=>{
+  const compact=matchMedia('(max-width:760px)'),motion=matchMedia('(prefers-reduced-motion:no-preference)');
+  const wrap=document.getElementById('msServicesMobileFallback');
+  const rail=wrap?.querySelector('.ms-mobile-services-rail');
+  const cards=[...rail?.querySelectorAll('.ms-mobile-service-card')||[]];
+  if(cards.length<2)return;
+  const cue=document.createElement('p');
+  cue.className='ms-touch-cue';cue.innerHTML='<span>Deslize para ver os serviços <span aria-hidden="true">↔</span></span><span class="ms-touch-index" aria-hidden="true"></span>';
+  rail.before(cue);
+  const index=cue.lastElementChild,pad=n=>String(n).padStart(2,'0');
+  let raf=0,centres=[],needsLayout=true,winWidth=0;
+  const draw=()=>{
+    raf=0;
+    if(!compact.matches||!rail.clientWidth)return;
+    const width=rail.clientWidth;
+    if(needsLayout||width!==winWidth){
+      centres=cards.map(card=>card.offsetLeft+card.offsetWidth/2);
+      needsLayout=false;winWidth=width;
+    }
+    const middle=rail.scrollLeft+width/2;
+    let best=Infinity,current=0;
+    cards.forEach((card,i)=>{
+      const delta=(centres[i]-middle)/width;
+      if(Math.abs(delta)<best){best=Math.abs(delta);current=i;}
+      const d=Math.max(-1,Math.min(1,delta*2));
+      if(motion.matches){
+        card.style.setProperty('--ms-card-tilt',(d*-12).toFixed(2)+'deg');
+        card.style.setProperty('--ms-card-scale',(1-Math.abs(d)*.045).toFixed(4));
+      }
+    });
+    const label=pad(current+1)+' / '+pad(cards.length);
+    if(index.textContent!==label)index.textContent=label;
+  };
+  const schedule=()=>{if(!raf&&compact.matches)raf=requestAnimationFrame(draw);};
+  const resize=()=>{needsLayout=true;schedule();};
+  rail.style.position='relative';
+  rail.addEventListener('scroll',schedule,{passive:true});
+  compact.addEventListener('change',resize);motion.addEventListener('change',schedule);
+  if('ResizeObserver' in window)new ResizeObserver(resize).observe(rail);
+  else addEventListener('resize',resize,{passive:true});
+  addEventListener('pageshow',resize);
+  resize();
+})();
+</script>
 </body>
 </html>

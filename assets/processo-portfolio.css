@@ -1,0 +1,30 @@
+/* Original Home motion showcase, scoped to the end of Projetos. */
+#processo-criativo{position:relative;z-index:2;padding:clamp(48px,8vw,120px) 0;color:var(--fg);scroll-margin-top:85px}
+#processo-criativo .wrap{margin:auto}
+#processo-criativo .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#ffda27}
+#processo-criativo .section-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:40px;align-items:end;margin-bottom:48px}
+#processo-criativo .section-head h2{font-size:clamp(44px,7vw,112px);line-height:.88;letter-spacing:-.055em;margin:8px 0 0}
+#processo-criativo .section-head p{font-size:clamp(15px,1.2vw,19px);line-height:1.55;color:var(--muted);max-width:55ch;margin:0}
+#processo-criativo .stage{border:1px solid rgba(255,255,255,.16)}
+#processo-criativo .stage-main{position:relative;min-width:0}
+#processo-criativo .stage-side button{color:var(--fg);font:inherit;font-size:11px;font-weight:800;text-align:left;cursor:pointer;min-height:44px}
+#processo-criativo .stage-side button.active{color:#ffda27;border-color:#ffda27}
+#processo-criativo .stage-side button:focus-visible{outline:2px solid #ffda27;outline-offset:2px}
+#processo-criativo .stage-note{position:absolute;background:rgba(4,5,4,.78);border:1px solid var(--line);padding:10px 12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#d4d7ce;pointer-events:none}
+  #processo-criativo .wrap{width:100%;max-width:none;padding-left:0;padding-right:0}
+  #processo-criativo .section-head{width:min(1600px,100%);margin-left:auto;margin-right:auto;padding-left:var(--pad);padding-right:var(--pad)}
+  #processo-criativo .section-head h2{max-width:12ch}
+  #processo-criativo .stage{position:relative;display:block;width:100%;min-height:clamp(300px,56.25vw,900px);border-left:0;border-right:0;background:#020302;backdrop-filter:none;overflow:hidden}
+  #processo-criativo .stage-side{position:absolute;z-index:8;left:var(--pad);top:18px;display:flex;flex-direction:row;gap:8px;padding:0;border:0;background:transparent}
+  #processo-criativo .stage-side button{flex:0 0 auto;background:rgba(6,7,5,.68);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);padding:11px 14px}
+  #processo-criativo .stage-main{width:100%;height:clamp(300px,56.25vw,900px);min-height:0;display:block;background:#000}
+  #processo-criativo .stage-main iframe{display:block;width:100%;height:100%;min-height:0;border:0;background:#000}
+  #processo-criativo .stage-main #motionInstitutionalVideo{display:none;width:100%;height:100%;min-height:0;object-fit:contain;background:#000}
+  #processo-criativo .stage-note{z-index:8;right:var(--pad);bottom:18px}
+@media(max-width:760px){
+  #processo-criativo .section-head{grid-template-columns:1fr;gap:12px;margin-bottom:26px}
+  #processo-criativo .section-head h2{font-size:clamp(38px,11vw,74px)}
+  #processo-criativo .stage-side{left:12px;right:12px;overflow:auto;scrollbar-width:none}
+  #processo-criativo .stage-side button{padding:8px;white-space:nowrap}
+  #processo-criativo .stage-note{right:16px}
+}
