@@ -2,7 +2,7 @@
 #motion[data-casa-processo]{position:relative;min-height:235vh;min-height:235svh;margin:0;padding:0;isolation:isolate;content-visibility:visible;contain:none;scroll-margin-top:0}
 .ms-processo-casa-stage{position:sticky;inset-block-start:0;isolation:isolate;width:100%;height:100vh;height:100svh;overflow:hidden}
 .ms-processo-casa-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
-.ms-processo-casa-stage iframe{background:#14201a;opacity:0}
+.ms-processo-casa-stage iframe{background:#101b2e;opacity:0}
 .ms-processo-casa-stage.is-exploring iframe{pointer-events:auto}
 .ms-processo-casa-stage::after{content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(90deg,#070e16a0 0%,transparent 78%),linear-gradient(0deg,#070e18e0 0%,transparent 44%);clip-path:inset(calc((1 - var(--casa-entry,0)) * 100%) 0 0);z-index:2}
 .ms-processo-casa-stage.is-exploring::after{opacity:.34}
