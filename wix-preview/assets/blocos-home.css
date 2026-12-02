@@ -15,7 +15,7 @@
   border-color:var(--ms-panel-line);
   background:linear-gradient(145deg,#182f5bf2,#0a1325f5 63%,#0d1932);
 }
-#brief .brief-card { background:linear-gradient(145deg,#182f5bf2,#0a1325f5 63%,#0d1932)!important; }
+#brief .brief-grid>.brief-card { background:linear-gradient(145deg,#182f5bf2,#0a1325f5 63%,#0d1932)!important; }
 #services .services-grid>.service:is(:hover,:focus-visible),
 #brief .ms-brief-action:is(:hover,:focus-visible){border-color:var(--ms-panel-yellow)}
 #services .service .num,#services .service em{color:var(--ms-panel-yellow)}
