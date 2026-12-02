@@ -14,17 +14,25 @@
 .ms-processo-casa-actions button,.ms-processo-casa-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border:1px solid #e0edff69;color:#f5f9ff;background:#080f19d9;font:700 12px/1.2 Inter,Arial,sans-serif;text-decoration:none;cursor:pointer;pointer-events:auto}
 .ms-processo-casa-actions button[data-casa-start]{background:#ffda27;border-color:#ffda27;color:#101b2b}
 .ms-processo-casa-actions [hidden]{display:none!important}
-/* The real free-walk action is revealed in the center at the end of the guided route. */
-.ms-processo-casa-stage>[data-casa-walk]{position:absolute;top:50%;left:50%;z-index:4;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;gap:.7em;width:max-content;max-width:calc(100% - 36px);min-height:56px;padding:12px 22px;border:1px solid #ffeb83;border-radius:999px;background:#ffda27;color:#101b2b;box-shadow:0 6px 28px #030910ba,0 0 0 3px #ffda274f;font:800 clamp(15px,2.6vw,20px)/1.15 Inter,Arial,sans-serif;text-align:center;cursor:pointer;touch-action:manipulation;pointer-events:auto;animation:ms-casa-walk-pulse 2.1s ease-out 2}
-.ms-processo-casa-stage>[data-casa-walk]::after{content:"";flex:0 0 .48em;width:.48em;height:.48em;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-right:.18em}
-.ms-processo-casa-stage>[data-casa-walk][hidden]{display:none!important}
-.ms-processo-casa-stage>[data-casa-walk]:hover{background:#ffeb83}
-.ms-processo-casa-stage>[data-casa-walk]:focus-visible{outline:3px solid #fff;outline-offset:4px}
+/* Visually anchored above the center of the real scene, never over the loader. */
+.ms-casa-handoff{position:absolute;top:clamp(102px,38%,360px);left:50%;z-index:4;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:11px;width:max-content;max-width:calc(100% - 32px);padding:15px 17px;border:1px solid #ffed8f55;border-radius:22px;background:linear-gradient(135deg,#101d2ef2,#07111de6);box-shadow:0 18px 44px #030910ab,inset 0 1px #fff2;color:#f5f7fc;text-align:center;pointer-events:auto}
+.ms-casa-handoff[hidden],.ms-casa-handoff [hidden]{display:none!important}
+.ms-casa-handoff-label{color:#ffed9c;font:800 10px/1.15 Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.ms-casa-handoff button{cursor:pointer;touch-action:manipulation}
+.ms-casa-handoff button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.ms-casa-handoff [data-casa-walk]{display:inline-flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:60px;padding:12px clamp(24px,4vw,40px);border:1px solid #ffed89;border-radius:15px;background:linear-gradient(135deg,#ffeb74,#ffda27 65%);color:#101b2b;box-shadow:0 6px 24px #030910a0,0 0 0 3px #ffda273e;font:800 clamp(18px,3vw,25px)/1.15 Inter,Arial,sans-serif;animation:ms-casa-walk-pulse 2s ease-out 2}
+.ms-casa-handoff [data-casa-walk]::after{content:"";flex:0 0 .5em;width:.5em;height:.5em;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-right:.2em}
+.ms-casa-handoff [data-casa-walk]:hover{background:#ffeb84}
+.ms-casa-handoff-notice{display:flex;align-items:center;gap:9px;margin:0;color:#f4f6fc;font:650 clamp(13px,2vw,15px)/1.45 Inter,Arial,sans-serif}
+.ms-casa-handoff.is-pending .ms-casa-handoff-notice::before{content:"";flex:none;width:13px;height:13px;border:1px solid #ffda2750;border-top-color:#ffda27;border-radius:50%;animation:casa-processo-turn 1.6s linear infinite}
+.ms-casa-handoff [data-casa-retry-player]{min-height:44px;padding:8px 15px;border:1px solid #ffda2770;border-radius:9px;background:#ffda27;color:#101b2b;font:750 14px/1.2 Inter,Arial,sans-serif}
 @keyframes ms-casa-walk-pulse{
-  0%,100%{box-shadow:0 6px 28px #030910ba,0 0 0 3px #ffda274f}
-  70%{box-shadow:0 6px 28px #030910ba,0 0 0 13px #ffda2700}
+  0%,100%{box-shadow:0 6px 24px #030910a0,0 0 0 3px #ffda273e}
+  70%{box-shadow:0 6px 24px #030910a0,0 0 0 12px #ffda2700}
 }
-@media(prefers-reduced-motion:reduce){.ms-processo-casa-stage>[data-casa-walk]{animation:none}}
+@media(prefers-reduced-motion:reduce){
+ .ms-casa-handoff [data-casa-walk],.ms-casa-handoff.is-pending .ms-casa-handoff-notice::before{animation:none}
+}
 .ms-processo-casa-actions :focus-visible{outline:2px solid #ffda27;outline-offset:3px}
 .ms-processo-casa-stage.is-exploring .ms-processo-casa-copy{left:auto;right:var(--pad,24px);top:max(78px,env(safe-area-inset-top));bottom:auto;width:auto}
 .ms-processo-casa-stage.is-exploring .ms-processo-casa-copy h2,.ms-processo-casa-stage.is-exploring .kicker,.ms-processo-casa-stage.is-exploring [data-casa-status]{display:none}
@@ -36,8 +44,8 @@
 }
 @media(prefers-reduced-motion:reduce){#motion[data-casa-processo]{min-height:100vh;min-height:100svh}}
 
-/* Same 400-screen-percent extension as the former HeroScroll Casa lane. */
-#motion[data-casa-processo]{min-height:500vh;min-height:500svh}
+/* Keep the existing scroll length, adding runway only when the scene is late. */
+#motion[data-casa-processo]{min-height:max(500vh,var(--casa-runway-min,0px));min-height:max(500svh,var(--casa-runway-min,0px))}
 .ms-processo-casa-stage iframe{z-index:1;transform:translateY(100%);will-change:transform}
 .ms-processo-casa-stage [data-casa-gate]{position:absolute;z-index:3;inset:0;display:grid;place-content:center;padding:28px;color:#eef3ff;text-align:center;background:radial-gradient(ellipse at center,#111c2be0,#030910d4 72%,#030910c4);pointer-events:none}
 .ms-processo-casa-stage [data-casa-gate][hidden]{display:none}
