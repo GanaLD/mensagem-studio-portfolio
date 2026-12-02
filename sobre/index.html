@@ -201,6 +201,34 @@ footer{padding:32px var(--pad);border-top:1px solid var(--line);display:flex;jus
 <link rel="stylesheet" href="/site-typography-v2.css?v=20260927-published-type-v2">
 <!-- Metricool website analytics -->
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"31b9a47339aaf75131c9c239395baba9"})});</script>
+
+<style id="ms-about-heading-fit">
+/* About: let long display headings wrap inside their actual grid column. */
+main :is(.masthead h1,.section-head h2,.profile-intro h2,.project-band h2,.closing h2,.profile-name strong,.experience-copy h3,.card h3,.step h3,.credential h3) {
+  line-height:1.14;
+  overflow-wrap:anywhere;
+  hyphens:auto;
+  min-inline-size:0;
+}
+main .masthead h1{max-inline-size:min(100%,13ch);text-wrap:balance}
+main .section-head h2{max-inline-size:min(100%,15ch);text-wrap:balance}
+main .profile-intro h2{font-size:clamp(2.2rem,4.4vw,4.65rem);max-inline-size:100%;text-wrap:balance}
+main .project-band h2{max-inline-size:min(100%,14ch);text-wrap:balance}
+main .closing h2{max-inline-size:min(100%,10ch);text-wrap:balance}
+main .profile-name strong{max-inline-size:100%}
+main .quote-side blockquote{line-height:1.2;max-inline-size:min(100%,18ch);overflow-wrap:anywhere}
+main .credential-label{letter-spacing:.13em}
+main .profile :is(.profile-intro,.profile-body,.credential-list){min-inline-size:0}
+@media(max-width:940px){
+ main .profile-intro{gap:30px}
+ main .profile-intro h2{font-size:clamp(2rem,7vw,3.55rem);max-inline-size:min(100%,17ch)}
+}
+@media(max-width:700px){
+ main .masthead h1{font-size:clamp(2.65rem,12vw,4.375rem)}
+ main .section-head h2,main .project-band h2{font-size:clamp(2.1rem,9.2vw,3.4rem)}
+ main .closing h2{font-size:clamp(2.8rem,13vw,4.75rem)}
+}
+</style>
 </head>
 <body>
 

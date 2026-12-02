@@ -5,7 +5,7 @@ const cinematic=matchMedia('(max-width:760px), (pointer:coarse)').matches;
 try{
  if(cinematic)await loadCinematic();
  else{
-  try{await import('./viewer.mjs?v=20261017-house-navigation-v1');}
+  try{await import('./viewer.mjs?v=20261202-casa-warmup');}
   catch(error){
    // Keep the interactive house whenever the browser can render WebGL.
    // If the renderer cannot start, continue with the existing cinematic.
