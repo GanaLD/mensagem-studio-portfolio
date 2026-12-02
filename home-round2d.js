@@ -31,12 +31,12 @@
       #brief .brief-card:first-child>h3{margin:14px 0 0;color:#f6f7f2!important;font-size:clamp(34px,3.1vw,56px);line-height:.94;letter-spacing:-.045em;max-width:11ch;font-weight:850}
       #brief .brief-card:first-child .steps{display:grid;gap:0;margin-top:32px}
       #brief .brief-card:first-child .step{display:grid!important;grid-template-columns:52px minmax(0,1fr);gap:20px;padding:24px 0;border-top:1px solid rgba(255,255,255,.14);align-items:start;background:transparent!important;opacity:1!important;transform:none!important}
-      #brief .brief-card:first-child .step:first-child{border-top-color:rgba(201,255,54,.4)}
+      #brief .brief-card:first-child .step:first-child{border-top-color:rgba(255,218,39,.4)}
       #brief .brief-card:first-child .step b{display:block!important;font-size:13px;line-height:1.2;letter-spacing:.14em;color:var(--lime)!important;padding-top:3px;font-weight:850}
       #brief .brief-card:first-child .step-content{display:block!important;min-width:0;position:relative;z-index:6!important}
       #brief .brief-card:first-child .step h4{display:block!important;margin:0 0 9px!important;color:#f7f8f3!important;font-size:clamp(20px,1.45vw,27px)!important;line-height:1.05!important;letter-spacing:-.02em!important;text-transform:uppercase;font-weight:850!important;opacity:1!important}
       #brief .brief-card:first-child .step p{display:block!important;margin:0!important;max-width:60ch;color:#d4d8cf!important;line-height:1.52!important;font-size:clamp(13px,.92vw,15px)!important;font-weight:400!important;opacity:1!important}
-      .ms-brief-seo{margin-top:auto;padding-top:24px;border-top:1px solid rgba(201,255,54,.34);position:relative;z-index:6!important}
+      .ms-brief-seo{margin-top:auto;padding-top:24px;border-top:1px solid rgba(255,218,39,.34);position:relative;z-index:6!important}
       .ms-brief-seo strong{display:block;color:var(--lime)!important;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
       .ms-brief-seo span{display:block;color:#d0d4cb!important;font-size:12px;line-height:1.55;max-width:58ch}
 
@@ -45,7 +45,7 @@
       #brief .ms-brief-actions{display:grid;gap:12px;margin-top:28px}
       #brief .ms-brief-action{min-height:92px;width:100%;padding:0 26px;border:1px solid rgba(255,255,255,.17);background:rgba(5,6,5,.72);display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:clamp(18px,1.6vw,28px);font-weight:850;letter-spacing:-.025em;text-transform:uppercase;transition:.2s ease}
       #brief .ms-brief-action::after{content:"›";font-size:34px;line-height:1;color:var(--lime);font-weight:400;transform:translateY(-1px)}
-      #brief .ms-brief-action:hover,#brief .ms-brief-action:focus-visible{outline:none;border-color:var(--lime);background:rgba(201,255,54,.075);transform:translateX(4px)}
+      #brief .ms-brief-action:hover,#brief .ms-brief-action:focus-visible{outline:none;border-color:var(--lime);background:rgba(255,218,39,.075);transform:translateX(4px)}
 
       @media(max-width:760px){
         #brief .brief-card:first-child{padding:28px 24px 26px!important}
