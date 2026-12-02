@@ -179,11 +179,9 @@
       </div>
     </div>`;
 
-  // Projects’ original closing video comes before the Sentinel and the creative process.
-  const eye = document.querySelector('main > .sentinel-core-site-shell');
-  const process = document.querySelector('main > #processo-criativo');
+  // Keep the Cristo closing section after the eye and above the actual footer.
   const footer = document.querySelector('body > footer');
-  if (eye || process || footer) (eye || process || footer).before(section);
+  if (footer) footer.before(section);
   else document.body.appendChild(section);
 
   const video = section.querySelector('video');
