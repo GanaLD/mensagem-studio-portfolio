@@ -139,6 +139,6 @@
     document.body.appendChild(script);
   };
 
-  load('./project-particle-matrix.js?v=20260926-production-v1', 'projects-particle-production-v1');
-  load('./projects-services-footer.js?v=20260926-production-v1', 'projects-services-footer-production-v1');
+  // Keep one scroll animation: the full cards rise into their grid slots.
+  load('./projects-services-footer.js?v=20261202-cristo-olho-v1', 'projects-services-footer-production-v1');
 })();
