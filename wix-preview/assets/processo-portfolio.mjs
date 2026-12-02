@@ -1,4 +1,7 @@
 const MAGO_YT='G_2jdXfXxiI';
+// Same full 3:31 studio-owned video already delivered natively in the published Photoshop case.
+const MAGO_MP4='https://video.wixstatic.com/video/ef8a3a_1fb5082116104ec08b7e3a25b0f17011/720p/mp4/file.mp4';
+const MAGO_POSTER='https://static.wixstatic.com/media/ef8a3a_1fb5082116104ec08b7e3a25b0f17011f000.jpg/v1/fill/w_1280,h_720,al_c/ef8a3a_1fb5082116104ec08b7e3a25b0f17011f000.jpg';
 const DERMACAST_YT='XVL_ToV0-uY';
 const MOTORS_VANS_INSTITUTIONAL='https://video.wixstatic.com/video/ef8a3a_cb8012857e1149e08ee02383f47e2fa3/file';
 const MOTORS_VANS_INSTITUTIONAL_POSTER='https://static.wixstatic.com/media/ef8a3a_cb8012857e1149e08ee02383f47e2fa3f000.jpg/v1/fill/w_1900,h_1080,al_c/ef8a3a_cb8012857e1149e08ee02383f47e2fa3f000.jpg';
@@ -11,7 +14,22 @@ function upgradeMotion(){
 
   const target=frame.closest('.stage-main');
   let selectedYoutube=MAGO_YT;
-  let viewportAutoplay=false;
+  let autoAttempted=false;
+  let wantsPlayback=false;
+  let nativeFailed=false;
+  let youtubeFallback=false;
+  const magoVideo=target ? document.createElement('video') : null;
+  if(magoVideo){
+    magoVideo.id='creativeMagoVideo';
+    magoVideo.controls=true;
+    magoVideo.muted=true;
+    magoVideo.defaultMuted=true;
+    magoVideo.playsInline=true;
+    magoVideo.preload='none';
+    magoVideo.setAttribute('aria-label','Processo criativo: Mago na Floresta');
+    Object.assign(magoVideo.style,{display:'block',width:'100%',height:'100%',minHeight:'0',objectFit:'contain',background:'#000'});
+    frame.before(magoVideo);
+  }
   let institutional=target?.querySelector('#motionInstitutionalVideo');
   if(target&&!institutional){
     institutional=document.createElement('video');
@@ -26,22 +44,67 @@ function upgradeMotion(){
     target.insertBefore(institutional,frame.nextSibling);
   }
 
-  const command=func=>{try{frame.contentWindow?.postMessage(JSON.stringify({event:'command',func,args:[]}), 'https://www.youtube.com')}catch{}};
+  const command=func=>{if(!frame.getAttribute('src'))return;try{frame.contentWindow?.postMessage(JSON.stringify({event:'command',func,args:[]}), 'https://www.youtube.com')}catch{}};
   const setActive=button=>{
     if(!tabs)return;
     tabs.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});
   };
+  const hideMago=()=>{
+    if(magoVideo){magoVideo.pause();magoVideo.style.display='none'}
+  };
+  const showOriginalYoutube=(autoplay=false)=>{
+    hideMago();
+    youtubeFallback=true;
+    frame.style.display='block';
+    frame.loading='eager';
+    frame.title='Processo criativo: Mago na Floresta — YouTube';
+    frame.src=ytSrc(MAGO_YT,autoplay);
+  };
+  const showMago=(autoplay)=>{
+    wantsPlayback=autoplay;
+    if(!magoVideo||nativeFailed){showOriginalYoutube(autoplay);return;}
+    youtubeFallback=false;
+    command('pauseVideo');
+    frame.style.display='none';
+    magoVideo.style.display='block';
+    if(!magoVideo.getAttribute('src')){
+      magoVideo.poster=MAGO_POSTER;
+      magoVideo.src=MAGO_MP4;
+    }
+    // Keep the browser's own play/unmute controls when autoplay is denied by a viewer's settings.
+    if(autoplay)magoVideo.play().catch(error=>{
+      if(error?.name==='NotSupportedError'&&selectedYoutube===MAGO_YT&&!nativeFailed){
+        nativeFailed=true;
+        const rect=target.getBoundingClientRect();
+        showOriginalYoutube(wantsPlayback&&!document.hidden&&rect.top<innerHeight&&rect.bottom>0);
+      }
+    });
+  };
+  magoVideo?.addEventListener('error',()=>{
+    nativeFailed=true;
+    const rect=target.getBoundingClientRect();
+    const visible=rect.top<innerHeight&&rect.bottom>0;
+    if(selectedYoutube===MAGO_YT&&!youtubeFallback)showOriginalYoutube(wantsPlayback&&visible&&!document.hidden);
+  });
   const showYoutube=(id,button)=>{
     selectedYoutube=id;
-    viewportAutoplay=false;
     if(institutional){institutional.pause();institutional.style.display='none'}
-    frame.style.display='block';
-    frame.src=ytSrc(id,false);
+    if(id===MAGO_YT){
+      autoAttempted=true;
+      showMago(true);
+    }else{
+      hideMago();
+      youtubeFallback=false;
+      frame.style.display='block';
+      frame.title='Dermacast — Mensagem Studio';
+      frame.src=ytSrc(id,false);
+    }
     setActive(button);
   };
   const showInstitutional=button=>{
     selectedYoutube=null;
-    viewportAutoplay=false;
+    hideMago();
+    youtubeFallback=false;
     command('pauseVideo');
     frame.style.display='none';
     if(institutional){
@@ -82,11 +145,9 @@ function upgradeMotion(){
     }
   }
 
-  // PROCESSO CRIATIVO (mago) continua sendo a primeira mídia exibida.
-  // A mídia só é hidratada quando a seção se aproxima da viewport.
+  // Keep the media dormant at page entry, with the original Mago selected.
   if(institutional){institutional.pause();institutional.style.display='none'}
-  frame.style.display='block';
-  if(!frame.dataset.src)frame.dataset.src=ytSrc(MAGO_YT,false);
+  frame.style.display='none';
 
   if(target&&!matchMedia('(hover:none)').matches&&target.dataset.msMotionHoverBound!=='1'){
     target.dataset.msMotionHoverBound='1';
@@ -101,21 +162,21 @@ function upgradeMotion(){
     });
   }
 
-  // Hydrate the full original Mago video only on the first visible arrival.
-  // Mute is required for autoplay. The existing YouTube controls still allow manual sound and play.
+  // Native muted autoplay on first visible arrival; pausing on exit never changes the user's volume.
   const syncMago=()=>{
     if(!target||selectedYoutube!==MAGO_YT)return;
     const rect=target.getBoundingClientRect();
     const visiblePixels=Math.min(rect.bottom,innerHeight)-Math.max(rect.top,0);
     if(document.hidden||visiblePixels<=0){
-      if(viewportAutoplay)command('pauseVideo');
+      magoVideo?.pause();
+      if(youtubeFallback)command('pauseVideo');
       return;
     }
     const visiblyArrived=visiblePixels>=Math.min(rect.height,innerHeight)*.25;
-    if(!frame.getAttribute('src')&&visiblyArrived){
-      viewportAutoplay=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-      frame.loading='eager';
-      frame.src=ytSrc(MAGO_YT,viewportAutoplay);
+    if(!autoAttempted&&visiblyArrived){
+      autoAttempted=true;
+      const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      showMago(!reduce);
     }
   };
   if(target&&'IntersectionObserver' in window){
