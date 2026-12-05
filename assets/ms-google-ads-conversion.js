@@ -19,6 +19,16 @@
   window.gtag('js', new Date());
   window.gtag('config', googleAdsId);
 
+  const trackWhatsApp = () => {
+    window.gtag('event', 'conversion', {
+      send_to: conversionId,
+      value: 0,
+      currency: 'BRL',
+      transport_type: 'beacon'
+    });
+  };
+  window.MSGoogleAds = { trackWhatsApp };
+
   document.addEventListener('click', (event) => {
     const link = event.target.closest?.('a[href]');
     if (!link) return;
@@ -32,11 +42,6 @@
 
     if (!/(^|\.)wa\.me$|whatsapp\.com$/i.test(url.hostname)) return;
 
-    window.gtag('event', 'conversion', {
-      send_to: conversionId,
-      value: 0,
-      currency: 'BRL',
-      transport_type: 'beacon'
-    });
+    trackWhatsApp();
   }, true);
 })();
