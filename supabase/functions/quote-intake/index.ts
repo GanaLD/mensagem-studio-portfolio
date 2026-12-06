@@ -1,4 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { classifyProviderFailure } from "./delivery-policy.mjs";
 
 const PROJECT_URL = Deno.env.get("SUPABASE_URL") || "https://ktkikndmcsezuivfcsft.supabase.co";
 const STUDIO_EMAIL = "gabriel@mensagemstudio.com.br";
@@ -186,10 +187,6 @@ function emailPayload(kind: "studio" | "customer", protocol: string, email: stri
   return { from, to: email, reply_to: replyTo, subject: "Confirme sua inscrição na Mensagem Studio", text, html };
 }
 
-function retryDelay(attempt: number): number {
-  return Math.min(3600, 30 * (2 ** Math.max(0, attempt - 1)));
-}
-
 async function processDelivery(requestId: string, kind: DeliveryKind): Promise<string> {
   if (kind === "marketing" && (
     !Deno.env.get("KLAVIYO_PRIVATE_API_KEY")
@@ -247,15 +244,15 @@ async function processDelivery(requestId: string, kind: DeliveryKind): Promise<s
         }),
       });
       if (!subscribe.ok) {
-        const permanent = subscribe.status >= 400 && subscribe.status < 500 && subscribe.status !== 429;
+        const failure = classifyProviderFailure(subscribe.status, lease.attempts);
         await rpc("ms_quote_finish_delivery", {
           p_request_id: requestId,
           p_kind: kind,
-          p_state: permanent ? "review" : "pending",
+          p_state: failure.state,
           p_provider_id: null,
-          p_retry_seconds: permanent ? 0 : retryDelay(lease.attempts),
+          p_retry_seconds: failure.retrySeconds,
         });
-        return permanent ? "review" : "pending";
+        return failure.state;
       }
       // Klaviyo returns HTTP 202 with no response body for this endpoint.
       // The accepted job may already have sent the double-opt-in email.
@@ -277,15 +274,15 @@ async function processDelivery(requestId: string, kind: DeliveryKind): Promise<s
       body: JSON.stringify(payload),
     });
     if (!resend.ok) {
-      const transient = resend.status === 429 || resend.status >= 500;
+      const failure = classifyProviderFailure(resend.status, lease.attempts);
       await rpc("ms_quote_finish_delivery", {
         p_request_id: requestId,
         p_kind: kind,
-        p_state: transient ? "pending" : "review",
+        p_state: failure.state,
         p_provider_id: null,
-        p_retry_seconds: transient ? retryDelay(lease.attempts) : 0,
+        p_retry_seconds: failure.retrySeconds,
       });
-      return transient ? "pending" : "review";
+      return failure.state;
     }
     const sent = await resend.json() as { id?: string };
     await rpc("ms_quote_finish_delivery", {

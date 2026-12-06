@@ -39,8 +39,12 @@ test("transactional notices use commercial Reply-To and idempotent provider send
   assert.match(edge, /Idempotency-Key/);
   assert.match(edge, /Recebemos seu pedido de orçamento/);
   assert.match(edge, /approval|aprovação de preço/i);
-  assert.match(edge, /p_state: permanent \? "review" : "pending"/);
+  assert.match(edge, /p_state: failure\.state/);
+  assert.match(edge, /p_retry_seconds: failure\.retrySeconds/);
   assert.match(edge, /Ambiguous provider\/network outcomes/);
+  assert.match(edge, /classifyProviderFailure\(resend\.status, lease\.attempts\)/);
+  assert.match(edge, /classifyProviderFailure\(subscribe\.status, lease\.attempts\)/);
+  assert.match(edge, /Idempotency-Key/);
 });
 
 test("marketing requires consent, a list configured for double opt-in and a separate provider step", () => {
