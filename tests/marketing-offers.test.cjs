@@ -97,13 +97,14 @@ test('saved quotes remove the editor and use current prices without losing quant
     const restored = JSON.parse(vm.runInNewContext(services + '\n' + restore + '\nJSON.stringify(cart)', {
       localStorage: { getItem: () => JSON.stringify(saved) },
     }));
+    const startPrice = file.startsWith('wix-preview/') ? 50 : 100;
     assert.deepEqual(restored.map(({ n, p, q }) => ({ n, p, q })), [
       { n: 'Landing Page Básica (1 página)', p: 200, q: 2 },
       { n: 'Criação de sites', p: 300, q: 1 },
       { n: 'Pacote com 10 imagens de produto', p: 200, q: 1 },
-      { n: 'Vídeo IA Start (5–8 segundos)', p: 100, q: 3 },
+      { n: 'Vídeo IA Start (5–8 segundos)', p: startPrice, q: 3 },
     ], file);
-    assert.equal(restored.reduce((sum, item) => sum + item.p * item.q, 0), 1200, file);
+    assert.equal(restored.reduce((sum, item) => sum + item.p * item.q, 0), 900 + startPrice * 3, file);
   }
 });
 
