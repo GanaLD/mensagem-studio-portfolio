@@ -17,7 +17,7 @@ const priceRows = [
   ['video-ia/index.html', [50, 150, 200]],
   ['servicos/identidade-visual-branding/index.html', [250, 500]],
   ['servicos/modelagem-3d-produto/index.html', [100, 225, 400]],
-  ['servicos/sites-html/index.html', [200, 300]],
+  ['servicos/sites-html/index.html', [200, 300, 500]],
 ];
 
 for (const [file, expected] of priceRows) {
@@ -41,6 +41,7 @@ const catalog = [
   ['Ambiente 3D + produto + render', 400],
   ['Landing Page Básica (1 página)', 200],
   ['Criação de sites', 300],
+  ['Site completo + domínio e hospedagem', 500],
   ['Vídeo IA Start (5–8 segundos)', 50],
   ['Vídeo com IA (15 segundos ou mais)', 150],
 ];
@@ -52,12 +53,16 @@ test('catalog prices match the displayed offers and cart', () => {
   assert.match(web, /cart=cart\.filter\(/);
   assert.match(web, /p:current\[2\]/);
 });
-test('new web packages use starting prices without a discount or client editor', () => {
+test('web packages show the confirmed previous prices and retain the current starting prices', () => {
   for (const file of ['landing-pages/index.html', 'servicos/sites-html/index.html']) {
-    assert.doesNotMatch(read(file), /<s class="original-price">/);
+    const html = read(file);
+    assert.match(html, /De: R\$\u00a0600,00<\/s><span class="discount-price">Por: a partir de R\$\u00a0200,00/);
+    assert.match(html, /De: R\$\u00a0900,00<\/s><span class="discount-price">Por: a partir de R\$\u00a0300,00/);
+    if (file.includes('sites-html')) assert.match(html, /De: R\$\u00a01\.500,00<\/s><span class="discount-price">Por: a partir de R\$\u00a0500,00/);
     assert.doesNotMatch(read(file), /Editor independente|até 3 seções/);
     assert.match(read(file), /Landing Page Básica \(1 página\)/);
   }
+  assert.match(web, /const WEB_DE=/);
 });
 test('landing page and video keep working contact links and price styles', () => {
   for (const p of ['video-ia/index.html', 'landing-pages/index.html']) {
@@ -92,14 +97,27 @@ test('saved quotes remove the editor and use current prices without losing quant
     const restored = JSON.parse(vm.runInNewContext(services + '\n' + restore + '\nJSON.stringify(cart)', {
       localStorage: { getItem: () => JSON.stringify(saved) },
     }));
+    const startPrice = 50;
     assert.deepEqual(restored.map(({ n, p, q }) => ({ n, p, q })), [
       { n: 'Landing Page Básica (1 página)', p: 200, q: 2 },
       { n: 'Criação de sites', p: 300, q: 1 },
       { n: 'Pacote com 10 imagens de produto', p: 200, q: 1 },
-      { n: 'Vídeo IA Start (5–8 segundos)', p: 50, q: 3 },
+      { n: 'Vídeo IA Start (5–8 segundos)', p: startPrice, q: 3 },
     ], file);
-    assert.equal(restored.reduce((sum, item) => sum + item.p * item.q, 0), 1050, file);
+    assert.equal(restored.reduce((sum, item) => sum + item.p * item.q, 0), 900 + startPrice * 3, file);
   }
+});
+
+test('promotional labels use Brazilian Portuguese and preserve the starting-price qualifiers', () => {
+  const files = ['servicos/index.html', 'landing-pages/index.html', 'servicos/sites-html/index.html', 'servicos/motion-design-vfx/index.html', 'servicos/identidade-visual-branding/index.html', 'servicos/modelagem-3d-produto/index.html'];
+  for (const file of files) {
+    const html = read(file);
+    const pairs = [...html.matchAll(/<s(?:\s[^>]*)?>De: R\$\u00a0[\d.]+,\d{2}<\/s><(?:span|strong)(?:\s[^>]*)?>Por: (?:a partir de )?R\$\u00a0[\d.]+,\d{2}/g)];
+    assert.ok(pairs.length >= 2, 'Missing localized price pairs in ' + file);
+    assert.doesNotMatch(html, />(?:DE|POR): R\$/);
+  }
+  assert.match(web, /promoPair\(s\[2\]\*2,s\[2\],true\)/);
+  assert.match(read('video-ia/index.html'), /<s>De: R\$\u00a0100,00<\/s><strong class="discount-price">Por: a partir de R\$\u00a050,00/);
 });
 
 test('preview aligns changed static card offers with runtime, routes and catalog', () => {
