@@ -1128,14 +1128,6 @@ body{overflow-x:clip!important}
     pointer-events:none;
   }
   #msServicesMobileFallback .ms-mobile-service-card>*{position:relative;z-index:1}
-  #msServicesMobileFallback .ms-mobile-service-kicker{
-    margin:0 0 30px;
-    font-size:9px;
-    line-height:1;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    color:#8ea8ff;
-  }
   #msServicesMobileFallback .ms-mobile-service-card h3{
     margin:0 0 12px;
     font-size:clamp(28px,8.3vw,36px);
@@ -1257,15 +1249,36 @@ body{overflow-x:clip!important}
 <style id="ms-touch-polish">
 @media(max-width:760px){
   #services .ms-mobile-services-rail{
-    --ms-touch-card-width:min(78vw,280px);
+    --ms-touch-card-width:min(72vw,276px);
+    position:relative;
+    gap:clamp(8px,2.4vw,13px);
     padding-inline:calc((100% - var(--ms-touch-card-width))/2)!important;
     scroll-padding-inline:0!important;
     touch-action:pan-x pan-y;
   }
-  #services .ms-mobile-service-card{
-    flex-basis:var(--ms-touch-card-width)!important;
+  /* The slot snaps; only its inner card moves in 3D. */
+  #services .ms-mobile-service-slot{
+    position:relative;
+    display:flex;
+    flex:0 0 var(--ms-touch-card-width);
+    min-width:0;
+    scroll-snap-align:center;
+  }
+  #services .ms-mobile-service-slot.is-current{z-index:1}
+  #services #msServicesMobileFallback .ms-mobile-service-card{
+    flex:1 1 auto!important;
+    min-width:0;
+    padding-block-start:32px;
+    scroll-snap-align:none!important;
     backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-    transform:perspective(800px) rotateY(var(--ms-card-tilt,0deg)) scale(var(--ms-card-scale,1))!important;
+    transform:perspective(640px) translate3d(var(--ms-card-pull,0px),0,var(--ms-card-depth,0px)) rotateY(var(--ms-card-tilt,0deg)) scale(var(--ms-card-scale,1))!important;
+    background:
+      radial-gradient(100% 78% at 0% 0%,rgba(65,105,225,.32),transparent 70%),
+      linear-gradient(145deg,#324063,#121c31 48%,#0a0f1c 100%);
+  }
+  #services #msServicesMobileFallback .ms-mobile-service-slot.is-current .ms-mobile-service-card{
+    border-color:rgba(255,218,39,.56);
+    box-shadow:0 16px 33px #0008,0 0 23px #4169e137,inset 0 1px 0 #fff5;
   }
   #services .ms-mobile-service-card:focus-visible{outline:2px solid #ffda27;outline-offset:3px}
   #msServicesMobileFallback .ms-touch-cue{display:flex;align-items:center;justify-content:space-between;
@@ -1288,7 +1301,7 @@ body{overflow-x:clip!important}
   #word:not(.ms-word-mobile-gsap) [data-word-case="3"],#word:not(.ms-word-mobile-gsap) [data-word-copy="3"]{grid-row:4}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){
-  #services .ms-mobile-service-card{transform:none!important}
+  #services #msServicesMobileFallback .ms-mobile-service-card{transform:none!important}
 }
 </style>
 </head>
@@ -1322,7 +1335,7 @@ body{overflow-x:clip!important}
 </section>
 <!-- CENA_HERO_1_PRODUCTION_END -->
 <section id="hero" class="content-layer"><div class="hero-sticky"><video id="heroVideo" class="hero-video" muted playsinline webkit-playsinline preload="none" poster="https://static.wixstatic.com/media/7992dba1-ceca-4a21-b8e6-14a673addafc/v1/fill/w_1080,h_1049,al_c/7992dba1-ceca-4a21-b8e6-14a673addafc" data-chunk-prefix="./assets/hero/hero-scroll"></video><div id="heroFullMedia" class="hero-full-media" aria-hidden="true"><img id="heroFullImage" alt=""><video id="heroFullVideo" muted loop playsinline preload="metadata"></video><iframe id="heroFullYouTube" class="hero-full-youtube" title="Showcase audiovisual" tabindex="-1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><span id="heroFullBadge" class="hero-full-badge"><i></i><b>PODCAST</b></span></div><div class="hero-shade"></div><div id="heroCaseStage" class="hero-case-stage"><div class="wrap hero-grid"><div class="hero-copy"><div class="kicker" id="heroCat">HTML</div><h2 id="heroTitle">IMERSÃO COMPLETA</h2><p id="heroDesc">esse HTML é um projeto imersivo e um serviço contratável para sua empresa.</p><div class="cta-row"><a class="btn primary ms-carousel-glass-btn" href="#projects">Ver projeto <b>↗</b></a><a class="btn ms-carousel-glass-btn" href="#services">Serviços <b>↓</b></a></div></div><div class="hero-art is-immersive"><img id="heroArt" alt="Projeto em destaque" src="https://static.wixstatic.com/media/7992dba1-ceca-4a21-b8e6-14a673addafc/v1/fill/w_1080,h_1049,al_c/7992dba1-ceca-4a21-b8e6-14a673addafc" width="1080" height="1049"><div id="heroImmersiveWrap" class="hero-immersive-wrap"><iframe id="heroImmersiveFrame" class="hero-immersive-character" title="Personagem 3D animado com asas" tabindex="-1" data-src="./assets/hero-immersive-3d/character.html?sequence=20261202-early-3d"></iframe><span id="heroImmersiveStatus" class="hero-immersive-status" role="status" aria-live="polite">Carregando personagem…</span></div><video id="heroCardVideo" class="hero-card-video" muted loop playsinline preload="none" src="./assets/hero/dermacast-laila.mp4"></video><model-viewer id="heroModel3D" class="hero-model-3d" data-src="./assets/hero-weapon/WEAPON_CYBERPUNK.glb" data-original-src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/76776a9a-dca3-45ab-9fef-8619cbb9b76a.glb" touch-action="pan-y" alt="Objeto 3D Arma Cyberpunk" camera-controls auto-rotate rotation-per-second="10deg" interaction-prompt="none" shadow-intensity="1.15" shadow-softness="0.8" exposure="1.05" environment-image="neutral" camera-target="auto auto auto" camera-orbit="0deg 75deg 103%" field-of-view="28deg" loading="eager"></model-viewer><span class="hero-3d-interaction" aria-hidden="true"><i></i><span><b>INTERAÇÃO 3D</b><small>ARRASTE · GIRE · ZOOM</small></span></span><span class="hero-podcast-badge" aria-hidden="true"><i></i><span><b>PODCAST</b></span></span></div></div></div><div class="hero-progress" id="heroProgress"><i class="on"></i><i></i></div><div class="hero-scroll-cue" aria-hidden="true"><span class="cue-label">Role para controlar</span><span class="cue-mouse"><span class="cue-wheel"></span></span><span class="cue-arrow"></span></div><div class="video-scroll-meter"><i></i></div></div></section>
-<section id="services" class="section content-layer"><div class="wrap"><div class="section-head"><div><div class="kicker">SERVIÇOS</div><h2>Do conceito à entrega.</h2></div><p>Uma frente integrada de design studio e creative studio para branding, direção de arte, vídeos, IA, 3D, web e experiências digitais.</p></div><div class="services-grid"><a class="service" href="./servicos/identidade-visual-branding/"><span class="num">01</span><div><h3>Branding</h3><p>Identidade visual, direção de arte, sistemas gráficos e posicionamento.</p></div></a><a class="service" href="./servicos/direcao-arte-campanhas/"><span class="num">02</span><div><h3>Imagem & KV</h3><p>Campanhas, peças publicitárias, manipulação, composição e key visuals.</p></div></a><a class="service" href="./servicos/fotos-ecommerce/"><span class="num">03</span><div><h3>E-commerce</h3><p>Tratamento, padronização e direção visual de produto para marketplaces e lojas online.</p></div></a><a class="service" href="./servicos/motion-design-vfx/"><span class="num">04</span><div><h3>Motion & Vídeo</h3><p>Motion design, VFX, animação e peças audiovisuais para campanhas e lançamentos.</p></div></a><a class="service" href="./servicos/modelagem-3d-produto/"><span class="num">05</span><div><h3>3D / CGI</h3><p>Modelagem, materiais, render, animação e experiências de produto em 3D.</p></div></a><a class="service" href="./servicos/sites-html/"><span class="num">06</span><div><h3>Web & Experiências</h3><p>Landing pages, sites e experiências digitais desenvolvidos pelo estúdio.</p></div></a></div><div id="msServicesMobileFallback" aria-label="Serviços em cards 3D para mobile"><div class="ms-mobile-services-rail"><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">01</span><h3>Social Media</h3><p>Posts, stories, carrosséis e pacotes de criativos.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">02</span><h3>Vídeo</h3><p>Reels, edição com motion, legendas, efeitos e vídeo PRO.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">03</span><h3>Produção</h3><p>Diária de serviços para captação e produção audiovisual.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">04</span><h3>Motion e VFX</h3><p>Animação de logotipo, motion design, VFX e packs de vídeo.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">05</span><h3>Fotos</h3><p>Correção, retoque avançado e pacotes de fotografia.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">06</span><h3>Manipulação</h3><p>Montagem, composição publicitária e composição complexa.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">07</span><h3>Identidade</h3><p>Manuais de identidade visual essenciais e completos.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">08</span><h3>Campanhas</h3><p>Key visual, pacotes visuais e direção de arte.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">09</span><h3>E-commerce</h3><p>Imagens de produto, kits de marketplace e banners comerciais.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">10</span><h3>Narrativa Visual</h3><p>Ilustração, personagens, roteiro publicitário e storyboard.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">11</span><h3>3D</h3><p>Modelagem de produto, render animado e ambientes 3D.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a><a class="ms-mobile-service-card" href="/servicos/"><span class="ms-mobile-service-kicker">12</span><h3>Web / HTML</h3><p>Landing pages, sites e experiências web pelo estúdio.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div></div><p class="service-landing-links" style="margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.7">Conheça também: <a href="/video-ia/" style="color:var(--green);text-decoration:underline;text-underline-offset:4px">Vídeos publicitários com IA</a><span aria-hidden="true"> · </span><a href="/landing-pages/" style="color:var(--green);text-decoration:underline;text-underline-offset:4px">Landing Pages HTML</a></p></div></section>
+<section id="services" class="section content-layer"><div class="wrap"><div class="section-head"><div><div class="kicker">SERVIÇOS</div><h2>Do conceito à entrega.</h2></div><p>Uma frente integrada de design studio e creative studio para branding, direção de arte, vídeos, IA, 3D, web e experiências digitais.</p></div><div class="services-grid"><a class="service" href="./servicos/identidade-visual-branding/"><span class="num">01</span><div><h3>Branding</h3><p>Identidade visual, direção de arte, sistemas gráficos e posicionamento.</p></div></a><a class="service" href="./servicos/direcao-arte-campanhas/"><span class="num">02</span><div><h3>Imagem & KV</h3><p>Campanhas, peças publicitárias, manipulação, composição e key visuals.</p></div></a><a class="service" href="./servicos/fotos-ecommerce/"><span class="num">03</span><div><h3>E-commerce</h3><p>Tratamento, padronização e direção visual de produto para marketplaces e lojas online.</p></div></a><a class="service" href="./servicos/motion-design-vfx/"><span class="num">04</span><div><h3>Motion & Vídeo</h3><p>Motion design, VFX, animação e peças audiovisuais para campanhas e lançamentos.</p></div></a><a class="service" href="./servicos/modelagem-3d-produto/"><span class="num">05</span><div><h3>3D / CGI</h3><p>Modelagem, materiais, render, animação e experiências de produto em 3D.</p></div></a><a class="service" href="./servicos/sites-html/"><span class="num">06</span><div><h3>Web & Experiências</h3><p>Landing pages, sites e experiências digitais desenvolvidos pelo estúdio.</p></div></a></div><div id="msServicesMobileFallback" aria-label="Serviços em cards 3D para mobile"><div class="ms-mobile-services-rail"><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/"><h3>Social Media</h3><p>Posts, stories, carrosséis e pacotes de criativos.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/"><h3>Edição de vídeo</h3><p>Reels, edição com motion, legendas, efeitos e vídeo PRO.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/"><h3>Produção</h3><p>Diária de serviços para captação e produção audiovisual.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/"><h3>Motion e VFX</h3><p>Animação de logotipo, motion design, VFX e packs de vídeo.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/"><h3>Fotos</h3><p>Correção, retoque avançado e pacotes de fotografia.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/"><h3>Edição criativa de imagens</h3><p>Montagem, composição publicitária e composição complexa.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/"><h3>Identidade</h3><p>Manuais de identidade visual essenciais e completos.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/"><h3>Campanhas</h3><p>Key visual, pacotes visuais e direção de arte.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/"><h3>E-commerce</h3><p>Imagens de produto, kits de marketplace e banners comerciais.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/"><h3>Narrativa Visual</h3><p>Ilustração, personagens, roteiro publicitário e storyboard.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/"><h3>3D</h3><p>Modelagem de produto, render animado e ambientes 3D.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/"><h3>Web / HTML</h3><p>Landing pages, sites e experiências web pelo estúdio.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="servicos/#cat-13"><h3>Vídeo</h3><p>Vídeos com IA e comerciais completos.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div></div></div><p class="service-landing-links" style="margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.7">Conheça também: <a href="/video-ia/" style="color:var(--green);text-decoration:underline;text-underline-offset:4px">Vídeos publicitários com IA</a><span aria-hidden="true"> · </span><a href="/landing-pages/" style="color:var(--green);text-decoration:underline;text-underline-offset:4px">Landing Pages HTML</a></p></div></section>
 <section id="word" class="content-layer word-case-showcase" aria-label="Cases em destaque">
   <div class="word-sticky">
     <div class="word-case-visuals" id="wordCaseVisuals" aria-hidden="true">
@@ -2258,34 +2271,6 @@ bindTabs('#pdfTabs',()=>{});
 })();
 </script>
 
-<script id="ms-mobile-services-recovery-20260923">
-(()=>{
-  const apply=()=>{
-    if(!matchMedia('(max-width:760px)').matches)return;
-    const fallback=document.getElementById('msServicesMobileFallback');
-    if(!fallback)return;
-    fallback.style.setProperty('display','block','important');
-    fallback.style.setProperty('visibility','visible','important');
-    fallback.style.setProperty('opacity','1','important');
-    fallback.style.setProperty('min-height','336px','important');
-    const rail=fallback.querySelector('.ms-mobile-services-rail');
-    if(rail){
-      rail.style.setProperty('display','flex','important');
-      rail.style.setProperty('visibility','visible','important');
-      rail.style.setProperty('opacity','1','important');
-      rail.style.setProperty('min-height','326px','important');
-    }
-    fallback.querySelectorAll('.ms-mobile-service-card').forEach(card=>{
-      card.style.setProperty('display','flex','important');
-      card.style.setProperty('visibility','visible','important');
-      card.style.setProperty('opacity','1','important');
-    });
-  };
-  apply();
-  addEventListener('pageshow',apply,{once:true});
-  addEventListener('resize',apply,{passive:true});
-})();
-</script>
   <script type="module" src="./assets/projects-hologram-grid.js?v=20261202-studio-paleta"></script>
 <!-- CENA_HERO_1_PRODUCTION_V4_START -->
 <style id="cena-hero-1-v4-style">
@@ -2486,38 +2471,45 @@ bindTabs('#pdfTabs',()=>{});
   const compact=matchMedia('(max-width:760px)'),motion=matchMedia('(prefers-reduced-motion:no-preference)');
   const wrap=document.getElementById('msServicesMobileFallback');
   const rail=wrap?.querySelector('.ms-mobile-services-rail');
-  const cards=[...rail?.querySelectorAll('.ms-mobile-service-card')||[]];
+  const slots=[...rail?.querySelectorAll('.ms-mobile-service-slot')||[]];
+  const cards=slots.map(slot=>slot.querySelector('.ms-mobile-service-card'));
   if(cards.length<2)return;
   const cue=document.createElement('p');
   cue.className='ms-touch-cue';cue.innerHTML='<span>Deslize para ver os serviços <span aria-hidden="true">↔</span></span><span class="ms-touch-index" aria-hidden="true"></span>';
   rail.before(cue);
   const index=cue.lastElementChild,pad=n=>String(n).padStart(2,'0');
-  let raf=0,centres=[],needsLayout=true,winWidth=0;
+  let raf=0,centres=[],needsLayout=true,winWidth=0,selected=-1,spacing=1;
   const draw=()=>{
     raf=0;
     if(!compact.matches||!rail.clientWidth)return;
     const width=rail.clientWidth;
     if(needsLayout||width!==winWidth){
-      centres=cards.map(card=>card.offsetLeft+card.offsetWidth/2);
+      centres=slots.map(slot=>slot.offsetLeft+slot.offsetWidth/2);
+      spacing=Math.max(1,centres[1]-centres[0]);
       needsLayout=false;winWidth=width;
     }
     const middle=rail.scrollLeft+width/2;
     let best=Infinity,current=0;
-    cards.forEach((card,i)=>{
-      const delta=(centres[i]-middle)/width;
-      if(Math.abs(delta)<best){best=Math.abs(delta);current=i;}
-      const d=Math.max(-1,Math.min(1,delta*2));
-      if(motion.matches){
-        card.style.setProperty('--ms-card-tilt',(d*-12).toFixed(2)+'deg');
-        card.style.setProperty('--ms-card-scale',(1-Math.abs(d)*.045).toFixed(4));
-      }
+    slots.forEach((slot,i)=>{
+      const distance=centres[i]-middle,abs=Math.abs(distance);
+      if(abs<best){best=abs;current=i;}
+      if(!motion.matches||abs>width*1.6)return;
+      const d=Math.max(-1,Math.min(1,distance/spacing));
+      const away=Math.abs(d),card=cards[i];
+      card.style.setProperty('--ms-card-pull',(-14*d).toFixed(2)+'px');
+      card.style.setProperty('--ms-card-depth',(-52*away).toFixed(2)+'px');
+      card.style.setProperty('--ms-card-tilt',(34*d).toFixed(2)+'deg');
+      card.style.setProperty('--ms-card-scale',(1-.09*away).toFixed(4));
     });
-    const label=pad(current+1)+' / '+pad(cards.length);
-    if(index.textContent!==label)index.textContent=label;
+    if(selected!==current){
+      slots[selected]?.classList.remove('is-current');
+      slots[current].classList.add('is-current');
+      selected=current;
+      index.textContent=pad(current+1)+' / '+pad(cards.length);
+    }
   };
   const schedule=()=>{if(!raf&&compact.matches)raf=requestAnimationFrame(draw);};
   const resize=()=>{needsLayout=true;schedule();};
-  rail.style.position='relative';
   rail.addEventListener('scroll',schedule,{passive:true});
   compact.addEventListener('change',resize);motion.addEventListener('change',schedule);
   if('ResizeObserver' in window)new ResizeObserver(resize).observe(rail);

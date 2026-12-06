@@ -14,14 +14,14 @@ function schema(file) {
 }
 const priceRows = [
   ['landing-pages/index.html', [200, 300]],
-  ['video-ia/index.html', [100, 150]],
+  ['video-ia/index.html', [50, 150, 200]],
   ['servicos/identidade-visual-branding/index.html', [250, 500]],
   ['servicos/modelagem-3d-produto/index.html', [100, 225, 400]],
   ['servicos/sites-html/index.html', [200, 300]],
 ];
 
 for (const [file, expected] of priceRows) {
-  test(file + ': published offers match JSON-LD and remain indexable', () => {
+  test(file + ': published offers match JSON-LD and remain excluded from indexing', () => {
     const graph = schema(file);
     const service = graph.find(item => item['@type'] === 'Service');
     assert.ok(service, 'Missing Service schema');
@@ -29,7 +29,7 @@ for (const [file, expected] of priceRows) {
     assert.deepEqual(offers.map(offer => Number(offer.priceSpecification?.minPrice ?? offer.price)), expected);
     const html = read(file);
     assert.match(html, /rel="canonical" href="https:\/\/mensagemstudio\.shop\//);
-    assert.match(html, /name="robots" content="index,follow/);
+    assert.match(html, /name="robots" content="noindex,follow/);
   });
 }
 
@@ -41,7 +41,7 @@ const catalog = [
   ['Ambiente 3D + produto + render', 400],
   ['Landing Page Básica (1 página)', 200],
   ['Criação de sites', 300],
-  ['Vídeo IA Start (5–8 segundos)', 100],
+  ['Vídeo IA Start (5–8 segundos)', 50],
   ['Vídeo com IA (15 segundos ou mais)', 150],
 ];
 test('catalog prices match the displayed offers and cart', () => {
@@ -85,7 +85,7 @@ test('saved quotes remove the editor and use current prices without losing quant
     { n: 'Pacote com 10 imagens de produto', c: 'E-commerce', p: 200, q: 1 },
     { n: 'Vídeo IA Start (5–8 segundos)', c: 'Motion e VFX', p: 299, q: 3 },
   ];
-  for (const file of ['servicos/index.html', 'wix-preview/servicos/index.html']) {
+  for (const file of ['servicos/index.html']) {
     const html = read(file);
     const services = html.match(/const SERVICES=\[[\s\S]*?\n\];/)[0];
     const restore = html.match(/const KEY='[\s\S]*?(?=\nconst filters)/)[0];
@@ -96,8 +96,52 @@ test('saved quotes remove the editor and use current prices without losing quant
       { n: 'Landing Page Básica (1 página)', p: 200, q: 2 },
       { n: 'Criação de sites', p: 300, q: 1 },
       { n: 'Pacote com 10 imagens de produto', p: 200, q: 1 },
-      { n: 'Vídeo IA Start (5–8 segundos)', p: 100, q: 3 },
+      { n: 'Vídeo IA Start (5–8 segundos)', p: 50, q: 3 },
     ], file);
-    assert.equal(restored.reduce((sum, item) => sum + item.p * item.q, 0), 1200, file);
+    assert.equal(restored.reduce((sum, item) => sum + item.p * item.q, 0), 1050, file);
   }
+});
+
+test('preview aligns changed static card offers with runtime, routes and catalog', () => {
+  const vm=require('node:vm');
+  const code=[...web.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].find(m=>m[1].includes('const SERVICES='))[1];
+  const noop=()=>{};
+  const nodes=new Map();
+  const getNode=key=>{if(!nodes.has(key))nodes.set(key,{innerHTML:'',addEventListener:noop,querySelectorAll:()=>[]});return nodes.get(key);};
+  const state=JSON.parse(vm.runInNewContext(code+';JSON.stringify({SERVICES,CATS,CAT_ANCHORS,CURRENT_PROMOS,markup:catalog.innerHTML})',{
+    window:{addEventListener:noop}, document:{querySelector:getNode,addEventListener:noop}, localStorage:{getItem:()=>'[]',setItem:noop},location:{hash:'',search:''},URLSearchParams
+  }));
+  const expected=[
+    ['Social Media','Arte avulsa para post ou story',90,50],['Social Media','Carrossel com até 5 páginas',250,150],['Social Media','Pacote com 10 criativos',800,500],
+    ['Edição de vídeo','Reel básico de até 90 segundos',120,80],['Edição de vídeo','Reel com motion, legendas e efeitos',280,150],['Edição de vídeo','Pacote 4 Reels',450,350],['Edição de vídeo','Edição de vídeo PRO',600,300],
+    ['Produção','Diária de serviços para audiovisual',null,200],['Vídeo','Vídeo IA Start (5–8 segundos)',100,50],['Vídeo','Vídeo com IA (15 segundos ou mais)',null,150],['Vídeo','Comercial completo',null,200],
+    ['Edição criativa de imagens','Montagem simples',80,40],['Edição criativa de imagens','Composição publicitária',250,125],['Edição criativa de imagens','Composição complexa',700,350],
+    ['Campanhas','Key visual de campanha',500,250],['Campanhas','Pacote visual de campanha',1000,500],['Campanhas','Direção de arte',800,400],
+  ];
+  assert.equal(state.SERVICES.length,39);
+  assert.deepEqual(state.CAT_ANCHORS,{'Social Media':1,'Edição de vídeo':2,'Produção':3,'Motion e VFX':4,'Fotos':5,'Edição criativa de imagens':6,'Identidade':7,'Campanhas':8,'E-commerce':9,'Narrativa Visual':10,'3D':11,'Web / HTML':12,'Vídeo':13});
+  const brl=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);
+  for(const variant of [web,state.markup]){
+    const sect = new Map([...variant.matchAll(/<section class="category" id="cat-(\d+)"[^>]*>([\s\S]*?)<\/section>/g)].map(m=>[Number(m[1]),m[2]]));
+    assert.equal(sect.size,13);
+    assert.doesNotMatch(sect.get(4),/Vídeo IA Start|Vídeo com IA \(15/);
+    for(const [cat,name,previous,price] of expected) {
+      assert.deepEqual(state.SERVICES.find(x=>x[1]===name)?.slice(0,3),[cat,name,price]);
+      const card=[...sect.get(state.CAT_ANCHORS[cat]).matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)].find(x=>x[0].includes('<h3>'+name+'</h3>'))?.[0];
+      assert.ok(card,name);
+      if(previous!=null){
+        assert.ok(card.includes('<s>De: '+brl(previous)+'</s>'),name);
+        assert.ok(card.includes('Por: a partir de '+brl(price)),name);
+        const pct=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format((previous-price)*100/previous)+'% de desconto';
+        assert.ok(card.includes(pct),name);
+      }else{
+        assert.ok(card.includes('A partir de '+brl(price)),name);
+        assert.doesNotMatch(card,/<s>De: |% de desconto/);
+      }
+    }
+  }
+  assert.match(web,/<b>39<\/b><span>serviços<\/span>/);
+  assert.match(web,/<b>13<\/b><span>especialidades<\/span>/);
+  assert.match(web,/<section class="category" id="cat-13">[\s\S]*?href="\.\.\/video-ia\/"/);
+  assert.equal(schema('servicos/index.html').find(x=>x['@type']==='ItemList').numberOfItems,13);
 });
