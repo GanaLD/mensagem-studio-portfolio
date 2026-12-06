@@ -14,7 +14,7 @@ function schema(file) {
 }
 const priceRows = [
   ['landing-pages/index.html', [200, 300]],
-  ['video-ia/index.html', [100, 150]],
+  ['video-ia/index.html', [50, 150, 200]],
   ['servicos/identidade-visual-branding/index.html', [250, 500]],
   ['servicos/modelagem-3d-produto/index.html', [100, 225, 400]],
   ['servicos/sites-html/index.html', [200, 300, 500]],
@@ -42,7 +42,7 @@ const catalog = [
   ['Landing Page Básica (1 página)', 200],
   ['Criação de sites', 300],
   ['Site completo + domínio e hospedagem', 500],
-  ['Vídeo IA Start (5–8 segundos)', 100],
+  ['Vídeo IA Start (5–8 segundos)', 50],
   ['Vídeo com IA (15 segundos ou mais)', 150],
 ];
 test('catalog prices match the displayed offers and cart', () => {
@@ -97,7 +97,7 @@ test('saved quotes remove the editor and use current prices without losing quant
     const restored = JSON.parse(vm.runInNewContext(services + '\n' + restore + '\nJSON.stringify(cart)', {
       localStorage: { getItem: () => JSON.stringify(saved) },
     }));
-    const startPrice = file.startsWith('wix-preview/') ? 50 : 100;
+    const startPrice = 50;
     assert.deepEqual(restored.map(({ n, p, q }) => ({ n, p, q })), [
       { n: 'Landing Page Básica (1 página)', p: 200, q: 2 },
       { n: 'Criação de sites', p: 300, q: 1 },
@@ -117,5 +117,5 @@ test('promotional labels use Brazilian Portuguese and preserve the starting-pric
     assert.doesNotMatch(html, />(?:DE|POR): R\$/);
   }
   assert.match(web, /promoPair\(s\[2\]\*2,s\[2\],true\)/);
-  assert.doesNotMatch(read('video-ia/index.html'), /<s[^>]*>De: R\$/);
+  assert.match(read('video-ia/index.html'), /<s>De: R\$\u00a0100,00<\/s><strong class="discount-price">Por: a partir de R\$\u00a050,00/);
 });
