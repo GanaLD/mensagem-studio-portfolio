@@ -168,10 +168,9 @@
 
   if (emailInput) {
     emailInput.addEventListener("input", () => {
+      emailInput.setCustomValidity("");
       if (emailInput.value && !emailInput.checkValidity()) {
         emailInput.setCustomValidity("Digite um e-mail válido ou deixe o campo em branco.");
-      } else {
-        emailInput.setCustomValidity("");
       }
     });
   }

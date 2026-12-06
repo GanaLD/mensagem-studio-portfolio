@@ -20,7 +20,16 @@ function createHarness({ email = "cliente.teste@example.test", marketing = false
   const controls = {};
   for (const [id, value] of Object.entries(values)) {
     if (typeof value === "string") {
-      controls[id] = { value, disabled: false, checkValidity: () => !value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value), reportValidity() {}, setCustomValidity() {}, addEventListener() {} };
+      controls[id] = {
+        value,
+        disabled: false,
+        customError: "",
+        listeners: {},
+        checkValidity() { return !this.customError && (!this.value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.value)); },
+        reportValidity() {},
+        setCustomValidity(message) { this.customError = message; },
+        addEventListener(name, callback) { this.listeners[name] = callback; },
+      };
     } else controls[id] = value;
   }
   const button = () => ({ onclick: null, disabled: false, hidden: false, attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } });
@@ -86,6 +95,18 @@ test("invalid e-mail blocks storage but leaves the WhatsApp fallback available",
   assert.equal(h.opened.length, 1);
   assert.match(decodeURIComponent(h.opened[0]), /wa\.me\/5541999999937/);
   assert.match(decodeURIComponent(h.opened[0]), /Cliente Fictício/);
+});
+
+test("a corrected e-mail clears the previous custom validation error", async () => {
+  const h = createHarness({ email: "nao-e-email" });
+  await h.send.onclick();
+  assert.equal(h.fetchCount(), 0);
+  h.controls.clientEmail.value = "cliente@example.com";
+  h.controls.clientEmail.listeners.input();
+  assert.equal(h.controls.clientEmail.checkValidity(), true);
+  await h.send.onclick();
+  assert.equal(h.fetchCount(), 1);
+  assert.equal(h.status.dataset.state, "success");
 });
 
 test("database failure does not show quote success and keeps WhatsApp available", async () => {
