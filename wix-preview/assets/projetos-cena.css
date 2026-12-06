@@ -1,0 +1,54 @@
+/* Preview: a cena 3D entra em tela cheia e encolhe até virar um bloco do grid ao rolar.
+   Só clip-path, scale e opacidade: nada muda o layout nem o espaço que a seção ocupa. */
+#iphone3d.ms-cena{
+  --ms-cena-p:1;
+  --ms-cena-gutter:var(--pad,clamp(18px,4vw,64px));
+  width:100vw;
+  max-width:none;
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
+  isolation:isolate;
+  clip-path:inset(0 calc(var(--ms-cena-gutter) * var(--ms-cena-p)) round calc(clamp(18px,2.1vw,30px) * var(--ms-cena-p)));
+}
+#iphone3d.ms-cena::before{
+  /* palco da cena: dá corpo ao bloco para o encolhimento ser visível */
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(58% 64% at 50% 42%,rgba(22,77,218,.30) 0,rgba(22,77,218,.10) 46%,transparent 74%),
+    radial-gradient(34% 30% at 50% 88%,rgba(255,218,39,.10),transparent 72%),
+    linear-gradient(180deg,rgba(19,35,72,.62) 0%,rgba(8,14,28,.86) 100%);
+  opacity:calc(.55 + .45 * var(--ms-cena-p));
+}
+#iphone3d.ms-cena::after{
+  /* grade fina da marca, some nas bordas */
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(60% 70% at 50% 45%,#000 0,transparent 78%);
+  mask-image:radial-gradient(60% 70% at 50% 45%,#000 0,transparent 78%);
+}
+#iphone3d.ms-cena .iphone-showcase-frame{
+  border-radius:0;
+  transform-origin:50% 45%;
+  scale:calc(1.07 - .07 * var(--ms-cena-p));
+}
+@media(max-width:650px){
+  #iphone3d.ms-cena{
+    width:100vw;
+    margin:72px calc(50% - 50vw) 40px;
+    --ms-cena-gutter:14px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #iphone3d.ms-cena{--ms-cena-p:1!important}
+}
