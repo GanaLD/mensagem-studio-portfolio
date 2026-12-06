@@ -49,5 +49,7 @@ test("marketing requires consent, a list configured for double opt-in and a sepa
   assert.match(edge, /KLAVIYO_LIST_DOUBLE_OPT_IN/);
   assert.match(edge, /confirmation_pending/);
   assert.match(edge, /profile-subscription-bulk-create-jobs/);
+  assert.match(edge, /Klaviyo returns HTTP 202 with no response body/);
+  assert.doesNotMatch(edge, /subscribe\.json\(\)/);
   assert.match(queue, /'marketing'/);
 });

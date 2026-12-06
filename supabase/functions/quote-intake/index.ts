@@ -257,10 +257,11 @@ async function processDelivery(requestId: string, kind: DeliveryKind): Promise<s
         });
         return permanent ? "review" : "pending";
       }
-      const job = await subscribe.json() as { data?: { id?: string } };
+      // Klaviyo returns HTTP 202 with no response body for this endpoint.
+      // The accepted job may already have sent the double-opt-in email.
       await rpc("ms_quote_finish_delivery", {
         p_request_id: requestId, p_kind: kind, p_state: "sent",
-        p_provider_id: job.data?.id || "klaviyo-accepted", p_retry_seconds: 0,
+        p_provider_id: "klaviyo-accepted", p_retry_seconds: 0,
       });
       return "confirmation_pending";
     }
