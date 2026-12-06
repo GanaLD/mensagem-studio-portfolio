@@ -9,7 +9,7 @@
       position:relative;
       min-height:88vh;
       overflow:hidden;
-      background:#050807;
+      background:#070707;
       border-top:1px solid rgba(244,244,239,.08);
       border-bottom:1px solid rgba(244,244,239,.08);
       isolation:isolate;
@@ -30,8 +30,8 @@
       inset:0;
       z-index:1;
       background:
-        linear-gradient(90deg,rgba(4,8,8,.94) 0%,rgba(4,8,8,.76) 35%,rgba(4,8,8,.18) 72%,rgba(4,8,8,.32) 100%),
-        linear-gradient(0deg,rgba(4,8,8,.90) 0%,rgba(4,8,8,.16) 50%,rgba(4,8,8,.46) 100%);
+        linear-gradient(90deg,rgba(6,6,6,.94) 0%,rgba(6,6,6,.76) 35%,rgba(6,6,6,.18) 72%,rgba(6,6,6,.32) 100%),
+        linear-gradient(0deg,rgba(6,6,6,.90) 0%,rgba(6,6,6,.16) 50%,rgba(6,6,6,.46) 100%);
     }
     .projects-services-closing__inner{
       position:relative;
@@ -68,7 +68,7 @@
     .projects-services-closing__copy{
       margin:0;
       max-width:49ch;
-      color:#D3D8D5;
+      color:#d7d7d7;
       font-size:clamp(16px,1.16vw,20px);
       line-height:1.64;
     }
@@ -86,7 +86,7 @@
     .projects-services-closing__side p{
       margin:17px 0 28px;
       max-width:38ch;
-      color:#C4CBC8;
+      color:#c9c9c9;
       font-size:14px;
       line-height:1.65;
     }

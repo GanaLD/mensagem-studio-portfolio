@@ -2,7 +2,7 @@ import {createHeroEmbedding} from './embedded-host.mjs?v=20261017-house-navigati
 import {versionedAssetURL} from './asset-loader.mjs?v=20261014-http-parallel-v3';
 document.documentElement.dataset.cinematic='true';
 document.body.dataset.mode='embedded';
-const style=document.createElement('style');style.textContent='html[data-cinematic] body> :not(.mobile-house-film):not(.load){display:none!important}.mobile-house-film{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#17201b;pointer-events:none}';document.head.append(style);
+const style=document.createElement('style');style.textContent='html[data-cinematic] body> :not(.mobile-house-film):not(.load){display:none!important}.mobile-house-film{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#1e1e1e;pointer-events:none}';document.head.append(style);
 const video=document.createElement('video');video.className='mobile-house-film';video.muted=true;video.defaultMuted=true;video.playsInline=true;video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');video.preload='auto';video.controls=false;video.disablePictureInPicture=true;video.poster=versionedAssetURL('./mobile-tour-poster.webp');document.body.prepend(video);
 let desired=0,ready=false,scheduled=0,priming=false,failed=false,gestureRequired=false;
 let seekWatchdog=0,seekStarted=0,seekRetriedAt=0,seekRetries=0,totalSeekRecoveries=0;

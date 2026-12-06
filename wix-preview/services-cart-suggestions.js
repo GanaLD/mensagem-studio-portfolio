@@ -14,7 +14,7 @@
   `;
   document.head.appendChild(style);
 
-  const FALLBACK=['Motion + VFX','Key visual de campanha','Modelo 3D Produto','Pacote com 20 fotos','Edição de vídeo PRO','Manual essencial'];
+  const FALLBACK=['Motion + VFX','Key visual de campanha','Modelo 3D de produto','Pacote com 20 fotos','Edição de vídeo PRO','Manual essencial'];
   const CROSS={
     'Social Media':['Reel com motion, legendas e efeitos','Key visual de campanha','Motion + VFX'],
     'Vídeo':['Motion + VFX','Diária de serviços para audiovisual','Key visual de campanha'],
@@ -24,10 +24,10 @@
     'Manipulação':['Key visual de campanha','Manual essencial','Carrossel com até 5 páginas'],
     'Identidade':['Key visual de campanha','Pacote com 10 criativos','Animação de logotipo'],
     'Campanhas':['Motion + VFX','Pacote com 10 criativos','Edição de vídeo PRO'],
-    'E-commerce':['Pacote com 20 fotos','Modelo 3D Produto','Banner para loja ou coleção'],
+    'E-commerce':['Pacote com 20 fotos','Modelo 3D de produto','Banner para loja ou coleção'],
     'Narrativa Visual':['Storyboard com até 8 quadros','Edição de vídeo PRO','Motion + VFX'],
     '3D':['Produto + vídeo render animado','Motion + VFX','Landing Page Básica (1 página)'],
-    'Web / HTML':['Manual essencial','Banner para loja ou coleção','Modelo 3D Produto']
+    'Web / HTML':['Manual essencial','Banner para loja ou coleção','Modelo 3D de produto']
   };
 
   const normalize=s=>String(s||'').trim().replace(/\s+/g,' ');

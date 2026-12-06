@@ -1,6 +1,6 @@
 // Mobile shows the same camera journey as a cinematic, without creating WebGL
 // or downloading the interactive environment and character.
-const loadCinematic=()=>import('./mobile-tour.mjs?v=20261017-house-navigation-v1');
+const loadCinematic=()=>import('./mobile-tour.mjs?v=20261206-paleta-marca');
 const cinematic=matchMedia('(max-width:760px), (pointer:coarse)').matches;
 try{
  if(cinematic)await loadCinematic();

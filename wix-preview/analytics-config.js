@@ -13,7 +13,7 @@ window.MS_ANALYTICS_CONFIG = Object.freeze({
   if (location.pathname.startsWith('/wix-preview/')) return;
   if (document.querySelector('script[data-ms-clarity-bootstrap]')) return;
   const script = document.createElement('script');
-  script.src = '/assets/clarity-consent.js?v=20261117';
+  script.src = '/assets/clarity-consent.js?v=20261206-paleta-marca';
   script.async = true;
   script.dataset.msClarityBootstrap = '1';
   document.head.appendChild(script);
