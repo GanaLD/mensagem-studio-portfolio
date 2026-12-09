@@ -73,7 +73,7 @@ async function bootPdfClickViewer(){
   function loadCachedDocument(key){
     const existing=documentTasks.get(key);
     if(existing)return existing.promise;
-    const task=pdfjsLib.getDocument({url:PDF_PROXY+encodeURIComponent(key),rangeChunkSize:262144});
+    const task=pdfjsLib.getDocument({url:PDF_PROXY+encodeURIComponent(key)+(key==='manual'?'&v=20261209-v4-premium-72p':''),rangeChunkSize:262144});
     const promise=task.promise.catch(error=>{
       if(documentTasks.get(key)?.task===task){
         documentTasks.delete(key);
