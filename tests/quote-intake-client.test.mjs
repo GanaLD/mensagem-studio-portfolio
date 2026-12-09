@@ -7,7 +7,7 @@ import { TextEncoder } from "node:util";
 
 const source = fs.readFileSync(new URL("../assets/quote-intake.js", import.meta.url), "utf8");
 
-function createHarness({ email = "cliente.teste@example.test", marketing = false, response, deferFetch = false, hasService = true } = {}) {
+function createHarness({ email = "cliente.teste@example.test", marketing = false, response, deferFetch = false, hasService = true, popupBlocked = false } = {}) {
   const values = {
     clientName: "Cliente Fictício",
     clientEmail: email,
@@ -35,6 +35,7 @@ function createHarness({ email = "cliente.teste@example.test", marketing = false
   const button = () => ({ onclick: null, disabled: false, hidden: false, attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } });
   const send = button();
   const whatsapp = button();
+  whatsapp.hidden = true;
   const retry = button();
   const status = { textContent: "", dataset: {} };
   const item = {
@@ -49,6 +50,7 @@ function createHarness({ email = "cliente.teste@example.test", marketing = false
   const posted = [];
   let resolveFetch;
   const fakeFetch = async (_url, options) => {
+    order.push("fetch");
     fetchCalls++;
     posted.push(JSON.parse(options.body));
     if (deferFetch && fetchCalls === 1) return new Promise((resolve) => { resolveFetch = resolve; });
@@ -61,11 +63,26 @@ function createHarness({ email = "cliente.teste@example.test", marketing = false
   };
   const events = [];
   const opened = [];
+  const order = [];
+  const popups = [];
   const window = {
     sessionStorage: { getItem(key) { return session.get(key) ?? null; }, setItem(key, value) { session.set(key, value); } },
     MSAnalytics: { event(name, data) { events.push({ name, data }); } },
     MSGoogleAds: { trackWhatsApp() { events.push({ name: "ads" }); } },
-    open(url) { opened.push(url); },
+    location: { assign(url) { order.push("navigate"); opened.push(url); } },
+    open(url) {
+      assert.equal(url, "");
+      order.push("reserve");
+      if (popupBlocked) return null;
+      const popup = {
+        opener: window,
+        closed: false,
+        location: { replace(destination) { order.push("navigate"); opened.push(destination); } },
+        close() { this.closed = true; },
+      };
+      popups.push(popup);
+      return popup;
+    },
   };
   const document = {
     getElementById(id) {
@@ -79,22 +96,21 @@ function createHarness({ email = "cliente.teste@example.test", marketing = false
   };
   vm.runInNewContext(source, context);
   return {
-    send, whatsapp, retry, status, controls, posted, events, opened,
+    send, whatsapp, retry, status, controls, posted, events, opened, order, popups,
     fetchCount: () => fetchCalls,
     resolveFetch: (value) => resolveFetch(value),
   };
 }
 
-test("invalid e-mail blocks storage but leaves the WhatsApp fallback available", async () => {
+test("invalid e-mail blocks the handoff and storage; correcting or clearing it remains possible", async () => {
   const h = createHarness({ email: "nao-e-email" });
   await h.send.onclick();
   assert.equal(h.fetchCount(), 0);
   assert.equal(h.status.dataset.state, "error");
   assert.equal(h.send.hidden, false);
-  h.whatsapp.onclick();
-  assert.equal(h.opened.length, 1);
-  assert.match(decodeURIComponent(h.opened[0]), /wa\.me\/5541999999937/);
-  assert.match(decodeURIComponent(h.opened[0]), /Cliente Fictício/);
+  assert.equal(h.whatsapp.hidden, true);
+  assert.equal(h.opened.length, 0);
+  assert.equal(h.popups.length, 0);
 });
 
 test("a corrected e-mail clears the previous custom validation error", async () => {
@@ -118,6 +134,14 @@ test("database failure does not show quote success and keeps WhatsApp available"
   assert.match(h.status.textContent, /não foi possível registrar/i);
   assert.equal(h.send.hidden, false);
   assert.equal(h.whatsapp.hidden, false);
+  assert.equal(h.popups[0].closed, true);
+  assert.equal(h.opened.length, 0);
+  h.whatsapp.onclick();
+  assert.equal(h.opened.length, 1);
+  const fallback = new URL(h.opened[0]).searchParams.get("text");
+  assert.match(fallback, /Cliente Fictício/);
+  assert.doesNotMatch(fallback, /MS-|cliente\.teste/);
+  assert.equal(h.events.filter((e) => e.name === "ads").length, 1);
 });
 
 test("successful request stores the protocol and analytics contain no e-mail or briefing", async () => {
@@ -127,7 +151,14 @@ test("successful request stores the protocol and analytics contain no e-mail or 
   assert.match(h.status.textContent, /MS-0123456789ABCDEF0123456789ABCDEF/);
   assert.match(h.status.textContent, /confirme no e-mail separado/i);
   assert.equal(h.posted[0].marketing_opt_in, true);
-  assert.equal(h.events.length, 1);
+  assert.deepEqual(h.events.map((e) => e.name), ["quote_submit", "whatsapp_click", "ads"]);
+  assert.deepEqual(h.order, ["reserve", "fetch", "navigate"]);
+  assert.equal(h.popups[0].opener, null);
+  const url = new URL(h.opened[0]);
+  assert.equal(url.hostname, "wa.me");
+  assert.match(url.searchParams.get("text"), /MS-0123456789ABCDEF0123456789ABCDEF/);
+  assert.doesNotMatch(url.searchParams.get("text"), /cliente\.teste|briefing|Cliente Fictício/i);
+  assert.match(h.status.textContent, /envie no WhatsApp/i);
   assert.doesNotMatch(JSON.stringify(h.events), /cliente\.teste|fictício|Marca de Teste/i);
   assert.equal(h.send.hidden, true);
 });
@@ -158,4 +189,34 @@ test("a rapid double click creates one request; a retry reuses the same request 
   await h.send.onclick();
   assert.equal(h.fetchCount(), 2);
   assert.equal(h.posted[1].request_id, firstId);
+});
+
+test("blocked pop-up keeps the saved request and gives an explicit WhatsApp action", async () => {
+  const h = createHarness({ popupBlocked: true });
+  await h.send.onclick();
+  assert.equal(h.status.dataset.state, "success");
+  assert.equal(h.whatsapp.hidden, false);
+  assert.equal(h.opened.length, 0);
+  assert.deepEqual(h.events.map((e) => e.name), ["quote_submit"]);
+  h.whatsapp.onclick();
+  assert.match(new URL(h.opened[0]).searchParams.get("text"), /MS-0123456789ABCDEF0123456789ABCDEF/);
+  assert.deepEqual(h.events.map((e) => e.name), ["quote_submit", "whatsapp_click", "ads"]);
+  assert.equal(h.fetchCount(), 1);
+});
+
+test("retrying notifications reuses the stored quote and does not open WhatsApp again", async () => {
+  const h = createHarness({
+    response: () => Response.json({
+      saved: true,
+      protocol: "MS-0123456789ABCDEF0123456789ABCDEF",
+      notifications: { studio: "sent", customer: "pending" },
+    }, { status: 201 }),
+  });
+  await h.send.onclick();
+  assert.equal(h.retry.hidden, false);
+  await h.retry.onclick();
+  assert.equal(h.opened.length, 1);
+  assert.equal(h.posted[0].request_id, h.posted[1].request_id);
+  assert.equal(h.events.filter((e) => e.name === "quote_submit").length, 1);
+  assert.equal(h.events.filter((e) => e.name === "ads").length, 1);
 });

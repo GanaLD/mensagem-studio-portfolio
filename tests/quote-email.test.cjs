@@ -20,7 +20,7 @@ test("preview copy remains unchanged and keeps its existing WhatsApp flow", () =
 });
 
 if (process.env.QUOTE_VERIFY_PRODUCTION === "1") {
-  test("production quote drawer allows optional details and keeps WhatsApp fallback", () => {
+  test("production quote drawer makes WhatsApp the next step and leaves email optional", () => {
     const html = read("servicos/index.html");
     const drawerStart = html.indexOf('<aside class="drawer"');
     const drawerEnd = html.indexOf("</aside>", drawerStart) + 8;
@@ -28,10 +28,11 @@ if (process.env.QUOTE_VERIFY_PRODUCTION === "1") {
     assert.match(drawer, /id="clientEmail"[^>]+type="email"/);
     assert.doesNotMatch(drawer, /\brequired(?:\s|>)/i);
     verifyMarketingIsSeparate(drawer, true);
-    assert.match(drawer, /id="sendBtn"[^>]*>Enviar pedido de orçamento/);
-    assert.match(drawer, /id="whatsappFallback"[^>]*>Continuar pelo WhatsApp/);
+    assert.match(drawer, /id="sendBtn"[^>]*>Registrar e continuar pelo WhatsApp/);
+    assert.match(drawer, /id="whatsappFallback"[^>]*hidden[^>]*>Falar no WhatsApp sem protocolo/);
+    assert.match(drawer, /Para dar andamento ao orçamento, envie a mensagem pelo WhatsApp/);
     assert.match(drawer, /role="status" aria-live="polite"/);
-    assert.match(html, /src="\/assets\/quote-intake\.js\?v=20261206-private-quote"/);
+    assert.match(html, /src="\/assets\/quote-intake\.js\?v=20261209-whatsapp-obrigatorio"/);
     assert.doesNotMatch(html, /Seu e-mail será incluído na solicitação enviada pelo WhatsApp/);
     assert.doesNotMatch(html, /if\(!cart\.length\)\{openDrawer\(\);return\}/);
   });
