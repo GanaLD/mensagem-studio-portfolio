@@ -9,7 +9,7 @@
   const emailInput = document.getElementById("clientEmail");
   const getValue = (id) => (document.getElementById(id)?.value || "").trim();
   let requestInProgress = false;
-  let saved = false;
+  let savedQuote = null;
 
   function selectedServices() {
     return Array.from(document.querySelectorAll("#items .item")).map((element) => ({
@@ -63,7 +63,10 @@
     feedback.dataset.state = state || "";
   }
 
-  function createWhatsappMessage(payload) {
+  function createWhatsappMessage(payload, protocol) {
+    if (protocol) {
+      return "Olá! Quero dar andamento ao meu pedido de orçamento " + protocol + " na Mensagem Studio.";
+    }
     const lines = ["Olá! Quero conversar com a Mensagem Studio sobre um orçamento."];
     if (payload.services.length) {
       lines.push("", "SERVIÇOS:");
@@ -71,14 +74,40 @@
     }
     if (payload.name) lines.push("", "Nome: " + payload.name);
     if (payload.brand) lines.push("Marca / empresa: " + payload.brand);
-    if (payload.email) lines.push("E-mail para retorno: " + payload.email);
     if (payload.deadline) lines.push("Prazo desejado: " + payload.deadline);
     if (payload.details) lines.push("", "Detalhes: " + payload.details);
-    if (!payload.services.length && !payload.name && !payload.brand && !payload.email && !payload.deadline && !payload.details) {
+    if (!payload.services.length && !payload.name && !payload.brand && !payload.deadline && !payload.details) {
       lines.push("", "Ainda estou organizando as informações do meu projeto.");
     }
     lines.push("", "Os valores finais serão definidos após a análise do escopo.");
     return lines.join("\n");
+  }
+
+  function reserveWhatsApp() {
+    try {
+      const popup = window.open("", "_blank");
+      if (popup) popup.opener = null;
+      return popup;
+    } catch { return null; }
+  }
+
+  function closeWhatsApp(popup) {
+    try { if (popup && !popup.closed) popup.close(); } catch { /* No usable window. */ }
+  }
+
+  function openWhatsApp(payload, protocol, popup, sameTab = false) {
+    if ((!popup || popup.closed) && !sameTab) return false;
+    const url = "https://wa.me/5541999999937?text=" + encodeURIComponent(createWhatsappMessage(payload, protocol));
+    try { window.MSAnalytics?.event("whatsapp_click", { source: protocol ? "quote_whatsapp" : "quote_fallback" }); } catch { /* Analytics cannot block contact. */ }
+    try { window.MSGoogleAds?.trackWhatsApp(); } catch { /* WhatsApp remains available if analytics is blocked. */ }
+    try {
+      if (popup && !popup.closed) popup.location.replace(url);
+      else window.location.assign(url);
+      return true;
+    } catch {
+      closeWhatsApp(popup);
+      return false;
+    }
   }
 
   function statusText(data) {
@@ -87,26 +116,31 @@
       || notices.customer === "pending" || notices.customer === "review";
     const marketingRequested = data.marketing === "confirmation_pending";
     const marketingNotConfigured = data.marketing === "not_configured";
-    let message = "Recebemos seu pedido de orçamento nº " + data.protocol + ". Já estamos cuidando do seu atendimento. A confirmação não representa aprovação de preço.";
+    let message = "Pedido de orçamento nº " + data.protocol + " registrado. Para dar andamento, envie no WhatsApp a mensagem com esse protocolo. O e-mail, se informado, é apenas a confirmação de recebimento, não a aprovação de preço.";
     if (emailPending) message += " O pedido foi salvo, mas uma notificação por e-mail está pendente de reenvio.";
     if (marketingRequested) message += " Para concluir sua inscrição em novidades, confirme no e-mail separado que você receberá.";
     if (marketingNotConfigured) message += " Não conseguimos iniciar sua inscrição em novidades; ela não foi concluída.";
     return message;
   }
 
-  async function submitQuote() {
+  async function submitQuote(startWhatsApp) {
     if (requestInProgress) return;
-    const payload = makePayload();
+    const payload = savedQuote?.payload || makePayload();
     if (payload.email && !emailInput.checkValidity()) {
       emailInput.reportValidity();
-      setFeedback("Confira o endereço de e-mail ou deixe o campo em branco. Você também pode continuar pelo WhatsApp.", "error");
+      setFeedback("Confira o endereço de e-mail ou deixe o campo em branco.", "error");
       return;
     }
 
+    if (startWhatsApp && savedQuote) return;
+    const popup = startWhatsApp ? reserveWhatsApp() : null;
+    const signal = globalThis.AbortSignal?.timeout?.(12000);
+    let handedOff = false;
     requestInProgress = true;
+    whatsappButton.disabled = true;
     sendButton.disabled = true;
     if (retryButton) retryButton.disabled = true;
-    setFeedback("Enviando seu pedido com segurança…", "loading");
+    setFeedback(startWhatsApp ? "Registrando seu pedido e preparando o WhatsApp…" : "Tentando reenviar as notificações…", "loading");
     try {
       const requestId = await requestIdFor(payload);
       const response = await fetch(endpoint, {
@@ -114,19 +148,26 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...payload, request_id: requestId }),
         cache: "no-store",
+        ...(signal ? { signal } : {}),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.saved !== true || !/^MS-[A-F0-9]{32}$/.test(result.protocol || "")) {
-        if (response.status === 429) {
+        if (savedQuote) {
+          setFeedback("O pedido nº " + savedQuote.protocol + " continua registrado. Não foi possível reenviar as notificações agora. Para dar andamento, envie a mensagem pelo WhatsApp.", "error");
+        } else if (response.status === 429) {
           setFeedback("Aguarde um pouco antes de tentar novamente. Seu WhatsApp continua disponível.", "error");
         } else if (response.status === 400 && result.error === "invalid_email") {
           setFeedback("Confira o endereço de e-mail ou deixe o campo em branco. Seu WhatsApp continua disponível.", "error");
         } else {
           setFeedback("Não foi possível registrar o pedido agora. Nenhum protocolo foi confirmado. Tente novamente ou continue pelo WhatsApp.", "error");
         }
+        if (!savedQuote) whatsappButton.hidden = false;
         return;
       }
-      saved = true;
+      savedQuote = { protocol: result.protocol, payload };
+      whatsappButton.hidden = false;
+      whatsappButton.classList?.add("send");
+      whatsappButton.textContent = "Abrir WhatsApp com o protocolo";
       setFeedback(statusText(result) + (payload.marketing_opt_in && !payload.email ? " Para confirmar a inscrição em novidades, informe um e-mail; seu orçamento foi enviado mesmo assim." : ""), "success");
       if (retryButton) {
         const notices = result.notifications || {};
@@ -139,31 +180,37 @@
       }
       sendButton.hidden = true;
       sendButton.setAttribute("aria-hidden", "true");
-      window.MSAnalytics?.event("quote_submit", {
-        service_count: payload.services.reduce((sum, item) => sum + item.quantity, 0),
-        currency: "BRL",
-        has_briefing: Boolean(payload.name || payload.brand || payload.deadline || payload.details),
-      });
+      if (startWhatsApp) {
+        try {
+          window.MSAnalytics?.event("quote_submit", {
+            service_count: payload.services.reduce((sum, item) => sum + item.quantity, 0),
+            currency: "BRL",
+            has_briefing: Boolean(payload.name || payload.brand || payload.deadline || payload.details),
+          });
+        } catch { /* Analytics cannot block contact. */ }
+        handedOff = openWhatsApp(payload, result.protocol, popup);
+      }
     } catch {
-      setFeedback("Não foi possível confirmar o envio agora. Seu pedido não foi confirmado; tente novamente ou continue pelo WhatsApp.", "error");
+      if (!savedQuote) whatsappButton.hidden = false;
+      setFeedback(savedQuote
+        ? "O pedido nº " + savedQuote.protocol + " continua registrado. Não foi possível reenviar as notificações agora. Para dar andamento, envie a mensagem pelo WhatsApp."
+        : "Não foi possível confirmar o registro agora. Tente novamente ou fale diretamente no WhatsApp, sem protocolo.", "error");
     } finally {
+      if (!handedOff) closeWhatsApp(popup);
       requestInProgress = false;
-      if (!saved) sendButton.disabled = false;
+      whatsappButton.disabled = false;
+      if (!savedQuote) sendButton.disabled = false;
+      if (startWhatsApp && savedQuote && !handedOff) whatsappButton.focus?.();
       if (retryButton) retryButton.disabled = false;
     }
   }
 
-  sendButton.onclick = submitQuote;
-  if (retryButton) retryButton.onclick = submitQuote;
+  sendButton.onclick = () => submitQuote(true);
+  if (retryButton) retryButton.onclick = () => submitQuote(false);
   whatsappButton.onclick = () => {
-    const payload = makePayload();
-    window.MSAnalytics?.event("whatsapp_click", { source: "quote_fallback" });
-    try { window.MSGoogleAds?.trackWhatsApp(); } catch { /* WhatsApp remains available if analytics is blocked. */ }
-    window.open(
-      "https://wa.me/5541999999937?text=" + encodeURIComponent(createWhatsappMessage(payload)),
-      "_blank",
-      "noopener",
-    );
+    if (whatsappButton.disabled || whatsappButton.hidden) return;
+    const popup = reserveWhatsApp();
+    openWhatsApp(savedQuote?.payload || makePayload(), savedQuote?.protocol, popup, true);
   };
 
   if (emailInput) {
