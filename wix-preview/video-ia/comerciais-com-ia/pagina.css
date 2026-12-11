@@ -73,7 +73,6 @@ footer { background: var(--royal); color: white; }
 .footer-inner h2 { font-size: clamp(2.65rem,5vw,5rem); }
 .budget { color: var(--navy); background: var(--yellow); }
 .budget:hover { background: white; }
-.budget span { font-size: 1.25em; }
 @media (max-width: 760px) {
   .shell { width: min(90%, 620px); }
   .bar { min-height: 72px; }
@@ -116,4 +115,21 @@ footer { background: var(--royal); color: white; }
 .start-film[hidden] { display: none; }
 .start-film .play-icon { border-block-width: 8px; border-left-width: 13px; margin-left: 3px; }
 .start-film:is(:hover,:focus-visible) { background: var(--royal); outline: 2px solid white; outline-offset: 3px; }
-.contact-link span, .budget span { font-family: Arial, sans-serif; }
+.arrow {
+  width: 12px;
+  height: 12px;
+  position: relative;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+}
+.arrow::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: -1px;
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(-45deg);
+}
+.contact-link .arrow { transform: rotate(90deg) scale(.85); }
