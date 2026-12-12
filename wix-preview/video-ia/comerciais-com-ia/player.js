@@ -21,3 +21,14 @@ for (const film of films) {
     }
   });
 }
+
+const wideCopy = document.querySelector('.wide-copy');
+if (wideCopy && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      wideCopy.classList.add('visible');
+      observer.disconnect();
+    }
+  });
+  observer.observe(wideCopy);
+}
