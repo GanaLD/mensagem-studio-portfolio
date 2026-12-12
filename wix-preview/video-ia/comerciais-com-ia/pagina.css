@@ -56,9 +56,11 @@ h2 { font-weight: 600; font-size: clamp(2.15rem,3.6vw,3.7rem); line-height: 1; l
 .theater::before, .theater::after { content: ""; position: absolute; width: 15px; height: 15px; pointer-events: none; opacity: .5; }
 .theater::before { border-top: 1px solid; border-left: 1px solid; left: 17px; top: 17px; }
 .theater::after { border-bottom: 1px solid; border-right: 1px solid; right: 17px; bottom: 17px; }
-.screen { width: min(100%, 288px); }
+.screen { width: min(100%, 390px); }
+.screen-landscape { width: 100%; max-width: 560px; }
 video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: contain; background: #0c152a; }
-video:fullscreen { width: 100%; height: 100%; background: #000; }
+video.landscape { aspect-ratio: 16 / 9; }
+video:fullscreen { width: 100%; height: 100%; object-fit: contain; background: #000; }
 .film-info { display: flex; flex-direction: column; justify-content: center; padding-block: 24px; }
 .type { color: var(--royal); margin-bottom: 12px; }
 h3 { font-size: clamp(2.6rem,4.5vw,4.5rem); line-height: 1; letter-spacing: -.075em; font-weight: 610; }
@@ -89,6 +91,7 @@ footer { background: var(--royal); color: white; }
   .section-head { margin-bottom: 18px; padding-bottom: 14px; }
   .theater { padding: 0; }
   .screen { width: min(100%, 360px); }
+  .screen-landscape { width: 100%; max-width: 560px; }
   .film-info { padding: 25px 0 0; }
   .footer-inner { align-items: flex-start; flex-direction: column; }
 }
