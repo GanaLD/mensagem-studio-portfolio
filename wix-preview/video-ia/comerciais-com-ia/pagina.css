@@ -104,9 +104,38 @@ h2 { font-size: clamp(2.7rem,5.5vw,6rem); line-height: 1; letter-spacing: -.065e
 .skip:not(:focus) { clip-path: inset(100%); }
 @media (prefers-reduced-motion:no-preference) {
   @keyframes entrar { from { opacity: 0; transform: translateY(16px); clip-path: inset(0 0 28% 0); } to { opacity: 1; transform: none; clip-path: inset(0); } }
-  .pitch h1 span, .pitch .lead, .wide-copy.visible > * { animation: entrar .72s cubic-bezier(.18,.78,.2,1) both; }
-  .pitch h1 span:nth-child(2), .wide-copy.visible h2 { animation-delay: 85ms; }
-  .pitch .lead, .wide-copy.visible > p:last-child { animation-delay: 150ms; }
+  .pitch .line { overflow: clip; padding-bottom: .09em; margin-bottom: -.09em; }
+  .pitch .line > span { animation: title-rise .82s cubic-bezier(.18,.78,.2,1) both; }
+  .pitch .line + .line > span { animation-delay: 110ms; }
+  @keyframes title-rise { from { transform: translateY(106%); } to { transform: translateY(0); } }
+
+  .feature .screen::after {
+    content: ""; position: absolute; inset: 0; background: var(--royal);
+    transform-origin: right; pointer-events: none;
+    animation: uncover .7s cubic-bezier(.72,0,.18,1) both;
+  }
+  @keyframes uncover { to { transform: scaleX(0); } }
+  .pitch .lead, .wide-copy.visible > *, .footer-inner.visible h2 {
+    animation: entrar .65s cubic-bezier(.18,.78,.2,1) both;
+  }
+  .pitch .lead { animation-delay: 220ms; }
+  .wide-copy.visible h2 { animation-delay: 85ms; }
+  .wide-copy.visible > p:last-child { animation-delay: 150ms; }
+  .start-film { transition: scale .22s, background-color .22s; }
+  .start-film:is(:hover,:focus-visible) { scale: 1.06; }
+  .budget .arrow { transition: translate .22s; }
+  .budget:is(:hover,:focus-visible) .arrow { translate: 2px -2px; }
+
+  @supports (animation-timeline: view()) {
+    .wide { view-timeline-name: --helicoptero; }
+    .wide::after {
+      content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+      background: var(--yellow); pointer-events: none; transform-origin: left;
+      animation: extend linear both; animation-timeline: --helicoptero;
+      animation-range: entry 0% entry 85%;
+    }
+    @keyframes extend { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
 }
 @media(max-width:760px) {
   .shell { width: 90%; }

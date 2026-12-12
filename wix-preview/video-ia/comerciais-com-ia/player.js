@@ -22,13 +22,14 @@ for (const film of films) {
   });
 }
 
-const wideCopy = document.querySelector('.wide-copy');
-if (wideCopy && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      wideCopy.classList.add('visible');
-      observer.disconnect();
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
     }
   });
-  observer.observe(wideCopy);
+  document.querySelectorAll('.wide-copy, .footer-inner').forEach(section => observer.observe(section));
 }
