@@ -24,7 +24,83 @@ if(house){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'), origin=location.origin;
   const clamp=x=>Math.max(0,Math.min(1,x));
   const state={loaded:false,visual:false,ready:false,cinematic:false,exploring:false,active:false,progress:0,entryProgress:0,blocked:false,error:false,playerError:false,loadProgress:0,entryEngine:'css'};
-  let raf=0,last='',zone=false,entry=null,entryAnchor=null,trackStartUnits=0,entered=false,activation=0,frameTimer=0;
+  let raf=0,last='',zone=false,entry=null,entryAnchor=null,trackStartUnits=0,entered=false,frameTimer=0;
+  // Keep the entrance at frame zero until the viewer paints and the gesture ends.
+  let holding=false, bypass=false, touching=false, releaseTimer=0;
+  let previousTop=house.getBoundingClientRect().top;
+  function releaseHold(){
+    holding=false;
+    clearTimeout(releaseTimer);
+  }
+  function settleInput(){
+    clearTimeout(releaseTimer);
+    if(holding && state.visual && !touching){
+      releaseTimer=setTimeout(releaseHold,180);
+    }
+  }
+  function guardEntry(){
+    const top=house.getBoundingClientRect().top;
+    const crossed=previousTop>0 && top<=0;
+    if(top>2 && previousTop<=2)bypass=false;
+    previousTop=top;
+    if(top>2){
+      releaseHold();
+      return;
+    }
+    if(bypass || reduced.matches || state.error)return;
+    if(!state.visual && (crossed || (top<=0 && top>stage.offsetHeight-house.offsetHeight))){
+      if(!state.loaded && !navigator.connection?.saveData)boot();
+      holding=state.loaded;
+    }
+    if(holding && top < -.5){
+      window.scrollTo({top:scrollY+top,behavior:'instant'});
+      settleInput();
+    }
+  }
+  function blockForward(event){
+    if(!holding || event.ctrlKey)return;
+    if(event.cancelable)event.preventDefault();
+    settleInput();
+  }
+  addEventListener('wheel',event=>{
+    if(event.deltaY>0)blockForward(event);
+  },{passive:false,capture:true});
+  let touchY=0;
+  addEventListener('touchstart',event=>{
+    touching=event.touches.length===1;
+    if(touching)touchY=event.touches[0].clientY;
+  },{passive:true});
+  addEventListener('touchmove',event=>{
+    if(!touching || event.touches.length!==1)return;
+    const y=event.touches[0].clientY;
+    if(y<touchY)blockForward(event);
+    touchY=y;
+  },{passive:false,capture:true});
+  function endTouch(){
+    touching=false;
+    settleInput();
+  }
+  addEventListener('touchend',endTouch,{passive:true});
+  addEventListener('touchcancel',endTouch,{passive:true});
+  addEventListener('keydown',event=>{
+    if(event.target.closest?.('button,input,textarea,select,[contenteditable]'))return;
+    if(['ArrowDown','PageDown','End'].includes(event.key) || (event.key===' '&&!event.shiftKey))blockForward(event);
+  });
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a[href*="#"]');
+    if(!link || link.pathname!==location.pathname)return;
+    const target=document.getElementById(link.hash.slice(1));
+    if(target && target.getBoundingClientRect().top>=house.getBoundingClientRect().bottom-1){
+      bypass=true;
+      releaseHold();
+    }
+  },true);
+  function watchLoading(){
+    clearTimeout(frameTimer);
+    frameTimer=setTimeout(()=>{
+      if(!state.visual && !state.blocked && !state.error)fail('O carregamento da Casa parou.');
+    },45000);
+  }
   function setStatus(text){if(status.textContent!==text)status.textContent=text;}
   function setGate(text,n=null){
     if(gateText.textContent!==text)gateText.textContent=text;
@@ -41,13 +117,9 @@ if(house){
   }
   function boot(){
     if(state.loaded&&!state.error)return;
+    if(state.error)bypass=false;
     Object.assign(state,{loaded:true,error:false,visual:false,ready:false,blocked:false,playerError:false,cinematic:false,loadProgress:0});
-    clearTimeout(frameTimer);activation++;
-    const current=activation;
-    // Covers module and auxiliary fetch startup; an active model stream has its own idle recovery.
-    frameTimer=setTimeout(()=>{
-      if(current===activation&&!state.visual&&!state.error&&state.loadProgress===0)fail('A conexão não iniciou o carregamento.');
-    },45000);
+    watchLoading();
     entered=false;entryAnchor=null;trackStartUnits=0;last='';start.hidden=true;frame.style.opacity='0';
     house.style.removeProperty('--casa-runway-min');
     setGate('Conectando ao visualizador 3D…',0);
@@ -55,6 +127,7 @@ if(house){
     schedule();
   }
   function fail(message){
+    releaseHold();
     clearTimeout(frameTimer);
     Object.assign(state,{error:true,visual:false,ready:false,playerError:false,blocked:false});
     stopExploring();frame.removeAttribute('src');frame.style.opacity='0';
@@ -76,7 +149,8 @@ if(house){
   const canStartWalk=()=>state.visual&&state.ready&&!state.cinematic&&!state.playerError&&state.entryProgress===1&&state.progress===1&&state.active&&!state.exploring;
   function sync(){
     raf=0;
-    if(!zone&&!state.active&&!state.exploring)return;
+    if(!zone&&!state.active&&!state.exploring&&!holding)return;
+    guardEntry();
     const top=house.getBoundingClientRect().top, height=Math.max(1,stage.offsetHeight);
     const travel=Math.max(1,house.offsetHeight-height), fraction=clamp(-top/travel);
     const active=top<height*.60&&top+house.offsetHeight>height*.45&&!document.hidden;
@@ -135,6 +209,7 @@ if(house){
   function schedule(){if(!raf)raf=requestAnimationFrame(sync);}
   function prime(event){
     if(!state.loaded||state.error){boot();return;}
+    if(state.blocked){state.blocked=false;watchLoading();}
     try{const film=frame.contentWindow?.__houseCinematic;if(film?.prime){film.prime({fromGesture:event.isTrusted});return;}}catch{}
     frame.contentWindow?.postMessage({type:'MS_CASA_HERO_PRIME'},origin);
   }
@@ -170,6 +245,7 @@ if(house){
         if(!state.blocked&&(!state.visual||data.phase==='player')){
           const label=typeof data.label==='string'&&data.label?data.label:'Preparando percurso…';
           const p=Math.round(clamp((Number(data.progress)||0)/100)*100);
+          if(!state.visual && p>state.loadProgress)watchLoading();
           if(data.phase==='player')setStatus(label+' '+p+'%');
           else setGate(label+' '+p+'%',p);
         }
@@ -177,8 +253,10 @@ if(house){
       }
       case 'MS_CASA_HERO_VISUAL_READY':
         clearTimeout(frameTimer);
+        guardEntry();
         Object.assign(state,{visual:true,blocked:false,error:false});last='';start.hidden=true;
         renderEntry(0);frame.style.opacity='1';
+        settleInput();
         setStatus(state.cinematic?'Percurso cinematográfico · role para acompanhar':'Role para acompanhar a entrada e percorrer a Casa.');
         schedule();break;
       case 'MS_CASA_HERO_READY':
@@ -205,10 +283,10 @@ if(house){
     },{rootMargin:'1000px 0px'});
     io.observe(house);
   }else{zone=true;}
-  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('scroll',()=>{guardEntry();schedule();},{passive:true});
   addEventListener('resize',schedule,{passive:true});
   document.addEventListener('visibilitychange',schedule);
-  reduced.addEventListener?.('change',schedule);
+  reduced.addEventListener?.('change',()=>{releaseHold();schedule();});
   start.hidden=false;
-  window.MSCasaProcesso={metrics:()=>({...state})};
+  window.MSCasaProcesso={metrics:()=>({...state,holding})};
 }
