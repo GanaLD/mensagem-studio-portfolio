@@ -111,6 +111,7 @@ test("invalid e-mail blocks the handoff and storage; correcting or clearing it r
   assert.equal(h.whatsapp.hidden, true);
   assert.equal(h.opened.length, 0);
   assert.equal(h.popups.length, 0);
+  assert.equal(h.events.length, 0);
 });
 
 test("a corrected e-mail clears the previous custom validation error", async () => {
@@ -169,10 +170,13 @@ test("empty e-mail remains optional and an empty service cart remains submittabl
   h.controls.brandName.value = "";
   h.controls.deadline.value = "";
   h.controls.details.value = "";
-  const original = h.document;
   await h.send.onclick();
   assert.equal(h.posted.length, 1);
   assert.equal(h.posted[0].email, "");
+  assert.equal(h.opened.length, 1);
+  assert.equal(h.events.filter((e) => e.name === "ads").length, 0);
+  h.whatsapp.onclick();
+  assert.equal(h.events.filter((e) => e.name === "ads").length, 0);
   assert.equal(h.status.dataset.state, "success");
 });
 
@@ -219,4 +223,22 @@ test("retrying notifications reuses the stored quote and does not open WhatsApp 
   assert.equal(h.posted[0].request_id, h.posted[1].request_id);
   assert.equal(h.events.filter((e) => e.name === "quote_submit").length, 1);
   assert.equal(h.events.filter((e) => e.name === "ads").length, 1);
+});
+
+test("a service without email passes the displayed protocol and converts once", async () => {
+  const h = createHarness({ email: "" });
+  await Promise.all([h.send.onclick(), h.send.onclick()]);
+  const protocol = h.status.textContent.match(/MS-[A-F0-9]{32}/)[0];
+  assert.equal(h.fetchCount(), 1);
+  assert.equal(h.opened.length, 1);
+  assert.ok(new URL(h.opened[0]).searchParams.get("text").includes(protocol));
+  assert.equal(h.events.filter((e) => e.name === "ads").length, 1);
+});
+
+test("invalid email after a failed save does not convert via fallback", async () => {
+  const h = createHarness({ response: () => Response.json({}, { status: 503 }) });
+  await h.send.onclick();
+  h.controls.clientEmail.value = "invalido";
+  h.whatsapp.onclick();
+  assert.equal(h.events.filter((e) => e.name === "ads").length, 0);
 });

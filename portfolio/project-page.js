@@ -109,7 +109,8 @@
     }
     const modelAction=item.type==='MODEL' ? `<a class="model-file-link" href="${esc(item.link || item.url)}" target="_blank" rel="noopener">ABRIR MODELO 3D ↗</a>` : '';
     const caption = `<div class="caption"><div><strong>${esc(mediaLabel)}</strong>${item.description ? `<p>${esc(item.description)}</p>` : ''}</div><div class="caption-meta"><small>${type} · ${String(index+1).padStart(2,'0')}</small>${modelAction}</div></div>`;
-    return `<article class="media-item ${mediaClass(item)}" role="group" aria-label="${esc(mediaLabel)}" style="transition-delay:${Math.min(index,7)*55}ms"><div class="media-visual">${visual}</div>${caption}</article>`;
+    const anchor = /^video-[a-z0-9-]+$/.test(item.anchor || '') ? ` id="${esc(item.anchor)}" tabindex="-1"` : '';
+    return `<article class="media-item ${mediaClass(item)}"${anchor} role="group" aria-label="${esc(mediaLabel)}" style="transition-delay:${Math.min(index,7)*55}ms"><div class="media-visual">${visual}</div>${caption}</article>`;
   }
 
   // Galeria = somente mídias reais cadastradas no projeto.
@@ -204,6 +205,22 @@
     document.addEventListener('visibilitychange',()=>{
       if(document.hidden) lazyGalleryVideos.forEach(video=>video.pause());
     });
+  }
+
+  // As mídias são renderizadas por JS; links diretos também funcionam no primeiro carregamento.
+  if (project.slug === 'motion-ia-video-campanhas') {
+    const findLinkedVideo = () => {
+      const hash = window.location.hash;
+      if (!/^#video-[a-z0-9-]+$/.test(hash)) return;
+      const card = document.getElementById(hash.slice(1));
+      if (!card || !app.contains(card)) return;
+      card.classList.add('in');
+      card.focus({preventScroll:true});
+      card.scrollIntoView({block:'start', behavior:'instant'});
+    };
+    if (document.readyState === 'complete') requestAnimationFrame(findLinkedVideo);
+    else window.addEventListener('load', findLinkedVideo, {once:true});
+    window.addEventListener('hashchange', findLinkedVideo);
   }
 
   const lightbox = document.querySelector('#lightbox');

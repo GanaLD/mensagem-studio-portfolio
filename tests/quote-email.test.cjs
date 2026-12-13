@@ -32,7 +32,7 @@ if (process.env.QUOTE_VERIFY_PRODUCTION === "1") {
     assert.match(drawer, /id="whatsappFallback"[^>]*hidden[^>]*>Falar no WhatsApp sem protocolo/);
     assert.match(drawer, /Para dar andamento ao orçamento, envie a mensagem pelo WhatsApp/);
     assert.match(drawer, /role="status" aria-live="polite"/);
-    assert.match(html, /src="\/assets\/quote-intake\.js\?v=20261209-whatsapp-obrigatorio"/);
+    assert.match(html, /src="\/assets\/quote-intake\.js\?v=20261213-quote-cart"/);
     assert.doesNotMatch(html, /Seu e-mail será incluído na solicitação enviada pelo WhatsApp/);
     assert.doesNotMatch(html, /if\(!cart\.length\)\{openDrawer\(\);return\}/);
   });
