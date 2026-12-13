@@ -99,7 +99,10 @@
     if ((!popup || popup.closed) && !sameTab) return false;
     const url = "https://wa.me/5541999999937?text=" + encodeURIComponent(createWhatsappMessage(payload, protocol));
     try { window.MSAnalytics?.event("whatsapp_click", { source: protocol ? "quote_whatsapp" : "quote_fallback" }); } catch { /* Analytics cannot block contact. */ }
-    try { window.MSGoogleAds?.trackWhatsApp(); } catch { /* WhatsApp remains available if analytics is blocked. */ }
+    // Keep general inquiries available without counting them as service quotes.
+    if (payload.services.length && (!payload.email || emailInput.checkValidity())) {
+      try { window.MSGoogleAds?.trackWhatsApp(); } catch { /* WhatsApp remains available if analytics is blocked. */ }
+    }
     try {
       if (popup && !popup.closed) popup.location.replace(url);
       else window.location.assign(url);
