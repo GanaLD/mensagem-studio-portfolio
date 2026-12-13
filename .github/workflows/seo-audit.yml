@@ -10,6 +10,7 @@ on:
       - 'portfolio/**'
       - 'video-ia/**'
       - 'landing-pages/**'
+      - 'motion-transitions/**'
       - 'servicos/**'
       - 'sobre/**'
       - 'sitemap.xml'
@@ -111,6 +112,7 @@ jobs:
               "landing-pages/index.html": base + "landing-pages/",
           })
 
+          pages["motion-transitions/index.html"] = base + "motion-transitions/"
           pages["video-ia/comerciais-com-ia/index.html"] = base + "video-ia/comerciais-com-ia/"
           errors = []
           for path, canonical in pages.items():

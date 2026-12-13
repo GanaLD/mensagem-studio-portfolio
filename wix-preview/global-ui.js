@@ -693,6 +693,7 @@
   window.MSAnalytics=window.MSAnalytics||msAnalytics;
 
   function initConfiguredGa4(){
+    if (!/^(www\.)?mensagemstudio\.shop$/i.test(location.hostname) || /^\/wix-preview(?:\/|$)/i.test(location.pathname)) return;
     const cfg=window.MS_ANALYTICS_CONFIG||{};
     const id=String(cfg.ga4MeasurementId||'').trim();
     if(cfg.enabled!==true||!/^G-[A-Z0-9]+$/i.test(id))return;
@@ -803,4 +804,4 @@
   document.documentElement.dataset.msGlobalUi=VERSION;
 })();
 // Load the Google Ads WhatsApp conversion handler on this entry page.
-(()=>{if(document.querySelector('script[src*="ms-google-ads-conversion.js"]'))return;const s=document.createElement('script');s.src='/assets/ms-google-ads-conversion.js?v=20261128-sitewide';s.async=true;document.head.appendChild(s)})();
+(()=>{if (!/^(www\.)?mensagemstudio\.shop$/i.test(location.hostname) || /^\/wix-preview(?:\/|$)/i.test(location.pathname)) return;if(document.querySelector('script[src*="ms-google-ads-conversion.js"]'))return;const s=document.createElement('script');s.src='/assets/ms-google-ads-conversion.js?v=20261128-sitewide';s.async=true;document.head.appendChild(s)})();

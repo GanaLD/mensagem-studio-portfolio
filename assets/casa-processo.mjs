@@ -22,6 +22,8 @@ if(house){
   const gate=stage.querySelector('[data-casa-gate]'), gateText=gate.querySelector('[data-casa-gate-detail]');
   const meter=gate.querySelector('progress'), instructions=copy.querySelector('[data-casa-instructions]');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'), origin=location.origin;
+  const connection = navigator.connection;
+  const onDemand = connection?.saveData || ['slow-2g','2g','3g'].includes(connection?.effectiveType);
   const clamp=x=>Math.max(0,Math.min(1,x));
   const state={loaded:false,visual:false,ready:false,cinematic:false,exploring:false,active:false,progress:0,entryProgress:0,blocked:false,error:false,playerError:false,loadProgress:0,entryEngine:'css'};
   let raf=0,last='',zone=false,entry=null,entryAnchor=null,trackStartUnits=0,entered=false,frameTimer=0;
@@ -49,7 +51,7 @@ if(house){
     }
     if(bypass || reduced.matches || state.error)return;
     if(!state.visual && (crossed || (top<=0 && top>stage.offsetHeight-house.offsetHeight))){
-      if(!state.loaded && !navigator.connection?.saveData)boot();
+      if(!state.loaded && !onDemand)boot();
       holding=state.loaded;
     }
     if(holding && top < -.5){
@@ -278,7 +280,7 @@ if(house){
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(entries=>{
       zone=entries.some(e=>e.isIntersecting);
-      if(zone&&!state.loaded&&!reduced.matches&&!navigator.connection?.saveData)boot();
+      if(zone&&!state.loaded&&!reduced.matches&&!onDemand)boot();
       schedule();
     },{rootMargin:'1000px 0px'});
     io.observe(house);
@@ -288,5 +290,11 @@ if(house){
   document.addEventListener('visibilitychange',schedule);
   reduced.addEventListener?.('change',()=>{releaseHold();schedule();});
   start.hidden=false;
+  if (onDemand || reduced.matches) {
+    setStatus('Carregue a visita virtual ou continue pela página.');
+    start.textContent='Carregar visita';
+    house.style.minHeight='100svh';
+    start.addEventListener('click',()=>house.style.removeProperty('min-height'),{once:true});
+  }
   window.MSCasaProcesso={metrics:()=>({...state,holding})};
 }

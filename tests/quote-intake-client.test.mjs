@@ -141,7 +141,7 @@ test("database failure does not show quote success and keeps WhatsApp available"
   const fallback = new URL(h.opened[0]).searchParams.get("text");
   assert.match(fallback, /Cliente Fictício/);
   assert.doesNotMatch(fallback, /MS-|cliente\.teste/);
-  assert.equal(h.events.filter((e) => e.name === "ads").length, 1);
+  assert.equal(h.events.filter((e) => e.name === "ads").length, 0);
 });
 
 test("successful request stores the protocol and analytics contain no e-mail or briefing", async () => {
