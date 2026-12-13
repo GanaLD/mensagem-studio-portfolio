@@ -61,24 +61,6 @@ footer { background: var(--royal); color: white; }
 .start-film[hidden] { display: none; }
 .start-film .play-icon { border-block-width: 8px; border-left-width: 13px; margin-left: 3px; }
 .start-film:is(:hover,:focus-visible) { background: var(--royal); outline: 2px solid white; outline-offset: 3px; }
-.arrow {
-  width: 12px;
-  height: 12px;
-  position: relative;
-  border-top: 1.5px solid;
-  border-right: 1.5px solid;
-}
-.arrow::after {
-  content: "";
-  position: absolute;
-  top: 4px;
-  right: -1px;
-  width: 14px;
-  height: 1.5px;
-  background: currentColor;
-  transform: rotate(-45deg);
-}
-.contact-link .arrow { transform: rotate(90deg) scale(.85); }
 figure { margin: 0; }
 .premiere { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); align-items: center; gap: clamp(32px,4.8vw,84px); padding-block: clamp(42px,5vw,85px); }
 video { display: block; width: 100%; height: auto; object-fit: contain; background: var(--navy); }
@@ -88,8 +70,8 @@ video:fullscreen { width: 100%; height: 100%; background: black; }
 .feature strong { font-size: clamp(1.6rem,2.5vw,2.7rem); letter-spacing: -.06em; line-height: 1; }
 .feature figcaption span, .eyebrow { font-size: .73rem; font-weight: 600; letter-spacing: .095em; text-transform: uppercase; }
 .feature > p { max-width: 58ch; font-size: .95rem; }
-h1 { margin: 18px 0 22px; font-size: clamp(3.4rem,5.7vw,6.1rem); line-height: .91; letter-spacing: -.075em; font-weight: 650; }
-h1 span { display: block; }
+h1 { margin: 18px 0 22px; font-size: clamp(2.9rem,5.48vw,5.75rem); line-height: .91; letter-spacing: -.058em; font-weight: 650; }
+h1 .line, h1 .line > span { display: block; }
 h1 em { font-weight: 450; }
 .lead { color: var(--navy); max-width: 33ch; font-size: clamp(1.05rem,1.4vw,1.36rem); line-height: 1.4; }
 .wide { position: relative; isolation: isolate; color: white; background: var(--navy); }
@@ -103,38 +85,54 @@ h2 { font-size: clamp(2.7rem,5.5vw,6rem); line-height: 1; letter-spacing: -.065e
 .start-film { bottom: 50%; transform: translate(-50%,50%); }
 .skip:not(:focus) { clip-path: inset(100%); }
 @media (prefers-reduced-motion:no-preference) {
-  @keyframes entrar { from { opacity: 0; transform: translateY(16px); clip-path: inset(0 0 28% 0); } to { opacity: 1; transform: none; clip-path: inset(0); } }
-  .pitch .line { overflow: clip; padding-bottom: .09em; margin-bottom: -.09em; }
-  .pitch .line > span { animation: title-rise .82s cubic-bezier(.18,.78,.2,1) both; }
-  .pitch .line + .line > span { animation-delay: 110ms; }
-  @keyframes title-rise { from { transform: translateY(106%); } to { transform: translateY(0); } }
-
+  .footer-inner h2 { font-size: clamp(2.2rem, 5vw, 5rem); white-space: nowrap; }
+  .glyph { display: inline-block; transform-origin: 50% 100%; }
   .feature .screen::after {
-    content: ""; position: absolute; inset: 0; background: var(--royal);
-    transform-origin: right; pointer-events: none;
-    animation: uncover .7s cubic-bezier(.72,0,.18,1) both;
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--royal);
+    pointer-events: none;
+    animation: shutter 1s cubic-bezier(.75,0,.18,1) forwards;
   }
-  @keyframes uncover { to { transform: scaleX(0); } }
-  .pitch .lead, .wide-copy.visible > *, .footer-inner.visible h2 {
-    animation: entrar .65s cubic-bezier(.18,.78,.2,1) both;
+  @keyframes shutter {
+    from { clip-path: polygon(0 0,100% 0,100% 100%,0 100%); }
+    to { clip-path: polygon(100% 0,100% 0,100% 100%,100% 100%); }
   }
-  .pitch .lead { animation-delay: 220ms; }
-  .wide-copy.visible h2 { animation-delay: 85ms; }
-  .wide-copy.visible > p:last-child { animation-delay: 150ms; }
-  .start-film { transition: scale .22s, background-color .22s; }
-  .start-film:is(:hover,:focus-visible) { scale: 1.06; }
-  .budget .arrow { transition: translate .22s; }
-  .budget:is(:hover,:focus-visible) .arrow { translate: 2px -2px; }
-
-  @supports (animation-timeline: view()) {
-    .wide { view-timeline-name: --helicoptero; }
-    .wide::after {
-      content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
-      background: var(--yellow); pointer-events: none; transform-origin: left;
-      animation: extend linear both; animation-timeline: --helicoptero;
-      animation-range: entry 0% entry 85%;
-    }
-    @keyframes extend { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .feature .screen:has(video:playing)::after { display: none; }
+  .start-film::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid white;
+    border-radius: inherit;
+    animation: ripple 1.8s ease-out 1s 2 both;
+    pointer-events: none;
+  }
+  @keyframes ripple {
+    from { transform: scale(1); opacity: .85; }
+    to { transform: scale(1.85); opacity: 0; }
+  }
+  .button, .contact-link {
+    transition: background .3s, color .3s, transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .button:is(:hover,:focus-visible), .contact-link:is(:hover,:focus-visible) { transform: translateY(-4px); }
+  .button:active, .contact-link:active { transform: scale(.96); }
+  .wide { overflow: clip; }
+  .wide::before { inset: -12% 0; transform: translateY(var(--drift, 0%)); }
+  .wide .screen { transform: scale(var(--zoom, 1)); }
+  .wide .screen:focus-within, .wide .screen:has(video:playing) { transform: none; }
+  .wide-copy { position: relative; }
+  .wide-copy::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -12px;
+    height: 1px;
+    background: var(--yellow);
+    transform-origin: left;
+    transform: scaleX(var(--progress, 0));
   }
 }
 @media(max-width:760px) {
@@ -144,7 +142,7 @@ h2 { font-size: clamp(2.7rem,5.5vw,6rem); line-height: 1; letter-spacing: -.065e
   .bar nav { gap: 12px; font-size: .84rem; }
   .premiere, .wide-inner { grid-template-columns: minmax(0,1fr); gap: 28px; padding-block: 28px 38px; }
   h1 { font-size: clamp(3.3rem,12vw,5rem); }
-   .pitch h1 span { display: block; }
+   .pitch h1 .line, h1 .line > span { display: block; }
 
   .wide .screen { width: min(100%,380px); }
   .footer-inner { flex-direction: column; align-items: flex-start; }
