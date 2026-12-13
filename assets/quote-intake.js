@@ -99,10 +99,12 @@
     if ((!popup || popup.closed) && !sameTab) return false;
     const url = "https://wa.me/5541999999937?text=" + encodeURIComponent(createWhatsappMessage(payload, protocol));
     try { window.MSAnalytics?.event("whatsapp_click", { source: protocol ? "quote_whatsapp" : "quote_fallback" }); } catch { /* Analytics cannot block contact. */ }
-    try { window.MSGoogleAds?.trackWhatsApp(); } catch { /* WhatsApp remains available if analytics is blocked. */ }
     try {
       if (popup && !popup.closed) popup.location.replace(url);
       else window.location.assign(url);
+      if (protocol) {
+        try { window.MSGoogleAds?.trackWhatsApp(protocol); } catch { /* Contact still works without Ads. */ }
+      }
       return true;
     } catch {
       closeWhatsApp(popup);
@@ -183,6 +185,7 @@
       if (startWhatsApp) {
         try {
           window.MSAnalytics?.event("quote_submit", {
+            ...window.MSQuoteCampaign,
             service_count: payload.services.reduce((sum, item) => sum + item.quantity, 0),
             currency: "BRL",
             has_briefing: Boolean(payload.name || payload.brand || payload.deadline || payload.details),

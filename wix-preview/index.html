@@ -2282,6 +2282,10 @@ bindTabs('#pdfTabs',()=>{});
 #msUnifiedHeroStage{position:fixed;inset:0;z-index:4;overflow:hidden;background:#050605;pointer-events:none;contain:layout paint style}
 /* Release the pinned Hero viewport into the next section instead of hiding it one screen early. */
 #msUnifiedHeroStage.is-hero2{transform:translate3d(0,min(0px,calc(var(--unified-hero-bottom,100lvh) - 100%)),0)}
+#msUnifiedHeroStage .studio-services-link{position:absolute;right:clamp(18px,4vw,68px);top:86px;z-index:47;pointer-events:auto;padding:13px 20px;border-radius:32px;background:#ffda27;color:#132348;font:700 15px/1.2 'Work Sans',sans-serif;text-decoration:none;box-shadow:0 4px 18px #0003}
+#msUnifiedHeroStage .studio-services-link:hover{background:white}
+#msUnifiedHeroStage.is-hero2 .studio-services-link{display:none}
+@media(max-height:480px){#msUnifiedHeroStage .studio-services-link{top:auto;bottom:78px}}
 #msUnifiedHeroStage.is-after{display:none!important}
 #msUnifiedHeroStage.is-exiting .cena-hero-shared-ui{visibility:hidden!important;opacity:0!important}
 /* Keep the existing floating cards and their timings; only tighten their entrance. */
@@ -2346,6 +2350,11 @@ bindTabs('#pdfTabs',()=>{});
     <progress max="100" aria-label="Carregamento da cena do notebook"></progress>
     <button type="button" data-retry hidden>Tentar novamente</button></div>`;
   stage.append(gate);
+  const shortcut = document.createElement('a');
+  shortcut.className = 'studio-services-link';
+  shortcut.href = './servicos/#especialidades';
+  shortcut.textContent = 'Ver serviços';
+  stage.append(shortcut);
   const gateStatus=gate.querySelector('p'),gateBar=gate.querySelector('progress'),retry=gate.querySelector('[data-retry]');
   const loading=(label,progress)=>{
     gateStatus.textContent=label;
@@ -2467,7 +2476,7 @@ bindTabs('#pdfTabs',()=>{});
 </style>
 <!-- MS_DEPLOY_EXACT_VIDEO_SCROLL_LABEL_REMOVAL_V1 -->
 
-<script type="module" src="./assets/casa-processo.mjs?v=20261213-espera-entrada"></script>
+<script type="module" src="./assets/casa-processo.mjs?v=20261213-visita-opcional"></script>
 <script type="module" src="./assets/blocos-home.mjs?v=20261202-azul-amarelo"></script>
 <script id="ms-touch-services">
 (()=>{
