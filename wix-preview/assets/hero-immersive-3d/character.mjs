@@ -49,14 +49,31 @@ try {
     scene.add(light);
   }
 
-  const [gltf, yellow] = await Promise.all([
+  // The original model and pose are unchanged. For the exact tested payload, use
+  // the framing measured with the original full-motion scan rather than skinning
+  // all vertices in 49+ poses on every visitor's device.
+  const framingHash='a080838cfb7a378416bee122f72166d307e07caf015785c216e2151b440a3f3e';
+  const [character, yellow] = await Promise.all([
     loadGLBBytes(
       new URL('./CASE3_CHARACTER_ANIMATED.glb', import.meta.url),
       new URL('./CASE3_CHARACTER_ANIMATED.glb.gz', import.meta.url)
-    ).then(buffer => new GLTFLoader().parseAsync(buffer, new URL('.', import.meta.url).href)),
+    ).then(async buffer => {
+      const matches=async()=>{
+        if(!globalThis.crypto?.subtle)return false;
+        try{
+          const digest=await crypto.subtle.digest('SHA-256',buffer);
+          return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')===framingHash;
+        }catch(_){return false;}
+      };
+      const [gltf,verified]=await Promise.all([
+        new GLTFLoader().parseAsync(buffer,new URL('.',import.meta.url).href),matches()
+      ]);
+      return {gltf,verified};
+    }),
     new THREE.TextureLoader().loadAsync('./CASE3_JACKET_MUSTARD_OVERLAY.webp')
       .catch(() => new THREE.TextureLoader().loadAsync('./CASE3_JACKET_MUSTARD_OVERLAY.png'))
   ]);
+  const {gltf,verified} = character;
   const model = gltf.scene;
   const body = model.getObjectByName('CASE3_Character');
   const wings = [];
@@ -188,10 +205,15 @@ try {
     ...Array.from({ length: 49 }, (_, sample) => sample / 48),
     timeline.firstTurnEnd, timeline.wingPeak, timeline.secondTurnStart
   ]);
-  for (const sample of framingSamples) {
-    pose(sample);
-    poseBounds.setFromObject(model, true);
-    bounds.union(poseBounds);
+  if(verified){
+    bounds.min.set(-0.5892392474082166,-6.997074904023499e-7,-0.4135831673913742);
+    bounds.max.set(0.5892390768170714,1.0693747416751918,0.6210861813341212);
+  }else{
+    for(const sample of framingSamples){
+      pose(sample);
+      poseBounds.setFromObject(model,true);
+      bounds.union(poseBounds);
+    }
   }
   const size = bounds.getSize(new THREE.Vector3());
   const center = bounds.getCenter(new THREE.Vector3());

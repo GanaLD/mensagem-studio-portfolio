@@ -24,6 +24,7 @@
     }
     .projects-services-closing__video,
     .projects-services-closing__poster{z-index:0}
+    .projects-services-closing__video:not(.has-painted){visibility:hidden}
     .projects-services-closing__overlay{
       position:absolute;
       inset:0;
@@ -51,7 +52,7 @@
     }
     .projects-services-closing__kicker{
       margin-bottom:18px;
-      color:#35D39A;
+      color:#ffda27;
       font:600 10px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
       letter-spacing:.16em;
       text-transform:uppercase;
@@ -73,7 +74,7 @@
     }
     .projects-services-closing__side{
       padding-left:30px;
-      border-left:1px solid rgba(53,211,154,.58);
+      border-left:1px solid rgba(255,218,39,.58);
     }
     .projects-services-closing__side strong{
       display:block;
@@ -112,18 +113,18 @@
       transition:transform .24s ease,border-color .24s ease,background .24s ease;
     }
     .projects-services-closing__btn.primary{
-      border-color:rgba(53,211,154,.38);
-      background:linear-gradient(135deg,rgba(53,211,154,.18),rgba(255,255,255,.055));
+      border-color:rgba(255,218,39,.38);
+      background:linear-gradient(135deg,rgba(255,218,39,.18),rgba(255,255,255,.055));
     }
     .projects-services-closing__btn:hover,
     .projects-services-closing__btn:focus-visible{
       transform:translateY(-2px);
-      border-color:rgba(53,211,154,.52);
-      background:rgba(53,211,154,.12);
+      border-color:rgba(255,218,39,.52);
+      background:rgba(255,218,39,.12);
       outline:none;
     }
     .projects-services-closing__btn:active{transform:scale(.98)}
-    .projects-services-closing + footer{
+    body:has(#projectsServicesClosing) > footer{
       margin-top:0!important;
     }
     @media(max-width:900px){
@@ -132,7 +133,7 @@
         max-width:650px;
         padding:26px 0 0;
         border-left:0;
-        border-top:1px solid rgba(53,211,154,.58);
+        border-top:1px solid rgba(255,218,39,.58);
       }
     }
     @media(max-width:640px){
@@ -156,10 +157,9 @@
   section.className = 'projects-services-closing';
   section.setAttribute('aria-label', 'Vamos criar com a Mensagem Studio');
   section.innerHTML = `
-    <img class="projects-services-closing__poster" src="https://static.wixstatic.com/media/ef8a3a_20f3e61f512e474ba48e61e8c19bc054f002.jpg" alt="">
-    <video class="projects-services-closing__video" autoplay muted loop playsinline preload="metadata" poster="https://static.wixstatic.com/media/ef8a3a_20f3e61f512e474ba48e61e8c19bc054f002.jpg">
-      <source src="https://video.wixstatic.com/video/ef8a3a_20f3e61f512e474ba48e61e8c19bc054/720p/mp4/file.mp4" type="video/mp4">
-    </video>
+    <img class="projects-services-closing__poster" src="https://static.wixstatic.com/media/ef8a3a_20f3e61f512e474ba48e61e8c19bc054f002.jpg" alt="" loading="lazy" decoding="async">
+    <video class="projects-services-closing__video" muted loop playsinline preload="none"
+      data-src="https://video.wixstatic.com/video/ef8a3a_20f3e61f512e474ba48e61e8c19bc054/720p/mp4/file.mp4"></video>
     <div class="projects-services-closing__overlay"></div>
     <div class="projects-services-closing__inner">
       <div class="projects-services-closing__grid">
@@ -179,28 +179,33 @@
       </div>
     </div>`;
 
+  // Keep the Cristo closing section after the eye and above the actual footer.
   const footer = document.querySelector('body > footer');
   if (footer) footer.before(section);
   else document.body.appendChild(section);
 
   const video = section.querySelector('video');
-  if (video) {
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    const play = () => video.play().catch(() => {});
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(entries => {
-        const visible = entries.some(entry => entry.isIntersecting);
-        if (visible && !document.hidden) play();
-        else video.pause();
-      }, { threshold: .05 });
-      io.observe(section);
-      window.addEventListener('pagehide', () => io.disconnect(), { once:true });
-    } else play();
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) video.pause();
-      else if (section.getBoundingClientRect().top < innerHeight && section.getBoundingClientRect().bottom > 0) play();
-    });
+  if (!video || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.addEventListener('playing', () => video.classList.add('has-painted'), { once:true });
+
+  const sync = () => {
+    const rect = section.getBoundingClientRect();
+    const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0) >= rect.height * .05;
+    if (!document.hidden && visible) {
+      if (!video.getAttribute('src')) video.src = video.dataset.src;
+      video.play().catch(() => {});
+    } else video.pause();
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(sync, { threshold: [.05] });
+    io.observe(section);
+  } else {
+    addEventListener('scroll', sync, { passive:true });
+    addEventListener('resize', sync, { passive:true });
+    sync();
   }
+  document.addEventListener('visibilitychange', sync);
 })();

@@ -13,11 +13,11 @@ import {createEnvironmentInteractions} from './interactions.mjs?v=20261014-http-
 import {partitionStaticScene} from './scene-chunks.mjs?v=20261014-http-parallel-v3';
 import {createHeroEmbedding} from './embedded-host.mjs?v=20261017-house-navigation-v1';
 import {createJumpController} from './jump-controller.mjs?v=20261014-http-parallel-v3';
-import {loadHouseAsset,versionedAssetURL} from './asset-loader.mjs?v=20261014-http-parallel-v3';
+import {loadHouseAsset,versionedAssetURL} from './asset-loader.mjs?v=20261202-casa-warmup';
 import {buildOctreeCooperatively,createYieldBudget,yieldMainThread} from './async-octree.mjs?v=20261014-http-parallel-v3';
 
 const touch=matchMedia('(pointer:coarse)').matches;
-const loadPerformance={startedAt:performance.now(),stages:{},longTasks:[],visualReadyMs:null,playerReadyMs:null};
+const loadPerformance={startedAt:performance.now(),stages:{},longTasks:[],visualReadyMs:null,playerReadyMs:null,guidedDrawsWhileLoading:0,guidedIdleFramesSkipped:0};
 window.__houseLoadPerformance=loadPerformance;
 let longTaskObserver;
 try{longTaskObserver=new PerformanceObserver(list=>{for(const entry of list.getEntries())if(loadPerformance.longTasks.length<200)loadPerformance.longTasks.push({startTime:entry.startTime,duration:entry.duration});});longTaskObserver.observe({type:'longtask',buffered:true});}catch{}
@@ -35,24 +35,34 @@ async function prepareTextures(root,name){
  await yieldMainThread();
 }
 
-let preparingGraphics=false,graphicsContextLost=false,restoreVisualReady=false;
+let preparingGraphics=false,graphicsContextLost=false,restoreVisualReady=false,embeddedNeedsDraw=true;
 async function prepareDraws(root,name){
  const all=[],selected=new Set();scene.traverse(object=>{if(object.isMesh)all.push([object,object.layers.mask]);});
  root.traverse(object=>{if(object.isMesh)selected.add(object);});
  const meshes=all.filter(([object,mask])=>selected.has(object)&&object.visible&&(mask&camera.layers.mask));
+ const target=new THREE.WebGLRenderTarget(16,16,{depthBuffer:true,stencilBuffer:false});
+ const priorTarget=renderer.getRenderTarget();
+ const shadow=renderer.shadowMap, priorShadowAuto=shadow.autoUpdate, priorShadowNeeds=shadow.needsUpdate;
  let maximumDrawMs=0;preparingGraphics=true;startLoadStage(name);
  try{
+  // Draw batches only to upload geometry buffers. Do not shade a full viewport or
+  // rebuild the 2048 px shadow map for each batch. The first visible draw is unmodified.
+  shadow.autoUpdate=false;shadow.needsUpdate=false;
   for(const [object]of all)object.layers.mask=0;
   for(let index=0;index<meshes.length;index+=48){
    const batch=meshes.slice(index,index+48);for(const [object,mask]of batch)object.layers.mask=mask;
-   sun.shadow.needsUpdate=true;const started=performance.now();renderer.render(scene,camera);maximumDrawMs=Math.max(maximumDrawMs,performance.now()-started);
+   const started=performance.now();
+   renderer.setRenderTarget(target);renderer.render(scene,camera);renderer.setRenderTarget(priorTarget);
+   maximumDrawMs=Math.max(maximumDrawMs,performance.now()-started);
    for(const [object]of batch)object.layers.mask=0;
    await yieldMainThread();
   }
  }finally{
+  renderer.setRenderTarget(priorTarget);target.dispose();
+  shadow.autoUpdate=priorShadowAuto;shadow.needsUpdate=priorShadowNeeds;
   for(const [object,mask]of all)object.layers.mask=mask;
-  sun.shadow.needsUpdate=true;preparingGraphics=false;endLoadStage(name);
-  loadPerformance[name]={meshes:meshes.length,batches:Math.ceil(meshes.length/48),maximumDrawMs,originalLayersRestored:all.every(([object,mask])=>object.layers.mask===mask)};
+  sun.shadow.needsUpdate=true;preparingGraphics=false;embeddedNeedsDraw=true;endLoadStage(name);
+  loadPerformance[name]={meshes:meshes.length,batches:Math.ceil(meshes.length/48),targetSize:16,maximumDrawMs,originalLayersRestored:all.every(([object,mask])=>object.layers.mask===mask)};
  }
 }
 
@@ -162,6 +172,7 @@ function applyEmbeddedState(state){
   interactions?.reset();setViewMode('first');viewTransition=0;placePlayer('living');
  }
  if(mode!=='embedded'||!state.active)resetFrameClock();
+ if(mode!=='embedded'||Math.abs(progress-state.progress)>1e-6)embeddedNeedsDraw=true;
  mode='embedded';progress=state.progress;heroCompleted=progress>=.999;
  document.body.dataset.mode='embedded';ui.handoff.hidden=true;
  sample(progress);updateProgress();
@@ -174,7 +185,7 @@ renderer.domElement.addEventListener('webglcontextlost',event=>{
  embedding.reportError(new Error('O navegador interrompeu a renderização do ambiente.'));
 });
 renderer.domElement.addEventListener('webglcontextrestored',()=>{
- graphicsContextLost=false;resetFrameClock();sun.shadow.needsUpdate=true;
+ graphicsContextLost=false;resetFrameClock();sun.shadow.needsUpdate=true;embeddedNeedsDraw=true;
  if(restoreVisualReady){window.__visualReady=true;embedding.visualReady({force:true});if(playerReady)embedding.ready();}
  restoreVisualReady=false;
 });
@@ -463,6 +474,12 @@ function* movementSteps(start,end){
 function tick(now){
  requestAnimationFrame(tick);const elapsed=frameElapsed(now),dt=elapsed;
  if(!window.__visualReady||preparingGraphics||graphicsContextLost||document.hidden||(embedding.enabled&&!embedding.state.active))return;
+ if(mode==='embedded'&&!playerReady){
+  // There are no interactive or avatar updates to display yet. Leave the last real frame
+  // on screen until the guided camera moves, instead of competing with control warm-up.
+  if(!embeddedNeedsDraw){loadPerformance.guidedIdleFramesSkipped++;return;}
+  embeddedNeedsDraw=false;loadPerformance.guidedDrawsWhileLoading++;
+ }
  movedLastFrame=0;
  if(mode==='intro'){introElapsed+=elapsed;progress=Math.min(1,introElapsed/HERO_SECONDS);sample(progress);updateProgress();if(progress>=1)finishIntro();}
  else if(mode==='scroll'){progress=THREE.MathUtils.clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),0,1);sample(progress);updateProgress();if(progress>=.999)finishIntro();}
@@ -511,7 +528,7 @@ function tick(now){
  contactAO.enabled=mode==='free'&&now-lastVisualMotion>250;
  if(mode==='free')composer.render();else renderer.render(scene,camera);
 }
-window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);sizeComposer();});
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);sizeComposer();embeddedNeedsDraw=true;});
 window.__hero={scene,camera,renderer,player,bones,octree,rooms,gotoRoom,setMode,startIntro,resolvePosition,setViewMode,
  embedding,
  get visualReady(){return !!window.__visualReady;},get playerReady(){return playerReady;},get playerError(){return playerLoadFailure;},ensurePlayerReady,
@@ -582,9 +599,14 @@ async function ensurePlayerReady(){
  startLoadStage('playerWarmup');await yieldMainThread();
  await prepareTextures(playerModel,'playerTextureUpload');
  placePlayer('living');sample(progress);scene.updateMatrixWorld(true);
- const warmupExploration=()=>{const previousAO=contactAO.enabled;contactAO.enabled=true;try{composer.render();}finally{contactAO.enabled=previousAO;}};
- await renderer.compileAsync(scene,camera);await yieldMainThread();warmupExploration();
- await yieldMainThread();playerModel.visible=false;sun.shadow.needsUpdate=true;warmupExploration();
+ playerModel.visible=true;
+ await renderer.compileAsync(scene,camera);
+ await prepareDraws(playerModel,'playerDrawUpload');
+ await yieldMainThread();playerModel.visible=false;sun.shadow.needsUpdate=true;
+ // One full-resolution AO draw warms the real first-person view. The preceding
+ // texture/shader/geometry steps already prepared the avatar for third-person.
+ const previousAO=contactAO.enabled;contactAO.enabled=true;startLoadStage('playerFirstRender');
+ try{composer.render();}finally{contactAO.enabled=previousAO;endLoadStage('playerFirstRender');}
  endLoadStage('playerWarmup');loadPerformance.playerReadyMs=performance.now()-loadPerformance.startedAt;
  setTimeout(()=>longTaskObserver?.disconnect(),100);
   playerReady=true;window.__ready=true;setLoad('player',100,'Personagem pronto ·');
@@ -599,7 +621,7 @@ try{
  heroPath=new THREE.CatmullRomCurve3(route.keyframes.map(k=>new THREE.Vector3(...k.position)),false,'centripetal');
  heroTargets=new THREE.CatmullRomCurve3(route.keyframes.map(k=>new THREE.Vector3(...k.target)),false,'centripetal');
  startLoadStage('environmentPayload');
- const house=await loadHouseAsset(loader,{url:'./CASA_HERO.glb',onProgress:e=>{if(e.total)setLoad('environment',Math.min(1,e.loaded/Math.max(e.loaded,e.total))*82,'Carregando ambiente…');}});
+ const house=await loadHouseAsset(loader,{url:'./CASA_HERO.glb',onProgress:e=>{if(e.total){const mb=n=>Math.floor(n/1000000);setLoad('environment',Math.min(1,e.loaded/Math.max(e.loaded,e.total))*82,`${e.retrying?'Retomando conexão':'Carregando ambiente'} · ${mb(e.loaded)} de ${mb(e.total)} MB ·`);}}});
  endLoadStage('environmentPayload');
  setLoad('environment',84,'Montando ambiente…');
  const embeddedVehicle=house.scene.getObjectByName('CASA_VEHICLE');

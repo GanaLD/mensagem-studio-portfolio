@@ -111,6 +111,7 @@ jobs:
               "landing-pages/index.html": base + "landing-pages/",
           })
 
+          pages["video-ia/comerciais-com-ia/index.html"] = base + "video-ia/comerciais-com-ia/"
           errors = []
           for path, canonical in pages.items():
               p = Path(path)
@@ -181,6 +182,7 @@ jobs:
               f"wix-preview/servicos/{slug}/index.html": base + f"servicos/{slug}/"
               for slug in service_slugs
           })
+          backup_pages.update({"wix-preview/" + p: u for p, u in pages.items()})
           for path, canonical in backup_pages.items():
               p = Path(path)
               if not p.exists():

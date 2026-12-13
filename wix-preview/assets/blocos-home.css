@@ -1,0 +1,75 @@
+/* Home preview: studio palette on UI shells only. Original films, renderers and textures are untouched. */
+:where(#services,#pdf,#three,#projects,#brief) {
+  --ms-block-radius:26px;
+  --ms-panel-dark:#0a1325;
+  --ms-panel-blue:#132348;
+  --ms-panel-line:#5276c269;
+  --ms-panel-yellow:#ffda27;
+}
+#services .services-grid>.service,
+#pdf .stage,
+#three .three-project-stage,
+#projects .projects-grid>.project,
+#brief .brief-card{
+  border-radius:var(--ms-block-radius);
+  border-color:var(--ms-panel-line);
+  background:linear-gradient(145deg,#182f5bf2,#0a1325f5 63%,#0d1932);
+}
+#brief .brief-grid>.brief-card { background:linear-gradient(145deg,#182f5bf2,#0a1325f5 63%,#0d1932)!important; }
+#services .services-grid>.service:is(:hover,:focus-visible),
+#brief .ms-brief-action:is(:hover,:focus-visible){border-color:var(--ms-panel-yellow)}
+#services .service .num,#services .service em{color:var(--ms-panel-yellow)}
+#pdf .stage-side,#three .three-sidebar{background:#0c1730e8}
+#pdf .stage-side button,#three .three-asset-list button,#three .three-camera-list button,#brief .ms-brief-action{
+  border-radius:14px;
+  background:#122346;
+  border-color:var(--ms-panel-line);
+  transition:border-color .22s ease,transform .22s ease,background-color .22s ease;
+}
+#pdf .stage-side button:is(:hover,:focus-visible,.active),
+#three .three-asset-list button:is(:hover,:focus-visible,.active),
+#three .three-camera-list button:is(:hover,:focus-visible,.is-active) {
+  color:var(--ms-panel-yellow);
+  border-color:var(--ms-panel-yellow);
+  background:#193660;
+}
+#three .three-project-stage .stage-main{border-radius:0 var(--ms-block-radius) var(--ms-block-radius) 0}
+#projects .ms-holo-card__glass{
+  border-radius:23px;
+  border-color:#648af67d;
+  background:linear-gradient(145deg,#163162df,#0f1936c9);
+}
+#projects .ms-holo-card__media{border-radius:15px}
+#projects .ms-holo-card:is(:hover,:focus-visible) .ms-holo-card__glass{border-color:#ffda27;background:linear-gradient(145deg,#1d3d71,#132348)}
+#services #msServicesDeck .ms3d-card{border-radius:var(--ms-block-radius)}
+/* The React glow's inline gradients otherwise reinstate lime at the edges. */
+#services #msServicesDeck .ms-react-bits-border-glow {
+  --card-bg:#132348!important;
+  --gradient-one:radial-gradient(at 80% 55%,#759cff 0,transparent 50%)!important;
+  --gradient-two:radial-gradient(at 69% 34%,#164dda 0,transparent 50%)!important;
+  --gradient-three:radial-gradient(at 8% 6%,#ffda27 0,transparent 50%)!important;
+  --gradient-four:radial-gradient(at 41% 38%,#315fdd 0,transparent 50%)!important;
+  --gradient-five:radial-gradient(at 86% 85%,#8aaaff 0,transparent 50%)!important;
+  --gradient-six:radial-gradient(at 82% 18%,#ffda27 0,transparent 50%)!important;
+  --gradient-seven:radial-gradient(at 51% 4%,#fff0a3 0,transparent 50%)!important;
+  --gradient-base:linear-gradient(#164dda 0 100%)!important;
+  background:linear-gradient(147deg,#294d93ed,#102041e6 54%,#091328eb)!important;
+  border-color:#7ca1ff7a!important;
+}
+@media(max-width:760px){
+  :where(#services,#pdf,#three,#projects,#brief){--ms-block-radius:20px}
+  #three .three-project-stage .stage-main{border-radius:0 0 var(--ms-block-radius) var(--ms-block-radius)}
+  #services #msServicesMobileFallback .ms-mobile-service-card{
+    border-radius:var(--ms-block-radius);
+    background:linear-gradient(145deg,#294d93ed,#102041f0 54%,#091328f0);
+    border-color:#7ca1ff82;
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  [data-ms-home-rise]{
+    translate:0 var(--ms-home-rise-y,0px);
+    scale:var(--ms-home-rise-scale,1);
+    transform-origin:center 22%;
+  }
+  [data-ms-home-rise]:focus-within{translate:none;scale:1}
+}

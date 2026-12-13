@@ -10,6 +10,11 @@
 
     const url = `./${slug}/`;
     card.dataset.projectUrl = url;
+    const link = card.querySelector('a.card-project-link[href]');
+    if (link) {
+      if (!link.hasAttribute('aria-label')) link.setAttribute('aria-label', 'Abrir projeto ' + project.title);
+      return;
+    }
     card.setAttribute('role', 'link');
     card.setAttribute('tabindex', '0');
     card.setAttribute('aria-label', `Abrir projeto ${project.title}`);

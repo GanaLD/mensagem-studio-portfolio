@@ -38,10 +38,10 @@ window.MENSAGEM_PROJECTS = [
     slug:'motion-ia-video-campanhas', sourceSlug:'motion-ia-vídeo-para-campanhas', title:'Vídeos com IA + Motion Design para Campanhas', tag:'IA / Vídeo / Motion', description:'Criação de vídeos com IA, motion design, composição e direção de arte para campanhas, produtos, anúncios e conteúdo digital, incluindo fluxos de AI video e inteligência artificial generativa.', details:[{label:'Serviço',text:'Vídeo com IA · Motion design · Composição'},{label:'Aplicações',text:'Campanhas · Anúncios · Produto · Social media'}],
     cover:'https://static.wixstatic.com/media/ef8a3a_51c4a1263379429fa544b7be7ae29d96f000.jpg/v1/fill/w_1080,h_1920,al_c/ef8a3a_51c4a1263379429fa544b7be7ae29d96f000.jpg', coverVideo:'https://video.wixstatic.com/video/ef8a3a_51c4a1263379429fa544b7be7ae29d96/1080p/mp4/file.mp4',
     media:[
-      {type:'VIDEO',title:'Vídeo de Produto com IA — Campanha Publicitária',url:'https://video.wixstatic.com/video/ef8a3a_47db0d21af3542abb5e1af4992b47135/720p/mp4/file.mp4',poster:'https://static.wixstatic.com/media/ef8a3a_47db0d21af3542abb5e1af4992b47135f000.jpg/v1/fill/w_720,h_1280,al_c/ef8a3a_47db0d21af3542abb5e1af4992b47135f000.jpg'},
-      {type:'VIDEO',title:'Rejuvital PDRN — Motion Design para Produto',url:'https://video.wixstatic.com/video/ef8a3a_566b4f83bcc94f1fb0bd90ee062a255f/1080p/mp4/file.mp4',poster:'https://static.wixstatic.com/media/ef8a3a_566b4f83bcc94f1fb0bd90ee062a255ff000.jpg/v1/fill/w_1080,h_1920,al_c/ef8a3a_566b4f83bcc94f1fb0bd90ee062a255ff000.jpg'},
-      {type:'VIDEO',title:'Sculpt Galderma — Vídeo com Motion e IA',url:'https://video.wixstatic.com/video/ef8a3a_9e9fb4d9808640c1bcc67c1948679ee9/720p/mp4/file.mp4',poster:'https://static.wixstatic.com/media/ef8a3a_9e9fb4d9808640c1bcc67c1948679ee9f000.jpg/v1/fill/w_720,h_1280,al_c/ef8a3a_9e9fb4d9808640c1bcc67c1948679ee9f000.jpg'},
-      {type:'VIDEO',title:'Campanha Dia D 9.9 — Teaser em Motion',url:'https://video.wixstatic.com/video/ef8a3a_b7975943b5e442b8b46d4ede728f6dda/1080p/mp4/file.mp4',poster:'https://static.wixstatic.com/media/ef8a3a_b7975943b5e442b8b46d4ede728f6ddaf000.jpg/v1/fill/w_2160,h_3840,al_c/ef8a3a_b7975943b5e442b8b46d4ede728f6ddaf000.jpg'}
+      {type:'VIDEO',anchor:'video-produto-com-ia',title:'Vídeo de Produto com IA — Campanha Publicitária',url:'https://video.wixstatic.com/video/ef8a3a_47db0d21af3542abb5e1af4992b47135/720p/mp4/file.mp4',poster:'https://static.wixstatic.com/media/ef8a3a_47db0d21af3542abb5e1af4992b47135f000.jpg/v1/fill/w_720,h_1280,al_c/ef8a3a_47db0d21af3542abb5e1af4992b47135f000.jpg'},
+      {type:'VIDEO',anchor:'video-rejuvital-pdrn',title:'Rejuvital PDRN — Motion Design para Produto',url:'https://video.wixstatic.com/video/ef8a3a_566b4f83bcc94f1fb0bd90ee062a255f/1080p/mp4/file.mp4',poster:'https://static.wixstatic.com/media/ef8a3a_566b4f83bcc94f1fb0bd90ee062a255ff000.jpg/v1/fill/w_1080,h_1920,al_c/ef8a3a_566b4f83bcc94f1fb0bd90ee062a255ff000.jpg'},
+      {type:'VIDEO',anchor:'video-sculpt-galderma',title:'Sculpt Galderma — Vídeo com Motion e IA',url:'https://video.wixstatic.com/video/ef8a3a_9e9fb4d9808640c1bcc67c1948679ee9/720p/mp4/file.mp4',poster:'https://static.wixstatic.com/media/ef8a3a_9e9fb4d9808640c1bcc67c1948679ee9f000.jpg/v1/fill/w_720,h_1280,al_c/ef8a3a_9e9fb4d9808640c1bcc67c1948679ee9f000.jpg'},
+      {type:'VIDEO',anchor:'video-dia-d-99',title:'Campanha Dia D 9.9 — Teaser em Motion',url:'https://video.wixstatic.com/video/ef8a3a_b7975943b5e442b8b46d4ede728f6dda/1080p/mp4/file.mp4',poster:'https://static.wixstatic.com/media/ef8a3a_b7975943b5e442b8b46d4ede728f6ddaf000.jpg/v1/fill/w_2160,h_3840,al_c/ef8a3a_b7975943b5e442b8b46d4ede728f6ddaf000.jpg'}
     ]
   },
   {
@@ -199,18 +199,18 @@ window.MENSAGEM_PROJECTS = [
   },
 
   {
-    slug:'html-editavel-templates-web', sourceSlug:'html-editavel-templates-web', title:'HTML EDITÁVEL | TEMPLATES WEB', tag:'Web / HTML Customizado',
-    description:'Venda de sites HTML customizados a partir de templates de referência. Escolha Cyber Ronin, Experiência Automotiva ou LTX e personalize identidade visual, textos, imagens, vídeos, motion, interações e estrutura responsiva para sua marca.',
+    slug:'html-editavel-templates-web', sourceSlug:'html-editavel-templates-web', title:'SITES | EXPERIÊNCIAS WEB', tag:'Web / Desenvolvimento',
+    description:'Sites e landing pages desenvolvidos pela Mensagem Studio. Cyber Ronin, Experiência Automotiva e LTX são demonstrações de linguagem visual e interatividade para orientar o briefing.',
     details:[
-      {label:'Serviço',text:'Site HTML Customizado · Landing Page · Experiência Web'},
-      {label:'Personalização',text:'Layout · Cores · Tipografia · Conteúdo · Motion · Interações'},
-      {label:'Entrega',text:'HTML/CSS/JS · Código editável · Desktop · Tablet · Mobile'}
+      {label:'Serviço',text:'Sites · Landing Pages · Experiências Web'},
+      {label:'Desenvolvimento',text:'Layout · Cores · Tipografia · Conteúdo · Motion · Interações'},
+      {label:'Entrega',text:'Projeto responsivo · Desktop · Tablet · Mobile'}
     ],
     cover:'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260831_115955_2a9adb39-5e9b-4ced-96e2-6900eabe3de9.png&w=1920&q=85', coverVideo:'',
     media:[
-      {type:'EMBED',title:'Template 01 — Cyber Ronin',description:'Referência para site HTML customizado com visual cinematográfico, motion, microinterações e adaptação completa de marca e conteúdo.',url:'../cyber-ronin/demo.html'},
-      {type:'EMBED',title:'Template 02 — Experiência Automotiva',description:'Referência para páginas de produto, catálogos e lançamentos com hotspots, variações e exploração interativa customizável.',url:'./demo/index.html'},
-      {type:'EMBED',title:'Template 03 — LTX: O modelo de mundo',description:'Referência para experiências audiovisuais, campanhas e apresentações com interface glass, cenas em tela cheia e narrativa interativa.',url:'https://raw.githack.com/GanaLD/LTXhtml/main/index.html'}
+      {type:'EMBED',title:'Demonstração 01 — Cyber Ronin',description:'Referência de linguagem cinematográfica, motion e microinterações para projetos desenvolvidos pelo estúdio.',url:'../cyber-ronin/demo.html'},
+      {type:'EMBED',title:'Demonstração 02 — Experiência Automotiva',description:'Referência para páginas de produto, catálogos e lançamentos com hotspots, variações e exploração interativa.',url:'./demo/index.html'},
+      {type:'EMBED',title:'Demonstração 03 — LTX: O modelo de mundo',description:'Referência para experiências audiovisuais, campanhas e apresentações com interface glass, cenas em tela cheia e narrativa interativa.',url:'https://raw.githack.com/GanaLD/LTXhtml/main/index.html'}
     ]
   },
 
@@ -271,7 +271,7 @@ window.MENSAGEM_PROJECTS = [
     {
       "type": "VIDEO_EMBED",
       "title": "Vídeo completo — ROCK SHOW",
-      "aspect": "portrait",
+      "aspect": "9/16",
       "url": "https://www-ccv.adobe.io/v1/player/ccv/QmEiithdKBR/embed?api_key=behance1&bgcolor=%23191919"
     },
     {
@@ -400,7 +400,7 @@ window.MENSAGEM_PROJECTS = [
     {
       "type": "VIDEO_EMBED",
       "title": "Vídeo de logo reveal — MAED JOIAS",
-      "aspect": "portrait",
+      "aspect": "9/16",
       "url": "https://www-ccv.adobe.io/v1/player/ccv/LiF8zuv5HPR/embed?api_key=behance1&bgcolor=%23191919"
     }
   ]
@@ -427,7 +427,7 @@ window.MENSAGEM_PROJECTS = [
     {
       "type": "VIDEO_EMBED",
       "title": "Vídeo 1 — Barbeador Aureos",
-      "aspect": "portrait",
+      "aspect": "16/9",
       "url": "https://www-ccv.adobe.io/v1/player/ccv/JvLP9hInAbF/embed?api_key=behance1&bgcolor=%23191919"
     },
     {
@@ -495,13 +495,13 @@ window.MENSAGEM_PROJECTS = [
     {
       "type": "VIDEO_EMBED",
       "title": "Vídeo 2 — Barbeador Aureos",
-      "aspect": "portrait",
+      "aspect": "4/5",
       "url": "https://www-ccv.adobe.io/v1/player/ccv/TP3f475UMEy/embed?api_key=behance1&bgcolor=%23191919"
     },
     {
       "type": "VIDEO_EMBED",
       "title": "Vídeo 3 — Barbeador Aureos",
-      "aspect": "portrait",
+      "aspect": "4/5",
       "url": "https://www-ccv.adobe.io/v1/player/ccv/JntLbFWsUct/embed?api_key=behance1&bgcolor=%23191919"
     }
   ]
@@ -521,14 +521,14 @@ window.MENSAGEM_CASE_STUDIES = {
     "serviceHref": "../../servicos/"
   },
   "html-editavel-templates-web": {
-    "intro": "Sites HTML customizados vendidos a partir de templates de referência que aceleram a definição visual sem limitar a personalização final.",
-    "context": "O cliente pode partir de Cyber Ronin, Experiência Automotiva ou LTX como referência de linguagem, interação e estrutura para construir uma presença web própria.",
-    "objective": "Transformar uma referência visual em um site HTML personalizado para marca, produto, campanha, portfólio ou landing page.",
-    "solution": "A estrutura escolhida é adaptada com identidade visual, tipografia, cores, conteúdo, mídia, seções, CTAs, motion e interações de acordo com o objetivo comercial.",
-    "process": "Escolha da referência, briefing, customização visual e de conteúdo, desenvolvimento front-end, responsividade, testes e preparação da entrega ou publicação.",
+    "intro": "Demonstrações de sites e experiências web que orientam a direção visual de projetos desenvolvidos pelo estúdio.",
+    "context": "Cyber Ronin, Experiência Automotiva e LTX apresentam referências de linguagem, interação e estrutura para o briefing.",
+    "objective": "Desenvolver sites e landing pages alinhados à marca, ao conteúdo e ao objetivo de cada projeto.",
+    "solution": "O estúdio desenvolve identidade visual aplicada, conteúdo, mídia, seções, chamadas para ação, motion e interações conforme o escopo aprovado.",
+    "process": "Briefing, direção visual, desenvolvimento pelo estúdio, responsividade, testes e preparação da entrega conforme o escopo aprovado.",
     "tools": "HTML, CSS, JavaScript e tecnologias front-end selecionadas conforme a referência e a necessidade do projeto.",
-    "result": "Um site HTML customizado e responsivo, com código editável e experiência visual alinhada à marca do cliente.",
-    "serviceLabel": "Sites HTML Customizados e Experiências Web",
+    "result": "Um projeto web responsivo, desenvolvido pelo estúdio conforme a proposta aprovada.",
+    "serviceLabel": "Sites, Landing Pages e Experiências Web",
     "serviceHref": "../../servicos/sites-html/"
   },
   "produto-3d-egeo": {

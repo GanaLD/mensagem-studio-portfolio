@@ -413,7 +413,7 @@
   let remaining=60000, visibleSince=performance.now(), popupTimer=0;
   function showContact(){
     if(popupAlreadyShown()||popupClosed) return;
-    if(document.querySelector('.drawer.open,.lightbox.open,.ms-menu-overlay.open')){remaining=9000;schedulePopup();return;}
+    if(window.MSCasaProcesso?.metrics?.().active||document.querySelector('.drawer.open,.lightbox.open,.ms-menu-overlay.open')){remaining=9000;schedulePopup();return;}
     popup.classList.add('open');popup.setAttribute('aria-hidden','false');
     markPopupShown();
   }
@@ -748,6 +748,7 @@
         link_text:textLabel(el),
         link_url:url.href
       });
+
     }
 
     if(url.hash==='#briefing'){
@@ -801,3 +802,5 @@
 
   document.documentElement.dataset.msGlobalUi=VERSION;
 })();
+// Load the Google Ads WhatsApp conversion handler on this entry page.
+(()=>{if(document.querySelector('script[src*="ms-google-ads-conversion.js"]'))return;const s=document.createElement('script');s.src='/assets/ms-google-ads-conversion.js?v=20261128-sitewide';s.async=true;document.head.appendChild(s)})();

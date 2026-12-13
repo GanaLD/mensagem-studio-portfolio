@@ -18,3 +18,6 @@ window.MS_ANALYTICS_CONFIG = Object.freeze({
   script.dataset.msClarityBootstrap = '1';
   document.head.appendChild(script);
 })();
+
+// Load the Google Ads WhatsApp conversion handler on this entry page.
+(()=>{if(document.querySelector('script[src*="ms-google-ads-conversion.js"]'))return;const s=document.createElement('script');s.src='/assets/ms-google-ads-conversion.js?v=20261128-sitewide';s.async=true;document.head.appendChild(s)})();

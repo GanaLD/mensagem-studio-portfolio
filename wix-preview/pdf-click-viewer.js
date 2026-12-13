@@ -22,11 +22,11 @@ style.textContent=`
 .pdf-click-zone:hover:before,.pdf-click-zone:focus-visible:before{opacity:1}
 .pdf-arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:1px solid rgba(255,255,255,.24);background:rgba(5,6,5,.72);backdrop-filter:blur(10px);display:grid;place-items:center;font-size:24px;line-height:1;color:#f4f5ef;opacity:.74;transition:opacity .18s ease,transform .18s ease,border-color .18s ease}
 .pdf-click-zone.prev .pdf-arrow{left:18px}.pdf-click-zone.next .pdf-arrow{right:18px}
-.pdf-click-zone:hover .pdf-arrow,.pdf-click-zone:focus-visible .pdf-arrow{opacity:1;border-color:#c9ff36}
+.pdf-click-zone:hover .pdf-arrow,.pdf-click-zone:focus-visible .pdf-arrow{opacity:1;border-color:#ffda27}
 .pdf-click-zone.prev:hover .pdf-arrow{transform:translate(-3px,-50%)}.pdf-click-zone.next:hover .pdf-arrow{transform:translate(3px,-50%)}
 .pdf-click-zone[disabled]{cursor:default}.pdf-click-zone[disabled] .pdf-arrow{opacity:.18;border-color:rgba(255,255,255,.12)}
 .pdf-page-indicator{position:absolute;z-index:7;left:50%;bottom:16px;transform:translateX(-50%);padding:9px 12px;border:1px solid rgba(255,255,255,.16);background:rgba(5,6,5,.78);backdrop-filter:blur(10px);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#d6d9cf;pointer-events:none}
-.pdf-load-state{position:absolute;z-index:3;inset:0;display:grid;place-items:center;text-align:center;padding:30px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#c9ff36;pointer-events:none}
+.pdf-load-state{position:absolute;z-index:3;inset:0;display:grid;place-items:center;text-align:center;padding:30px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#ffda27;pointer-events:none}
 #pdf .stage-note{z-index:8}
 @media(max-width:760px){.pdf-click-viewer{height:60vh;min-height:60vh}#pdf .stage-main.pdf-drive-mode #pdfFrame{height:60vh;min-height:60vh}.pdf-arrow{width:42px;height:42px;font-size:21px}.pdf-click-zone.prev .pdf-arrow{left:8px}.pdf-click-zone.next .pdf-arrow{right:8px}.pdf-page-indicator{bottom:10px}.pdf-click-viewer canvas{max-width:calc(100% - 20px);max-height:calc(100% - 20px)}}
 `;

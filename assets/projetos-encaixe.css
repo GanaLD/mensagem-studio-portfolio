@@ -1,0 +1,33 @@
+/* Preview only: a softer portfolio, with scroll-driven cards whose grid never reflows. */
+main #grid { position:relative; }
+main #grid > .card {
+  --ms-card-radius:24px;
+  border-radius:var(--ms-card-radius);
+  transition:border-color .3s ease,transform .3s ease;
+  overflow:hidden;
+}
+main #grid > .card :is(.card-project-link,.media) {
+  border-radius:var(--ms-card-radius) var(--ms-card-radius) 0 0;
+}
+main #grid > .card:focus-within {
+  outline:2px solid var(--lime,#ffda27);
+  outline-offset:3px;
+}
+#iphone3d .iphone-showcase-frame { border-radius:clamp(18px,2.1vw,30px); }
+#processo-criativo .stage { border-radius:clamp(18px,2.1vw,30px); overflow:hidden; }
+@media(max-width:650px){
+  main #grid > .card { --ms-card-radius:18px; }
+  .projects-filter-shell { border-radius:20px!important; }
+}
+@media(prefers-reduced-motion:no-preference){
+  #grid[data-ms-card-flow] > .card {
+    translate:0 var(--ms-card-y,0px);
+    scale:var(--ms-card-scale,1);
+    transform-origin:center 30%;
+  }
+  #grid[data-ms-card-flow] > .card:focus-within {
+    translate:none;
+    scale:1;
+    z-index:8;
+  }
+}
