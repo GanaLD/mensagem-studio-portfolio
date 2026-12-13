@@ -7,6 +7,13 @@
   // Touch devices keep their static covers. No forced autoplay or heavy media loading.
   if (!finePointer) return;
 
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let cancelActive;
+  const cancel = () => cancelActive?.();
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); });
+  document.addEventListener('projectfilterchange', cancel);
+  window.addEventListener('pagehide', cancel);
+  reduced.addEventListener?.('change', cancel);
   cards.forEach(card => {
     const mediaBox = card.querySelector('.media');
     const cover = mediaBox?.querySelector(':scope > img');
@@ -95,7 +102,16 @@
       return video;
     }
 
+    let pending;
+    function schedule() {
+      if (active || pending || reduced.matches || navigator.connection?.saveData || document.hidden) return;
+      cancel();
+      cancelActive = stop;
+      pending = setTimeout(start, 135);
+    }
     function start() {
+      pending = null;
+      if (card.hidden || !card.isConnected) return stop();
       active = true;
       card.classList.add('hover-preview-active');
 
@@ -112,6 +128,9 @@
     }
 
     function stop() {
+      clearTimeout(pending);
+      pending = null;
+      if (cancelActive === stop) cancelActive = null;
       active = false;
       card.classList.remove('hover-preview-active');
       mediaBox.classList.remove('is-previewing');
@@ -123,7 +142,8 @@
       }
     }
 
-    card.addEventListener('mouseenter', start);
+    card.addEventListener('mouseenter', schedule);
+    card.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) schedule(); });
     card.addEventListener('mouseleave', stop);
     card.addEventListener('blur', stop, true);
   });
