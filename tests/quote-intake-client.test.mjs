@@ -7,7 +7,7 @@ import { TextEncoder } from "node:util";
 
 const source = fs.readFileSync(new URL("../assets/quote-intake.js", import.meta.url), "utf8");
 
-function createHarness({ email = "cliente.teste@example.test", marketing = false, response, deferFetch = false, hasService = true, popupBlocked = false } = {}) {
+function createHarness({ email = "cliente.teste@example.test", marketing = false, consent = false, attribution, response, deferFetch = false, hasService = true, popupBlocked = false } = {}) {
   const values = {
     clientName: "Cliente Fictício",
     clientEmail: email,
@@ -15,6 +15,7 @@ function createHarness({ email = "cliente.teste@example.test", marketing = false
     deadline: "Sem prazo",
     details: "Briefing fictício para validar o fluxo.",
     marketingEmailOptIn: { checked: marketing, disabled: false },
+    msAttributionConsent: { checked: consent, disabled: false },
     msWebsite: "",
   };
   const controls = {};
@@ -67,8 +68,9 @@ function createHarness({ email = "cliente.teste@example.test", marketing = false
   const popups = [];
   const window = {
     sessionStorage: { getItem(key) { return session.get(key) ?? null; }, setItem(key, value) { session.set(key, value); } },
+    MSQuoteAttribution: attribution,
     MSAnalytics: { event(name, data) { events.push({ name, data }); } },
-    MSGoogleAds: { trackWhatsApp() { events.push({ name: "ads" }); } },
+    MSGoogleAds: { trackSavedQuote() { events.push({ name: "ads" }); } },
     location: { assign(url) { order.push("navigate"); opened.push(url); } },
     open(url) {
       assert.equal(url, "");
@@ -151,7 +153,7 @@ test("successful request stores the protocol and analytics contain no e-mail or 
   assert.match(h.status.textContent, /MS-0123456789ABCDEF0123456789ABCDEF/);
   assert.match(h.status.textContent, /confirme no e-mail separado/i);
   assert.equal(h.posted[0].marketing_opt_in, true);
-  assert.deepEqual(h.events.map((e) => e.name), ["quote_submit", "whatsapp_click", "ads"]);
+  assert.deepEqual(h.events.map((e) => e.name), ["quote_submit", "ads", "whatsapp_click"]);
   assert.deepEqual(h.order, ["reserve", "fetch", "navigate"]);
   assert.equal(h.popups[0].opener, null);
   const url = new URL(h.opened[0]);
@@ -173,6 +175,7 @@ test("empty e-mail remains optional and an empty service cart remains submittabl
   await h.send.onclick();
   assert.equal(h.posted.length, 1);
   assert.equal(h.posted[0].email, "");
+  assert.deepEqual(h.events.map(e => e.name), ["whatsapp_click"]);
   assert.equal(h.status.dataset.state, "success");
 });
 
@@ -197,10 +200,10 @@ test("blocked pop-up keeps the saved request and gives an explicit WhatsApp acti
   assert.equal(h.status.dataset.state, "success");
   assert.equal(h.whatsapp.hidden, false);
   assert.equal(h.opened.length, 0);
-  assert.deepEqual(h.events.map((e) => e.name), ["quote_submit"]);
+  assert.deepEqual(h.events.map((e) => e.name), ["quote_submit", "ads"]);
   h.whatsapp.onclick();
   assert.match(new URL(h.opened[0]).searchParams.get("text"), /MS-0123456789ABCDEF0123456789ABCDEF/);
-  assert.deepEqual(h.events.map((e) => e.name), ["quote_submit", "whatsapp_click", "ads"]);
+  assert.deepEqual(h.events.map((e) => e.name), ["quote_submit", "ads", "whatsapp_click"]);
   assert.equal(h.fetchCount(), 1);
 });
 
@@ -219,4 +222,34 @@ test("retrying notifications reuses the stored quote and does not open WhatsApp 
   assert.equal(h.posted[0].request_id, h.posted[1].request_id);
   assert.equal(h.events.filter((e) => e.name === "quote_submit").length, 1);
   assert.equal(h.events.filter((e) => e.name === "ads").length, 1);
+});
+
+test("no quote events for invalid or unsaved server responses", async () => {
+  for (const result of [{ saved: true, protocol: "invalid" }, { saved: false, protocol: "MS-" + "A".repeat(32) }]) {
+    const h = createHarness({ response: () => Response.json(result) });
+    await h.send.onclick();
+    assert.equal(h.events.length, 0);
+    h.whatsapp.onclick();
+    assert.deepEqual(h.events.map(e => e.name), ["whatsapp_click"]);
+  }
+});
+
+test("attribution requires explicit consent and a value, independent of marketing", async () => {
+  let calls = 0;
+  const attribution = () => { calls++; return { gclid: "test-only" }; };
+  const no = createHarness({ marketing: true, attribution });
+  await no.send.onclick();
+  assert.equal(calls, 0);
+  assert.equal("attribution" in no.posted[0], false);
+  const yes = createHarness({ consent: true, attribution });
+  await yes.send.onclick();
+  assert.equal(calls, 1);
+  assert.deepEqual(yes.posted[0].attribution, { gclid: "test-only" });
+  assert.doesNotMatch(JSON.stringify(yes.events), /test-only/);
+  for (const value of [undefined, () => null, () => { throw new Error("unavailable"); }]) {
+    const missing = createHarness({ consent: true, attribution: value });
+    await missing.send.onclick();
+    assert.equal("attribution" in missing.posted[0], false);
+    assert.equal(missing.status.dataset.state, "success");
+  }
 });

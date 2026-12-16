@@ -20,7 +20,12 @@
 
   function makePayload() {
     const email = getValue("clientEmail").toLowerCase();
+    let attribution;
+    if (document.getElementById("msAttributionConsent")?.checked) {
+      try { attribution = window.MSQuoteAttribution?.(); } catch { /* Attribution is optional. */ }
+    }
     return {
+      ...(attribution ? { attribution } : {}),
       name: getValue("clientName"),
       email,
       brand: getValue("brandName"),
@@ -35,6 +40,8 @@
   async function fingerprint(payload) {
     const clean = { ...payload };
     delete clean.website;
+    // Changes to optional tracking must not turn a retry into another order.
+    delete clean.attribution;
     const bytes = new TextEncoder().encode(JSON.stringify(clean));
     const digest = await crypto.subtle.digest("SHA-256", bytes);
     return Array.from(new Uint8Array(digest), (item) => item.toString(16).padStart(2, "0")).join("");
@@ -102,9 +109,6 @@
     try {
       if (popup && !popup.closed) popup.location.replace(url);
       else window.location.assign(url);
-      if (protocol) {
-        try { window.MSGoogleAds?.trackWhatsApp(protocol); } catch { /* Contact still works without Ads. */ }
-      }
       return true;
     } catch {
       closeWhatsApp(popup);
@@ -176,23 +180,31 @@
         const retryable = [notices.studio, notices.customer].some((state) => state === "pending");
         retryButton.hidden = !retryable;
       }
-      for (const id of ["clientName", "clientEmail", "brandName", "deadline", "details", "marketingEmailOptIn"]) {
+      for (const id of ["clientName", "clientEmail", "brandName", "deadline", "details", "marketingEmailOptIn", "msAttributionConsent"]) {
         const control = document.getElementById(id);
         if (control) control.disabled = true;
       }
       sendButton.hidden = true;
       sendButton.setAttribute("aria-hidden", "true");
-      if (startWhatsApp) {
+      if (startWhatsApp && (payload.services.length || payload.details || payload.email)) {
+        // The request was persisted. Opening WhatsApp is a separate action.
+        const marker = "ms.ga4.quote." + requestId;
         try {
-          window.MSAnalytics?.event("quote_submit", {
-            ...window.MSQuoteCampaign,
-            service_count: payload.services.reduce((sum, item) => sum + item.quantity, 0),
-            currency: "BRL",
-            has_briefing: Boolean(payload.name || payload.brand || payload.deadline || payload.details),
-          });
+          let recorded = false;
+          try { recorded = storage()?.getItem(marker) === "1"; } catch {}
+          if (!recorded && window.MSAnalytics?.event) {
+            window.MSAnalytics?.event("quote_submit", {
+              ...window.MSQuoteCampaign,
+              service_count: payload.services.reduce((sum, item) => sum + item.quantity, 0),
+              currency: "BRL",
+              has_briefing: Boolean(payload.name || payload.brand || payload.deadline || payload.details),
+            });
+            storage()?.setItem(marker, "1");
+          }
         } catch { /* Analytics cannot block contact. */ }
-        handedOff = openWhatsApp(payload, result.protocol, popup);
+        try { window.MSGoogleAds?.trackSavedQuote(result.protocol); } catch { /* Contact works without Ads. */ }
       }
+      if (startWhatsApp) handedOff = openWhatsApp(payload, result.protocol, popup);
     } catch {
       if (!savedQuote) whatsappButton.hidden = false;
       setFeedback(savedQuote

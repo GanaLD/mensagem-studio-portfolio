@@ -60,6 +60,7 @@ type RequestData = {
   details: string;
   services: Array<{ category: string; name: string; quantity: number }>;
   marketing_opt_in: boolean;
+  attribution?: Record<string, string>;
 };
 
 function responseJson(status: number, body: Record<string, unknown>, origin: string | null): Response {
@@ -99,6 +100,26 @@ function cleanText(value: unknown, maxLength: number, keepNewlines = false): str
 
 function validEmail(value: string): boolean {
   return value.length <= 254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(value);
+}
+
+// Optional provenance only. This never qualifies a lead or proves a sale.
+function validatedAttribution(raw: unknown): Record<string, string> | undefined {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return;
+  const input = raw as Record<string, unknown>;
+  if (input.consent !== "quote-origin-v1") return;
+  const output: Record<string, string> = {};
+  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
+    const value = input[key];
+    if (typeof value === "string" && /^[\p{L}\p{N} _.-]{1,100}$/u.test(value)) output[key] = value;
+  }
+  for (const key of ["gclid", "gbraid", "wbraid"]) {
+    const value = input[key];
+    if (typeof value === "string" && /^[A-Za-z0-9_-]{8,256}$/.test(value)) {
+      output[key] = value;
+      break;
+    }
+  }
+  if (Object.keys(output).length) return { consent: "quote-origin-v1", ...output };
 }
 
 function uuid(value: unknown): value is string {
@@ -397,6 +418,8 @@ Deno.serve(async (request: Request) => {
       name, brand, deadline, details, services,
       marketing_opt_in: marketingRequested,
     };
+    const attribution = validatedAttribution(input.attribution);
+    if (attribution) data.attribution = attribution;
     const remote = request.headers.get("cf-connecting-ip")
       || request.headers.get("x-real-ip")
       || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
@@ -405,11 +428,22 @@ Deno.serve(async (request: Request) => {
     const key = secretKey();
     if (!key) return responseJson(503, { error: "quote_service_unavailable" }, origin);
     const rateKey = await sha256(key + "|" + remote + "|" + userAgent);
-    const protocolValue = await rpc("ms_quote_record", {
+    const recordQuote = () => rpc("ms_quote_record", {
       p_request_id: input.request_id,
       p_email: rawEmail || null,
       p_data: data,
       p_rate_key: rateKey,
+    });
+    // A retry can arrive after a URL or consent change. Keep the first
+    // attribution without weakening the DB's email and full payload check.
+    const protocolValue = await recordQuote().catch(async (error: unknown) => {
+      if (!(error instanceof Error) || error.message !== "request_mismatch") throw error;
+      const prior = await rpc("ms_quote_get_request", { p_request_id: input.request_id });
+      if (!Array.isArray(prior) || !prior[0]?.request_data) throw error;
+      const initial = prior[0].request_data.attribution;
+      if (initial) data.attribution = initial;
+      else delete data.attribution;
+      return recordQuote();
     });
     const protocol = typeof protocolValue === "string" ? protocolValue : "";
     if (!/^MS-[A-F0-9]{32}$/.test(protocol)) throw new Error("database_unavailable");

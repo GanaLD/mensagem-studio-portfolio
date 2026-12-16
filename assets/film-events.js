@@ -32,6 +32,5 @@
   }
   document.querySelector('a.download')?.addEventListener('click', () =>
     track('installer_download_click', { product: 'Motion Transitions', version: '0.9.0' }));
-  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link =>
-    link.addEventListener('click', () => track('whatsapp_click', { source: 'comerciais_ia' })));
+  // Direct WhatsApp links are handled once by analytics-config.js.
 })();

@@ -19,8 +19,8 @@ window.MS_ANALYTICS_CONFIG = Object.freeze({
   document.head.appendChild(script);
 })();
 
-// Load the Google Ads WhatsApp conversion handler on this entry page.
-(()=>{if (!/^(www\.)?mensagemstudio\.shop$/i.test(location.hostname) || /^\/wix-preview(?:\/|$)/i.test(location.pathname)) return;if(document.querySelector('script[src*="ms-google-ads-conversion.js"]'))return;const s=document.createElement('script');s.src='/assets/ms-google-ads-conversion.js?v=20261213-protocolo';s.async=true;document.head.appendChild(s)})();
+// Load the Google Ads saved quote conversion handler on this entry page.
+(()=>{if (!/^(www\.)?mensagemstudio\.shop$/i.test(location.hostname) || /^\/wix-preview(?:\/|$)/i.test(location.pathname)) return;if(document.querySelector('script[src*="ms-google-ads-conversion.js"]'))return;const s=document.createElement('script');s.src='/assets/ms-google-ads-conversion.js?v=20261215-medicao';s.async=true;document.head.appendChild(s)})();
 
 // Keep campaign context across internal links, without changing the private quote API.
 (() => {
@@ -43,4 +43,35 @@ window.MS_ANALYTICS_CONFIG = Object.freeze({
     const saved = JSON.parse(sessionStorage.getItem(key) || '{}');
     window.MSQuoteCampaign = Object.fromEntries(keys.filter(k => typeof saved[k] === 'string').map(k => [k,saved[k]]));
   } catch { window.MSQuoteCampaign = fields; }
+})();
+
+// One delegated listener covers dynamic links, standalone campaigns and project pages.
+// Never send the recipient, prefilled message, link text, query string or protocol.
+(() => {
+  const cfg = window.MS_ANALYTICS_CONFIG;
+  if (!cfg.enabled || !/^(www\.)?mensagemstudio\.shop$/i.test(location.hostname)) return;
+  if (window.__MS_WHATSAPP_LISTENER__ || !document.addEventListener) return;
+  const sources = {
+    '/': 'home', '/video-ia/': 'video_ia', '/landing-pages/': 'landing_pages',
+    '/video-ia/comerciais-com-ia/': 'comerciais_ia', '/servicos/': 'services',
+    '/motion-transitions/': 'motion_transitions',
+  };
+  const source = sources[location.pathname] ||
+    (location.pathname.startsWith('/portfolio/') ? 'portfolio' :
+      location.pathname.startsWith('/servicos/') ? 'service_detail' : 'site');
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link) return;
+    let url;
+    try { url = new URL(link.href, location.href); } catch { return; }
+    if (!/(^|\.)(wa\.me|whatsapp\.com)$/i.test(url.hostname)) return;
+    const placement = link.dataset.ctaType;
+    const cta_type = ['header','primary','quote','final','footer','quote_single','quote_campaign','quote_custom','quote_html','quote_site'].includes(placement) ? placement :
+      link.closest('footer') ? 'footer' : link.closest('header,nav') ? 'header' :
+      link.id === 'msHomeWhatsapp' ? 'floating' : 'link';
+    const params = { source, cta_type, send_to: cfg.ga4MeasurementId, transport_type: 'beacon' };
+    if (window.MSAnalytics?.event) window.MSAnalytics.event('whatsapp_click', params);
+    else window.gtag?.('event', 'whatsapp_click', params);
+  }, true);
+  window.__MS_WHATSAPP_LISTENER__ = true;
 })();
