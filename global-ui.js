@@ -713,7 +713,7 @@
 
   if(!document.querySelector('script[data-ms-analytics-config]')){
     const configScript=document.createElement('script');
-    configScript.src=ROOT+'analytics-config.js?v=20260913-1';
+    configScript.src=ROOT+'analytics-config.js?v=20261215-medicao';
     configScript.async=true;
     configScript.dataset.msAnalyticsConfig='1';
     configScript.addEventListener('load',initConfiguredGa4,{once:true});
@@ -747,12 +747,13 @@
     let url;
     try{url=new URL(raw,location.href)}catch(_){return}
 
-    if(/(^|\.)wa\.me$|whatsapp\.com$/i.test(url.hostname)){
-      window.MSAnalytics.event('whatsapp_click',{
-        link_text:textLabel(el),
-        link_url:url.href
-      });
-
+    if(/(^|\.)(wa\.me|whatsapp\.com)$/i.test(url.hostname)){
+      // A visitor may click before the asynchronous config has loaded.
+      if(!window.__MS_WHATSAPP_LISTENER__ && /^(www\.)?mensagemstudio\.shop$/i.test(location.hostname)
+        && !/^\/wix-preview(?:\/|$)/i.test(location.pathname)){
+        window.MSAnalytics.event('whatsapp_click',{source:'site',cta_type:'link',transport_type:'beacon'});
+      }
+      return;
     }
 
     if(url.hash==='#briefing'){
@@ -806,5 +807,5 @@
 
   document.documentElement.dataset.msGlobalUi=VERSION;
 })();
-// Load the Google Ads WhatsApp conversion handler on this entry page.
-(()=>{if (!/^(www\.)?mensagemstudio\.shop$/i.test(location.hostname) || /^\/wix-preview(?:\/|$)/i.test(location.pathname)) return;if(document.querySelector('script[src*="ms-google-ads-conversion.js"]'))return;const s=document.createElement('script');s.src='/assets/ms-google-ads-conversion.js?v=20261213-protocolo';s.async=true;document.head.appendChild(s)})();
+// Load the Google Ads saved quote conversion handler on this entry page.
+(()=>{if (!/^(www\.)?mensagemstudio\.shop$/i.test(location.hostname) || /^\/wix-preview(?:\/|$)/i.test(location.pathname)) return;if(document.querySelector('script[src*="ms-google-ads-conversion.js"]'))return;const s=document.createElement('script');s.src='/assets/ms-google-ads-conversion.js?v=20261215-medicao';s.async=true;document.head.appendChild(s)})();
