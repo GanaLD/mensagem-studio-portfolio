@@ -34,7 +34,7 @@ jobs:
           from pathlib import Path
           import re
 
-          PROD_VERSION = "20260923-r43-mobile-parity"
+          PROD_VERSION = "20261215-medicao"
           PREVIEW_VERSION = "20260923-r43-mobile-parity"
           changed = []
 
@@ -66,7 +66,7 @@ jobs:
         run: |
           set -euo pipefail
           grep -q 'react-bits-rubber-topnav' global-ui.js
-          grep -q "20260923-r43-mobile-parity" global-ui.js
+          grep -q "20261215-medicao" global-ui.js
           grep -q 'react-bits-rubber-topnav' wix-preview/global-ui.js
           grep -q "20260923-r43-mobile-parity" wix-preview/global-ui.js
 

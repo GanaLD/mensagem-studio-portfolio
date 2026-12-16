@@ -9,7 +9,7 @@
   const ABOUT_URL = ROOT + 'sobre/';
   const QUOTE_URL = SERVICES_URL + '#orcamento';
   const WHATSAPP_URL = 'https://wa.me/5541999999937?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Mensagem%20Studio%20e%20quero%20falar%20sobre%20um%20projeto.';
-  const VERSION = '20260923-r43-mobile-parity';
+  const VERSION = '20261215-medicao';
 
 
   // MS_SITE_TYPOGRAPHY_V1 — shared identity across every Mensagem Studio page.
