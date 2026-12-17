@@ -51,6 +51,11 @@
     const message = document.createElement('p');
     message.textContent = 'Podemos analisar cliques, rolagem e sessões de navegação para melhorar o site? A gravação só será ativada com sua permissão.';
     message.style.margin = '0 0 12px';
+    const policy = document.createElement('a');
+    policy.href = '/pol%C3%ADtica-de-privacidade/';
+    policy.style.color = '#ffda27';
+    policy.textContent = 'Política de Privacidade';
+    message.append(' Esta escolha vale para o Microsoft Clarity. ', policy);
     banner.appendChild(message);
     const actions = document.createElement('div');
     Object.assign(actions.style, { display: 'flex', gap: '8px', flexWrap: 'wrap' });
