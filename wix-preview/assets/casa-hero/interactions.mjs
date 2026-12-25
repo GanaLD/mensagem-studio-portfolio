@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {materialAgua} from './casa-melhorias.mjs?v=20261225-casa-melhorias';
 
 // Coordinates in interactions.json are already glTF / Three.js coordinates:
 // X right, Y up, Z horizontal. Walking outside these authored interactions
@@ -9,36 +10,6 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const angleLerp=(a,b,t)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*t;
 const vec=value=>value?.isVector3?value.clone():new THREE.Vector3(...(value||[0,0,0]));
 const distanceXZ=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
-
-function waterNormalTexture(){
- const size=128,data=new Uint8Array(size*size*4);
- for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-  const u=x/size*TAU,v=y/size*TAU;
-  const dx=.14*Math.cos(u*3+v*2)+.055*Math.cos(u*7-v*5);
-  const dy=.10*Math.cos(u*3+v*2)-.075*Math.cos(u*7-v*5)+.035*Math.sin(v*9);
-  const n=new THREE.Vector3(-dx,-dy,1).normalize(),i=(y*size+x)*4;
-  data[i]=Math.round((n.x*.5+.5)*255);data[i+1]=Math.round((n.y*.5+.5)*255);data[i+2]=Math.round((n.z*.5+.5)*255);data[i+3]=255;
- }
- const texture=new THREE.DataTexture(data,size,size,THREE.RGBAFormat);
- texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
- texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.needsUpdate=true;
- return texture;
-}
-
-function waterCausticTexture(){
- const size=128,data=new Uint8Array(size*size*4);
- for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-  const u=x/size*TAU,v=y/size*TAU;
-  const a=Math.abs(Math.sin(u*3+.72*Math.sin(v*2)));
-  const b=Math.abs(Math.sin(v*3+.56*Math.cos(u*2)));
-  const value=clamp(Math.pow(1-Math.min(a,b),10)*.9,0,1),i=(y*size+x)*4;
-  data[i]=164;data[i+1]=232;data[i+2]=220;data[i+3]=Math.round(value*105);
- }
- const texture=new THREE.DataTexture(data,size,size,THREE.RGBAFormat);
- texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
- texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearFilter;texture.needsUpdate=true;
- return texture;
-}
 
 function createPoolWater(scene,definition){
  if(!definition?.bounds)return null;
@@ -61,21 +32,16 @@ function createPoolWater(scene,definition){
    hidden.push({node,visible:node.visible});node.visible=false;
   }
  });
- const normal=waterNormalTexture();normal.repeat.set(width/1.35,length/1.35);
- const material=new THREE.MeshPhysicalMaterial({name:'INTERACTION_Water_Visible',color:0x379991,roughness:.14,metalness:0,transmission:.47,thickness:Math.min(1.65,depth),ior:1.333,attenuationColor:0x258f86,attenuationDistance:3.7,clearcoat:1,clearcoatRoughness:.07,normalMap:normal,normalScale:new THREE.Vector2(.40,.40),envMapIntensity:1.35,side:THREE.DoubleSide});
+ // Mesma água das outras superfícies: sem transmissão, sem segunda passada da cena.
+ const material=materialAgua(Math.min(1.65,depth),'INTERACTION_Water_Visible');
  const columns=clamp(Math.ceil(width/.22),12,40),rows=clamp(Math.ceil(length/.32),24,160);
  const geometry=new THREE.PlaneGeometry(width-border*2,length-border*2,columns,rows);geometry.rotateX(-Math.PI/2);
  const base=geometry.attributes.position.array.slice();
  const mesh=new THREE.Mesh(geometry,material);mesh.name='INTERACTION_PoolSurface';mesh.position.set((lo.x+hi.x)/2,surface+.003,(lo.z+hi.z)/2);mesh.receiveShadow=true;mesh.renderOrder=2;root.add(mesh);
- const causticTexture=waterCausticTexture();causticTexture.repeat.set(width/1.7,length/1.7);
- const causticMaterial=new THREE.MeshBasicMaterial({name:'INTERACTION_Caustics',map:causticTexture,transparent:true,opacity:.38,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
- const caustics=new THREE.Mesh(new THREE.PlaneGeometry(width-.18,length-.18).rotateX(-Math.PI/2),causticMaterial);
- caustics.name='INTERACTION_PoolCaustics';caustics.position.set(mesh.position.x,surface-depth+.027,mesh.position.z);root.add(caustics);
  const ripples=Array.from({length:6},()=>({position:new THREE.Vector3(),age:10,strength:0}));
  let rippleCursor=0;
  function ripple(position,strength=1){const r=ripples[rippleCursor++%ripples.length];r.age=0;r.strength=strength;r.position.copy(position);}
  function update(dt,time){
-  normal.offset.set(time*.008,-time*.005);causticTexture.offset.set(-time*.006,time*.003);
   for(const ripple of ripples)ripple.age+=dt;
   const p=geometry.attributes.position;
   for(let i=0;i<p.count;i++){
@@ -89,8 +55,8 @@ function createPoolWater(scene,definition){
   // mesh normal only needs an update at a bounded 12 Hz cadence.
   if(Math.floor(time*12)!==Math.floor((time-dt)*12))geometry.computeVertexNormals();
  }
- function dispose(){for(const value of hidden)value.node.visible=value.visible;root.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});normal.dispose();causticTexture.dispose();root.removeFromParent();}
- return{root,mesh,material,normal,caustics,lo,hi,surface,depth,update,ripple,dispose};
+ function dispose(){for(const value of hidden)value.node.visible=value.visible;root.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});root.removeFromParent();}
+ return{root,mesh,material,lo,hi,surface,depth,update,ripple,dispose};
 }
 
 /**
@@ -100,7 +66,7 @@ function createPoolWater(scene,definition){
  * the existing controller move the player. Blend getPose() clips after mixer.
  */
 export function createEnvironmentInteractions(options){
- const {scene,player,metadata={},resolvePosition,getViewMode=()=> 'first',getYaw=()=>0,setYaw=()=>{},getIsExploring=()=>true,onPrompt=()=>{},onStateChange=()=>{},onTransitionEnd=()=>{}}=options;
+ const {scene,player,metadata={},resolvePosition,getViewMode=()=> 'first',getYaw=()=>0,setYaw=()=>{},getIsExploring=()=>true,onPrompt=()=>{},onStateChange=()=>{},onTransitionEnd=()=>{},extras=[],aviso=()=>{},onDescoberta=()=>{}}=options;
  if(!scene||!player)throw new Error('Interações precisam da cena e do personagem.');
  const seatDefinitions=(metadata.seats||[]).filter(s=>s.enabled!==false).map(s=>{
   const node=s.dynamicNode?scene.getObjectByName(s.dynamicNode):null;
@@ -137,10 +103,11 @@ export function createEnvironmentInteractions(options){
   if(state==='swimming'){showPrompt({visible:true,text:'W/A/S/D · nadar  ·  E · sair pela escada',action:'Sair pela escada'});return;}
   const nearest=nearestInteraction();
   if(!nearest){showPrompt({});return;}
+  if(nearest.kind==='extra'){showPrompt({visible:true,text:nearest.item.texto(),action:nearest.item.acao(),id:nearest.item.id});return;}
   showPrompt({visible:true,text:nearest.kind==='pool'?'E · entrar na piscina':nearest.kind==='car'?'E · entrar no Countach':'E · sentar',action:nearest.kind==='pool'?'Entrar na piscina':nearest.kind==='car'?'Entrar no carro':'Sentar',id:nearest.item.id});
  }
  function nearestInteraction(){
-  const items=[...seatDefinitions.map(item=>({kind:'seat',item})),...(car?[{kind:'car',item:car}]:[]),...(pool&&water?[{kind:'pool',item:pool}]:[])];
+  const items=[...seatDefinitions.map(item=>({kind:'seat',item})),...(car?[{kind:'car',item:car}]:[]),...(pool&&water?[{kind:'pool',item:pool}]:[]),...extras.map(item=>({kind:'extra',item}))];
   return items.map(value=>({...value,distance:distanceXZ(player.position,value.item.approach)})).filter(value=>value.distance<=(value.item.triggerRadius??value.item.radius??1.0)&&Math.abs(player.position.y-value.item.approach.y)<.45).sort((a,b)=>a.distance-b.distance)[0]||null;
  }
  function save(){saved={position:player.position.clone(),yaw:getYaw(),playerYaw:player.rotation.y,viewMode:getViewMode()};}
@@ -259,6 +226,11 @@ export function createEnvironmentInteractions(options){
   if(sequence)return false;
   if(state==='seated')return exitSeat();if(state==='carSeated')return exitCar();if(state==='swimming')return exitPool();
   const nearest=nearestInteraction();if(!nearest)return false;
+  if(nearest.kind==='extra'){
+   // Portões, livros, obras, fogo e ducha não travam o caminhar.
+   nearest.item.ativar({aviso,jogador:player.position});event('extra',{id:nearest.item.id});onDescoberta(nearest.item.grupo==='obra'||nearest.item.grupo==='livro'?nearest.item.id:nearest.item.grupo);emitPrompt();return true;
+  }
+  if(nearest.kind!=='seat')onDescoberta(nearest.kind);
   return nearest.kind==='pool'?startPool():nearest.kind==='car'?startCar():startSeat(nearest.item);
  }
  function enterWaterFromMotion(){
@@ -266,7 +238,7 @@ export function createEnvironmentInteractions(options){
   const margin=.12;if(player.position.x<water.lo.x+margin||player.position.x>water.hi.x-margin||player.position.z<water.lo.z+margin||player.position.z>water.hi.z-margin)return false;
   active=pool;save();saved.position=safeWalkTarget(pool.approach)||pool.approach.clone();
   swimVelocity.set(0,0,0);player.position.y=water.surface;setPoseTarget({treadWater:1,kind:'pool'});pose.treadWater=1;pose.kind='pool';
-  water.ripple(player.position,1.7);setState('swimming');event('waterLanding');emitPrompt();return true;
+  water.ripple(player.position,1.7);onDescoberta('pool');setState('swimming');event('waterLanding');emitPrompt();return true;
  }
  function cancel(){
   if(disposed||state==='idle')return false;
@@ -334,7 +306,7 @@ export function createEnvironmentInteractions(options){
  function getFirstPersonOffset(){return new THREE.Vector3(Math.sin(player.rotation.y),0,Math.cos(player.rotation.y)).multiplyScalar(.78*pose.swim+(car?.eyeForward??.03)*pose.carSeat+(active?.eyeForward??-.28)*pose.lounger);}
  function getFocusHeight(normal=1.2){return normal-(normal-.82)*pose.sit-(normal-.61)*pose.carSeat-(normal-(active?.focusHeight??.67))*pose.lounger-(normal-.13)*(pose.swim+pose.treadWater);}
  function getPose(){return{...pose,approachWalk:!!(sequence?.steps[stepIndex]?.walk),seatSupport:active&&/^seat/.test(state)&&active.footSupportY!==undefined?{y:active.footSupportY,forward:active.footSupportForward,mode:active.footSupportMode}:null};}
- function getState(){return{state,id:active?.id||null,movementLocked:isMovementLocked(),transition:!!sequence,transitionProgress:sequence?clamp(stepElapsed/sequence.steps[stepIndex].duration,0,1):1,doorAmount,chairAmount:active?.dynamic?.amount||0,seatCount:seatDefinitions.length,pose:getPose(),position:player.position.toArray(),nearest:nearestInteraction()?.item.id||null,water:water?{visible:water.mesh.visible,surfaceY:water.surface,normalOffset:water.normal.offset.toArray(),bounds:[water.lo.toArray(),water.hi.toArray()]}:null,events:[...events]};}
+ function getState(){return{state,id:active?.id||null,movementLocked:isMovementLocked(),transition:!!sequence,transitionProgress:sequence?clamp(stepElapsed/sequence.steps[stepIndex].duration,0,1):1,doorAmount,chairAmount:active?.dynamic?.amount||0,seatCount:seatDefinitions.length,pose:getPose(),position:player.position.toArray(),nearest:nearestInteraction()?.item.id||null,water:water?{visible:water.mesh.visible,surfaceY:water.surface,bounds:[water.lo.toArray(),water.hi.toArray()]}:null,events:[...events]};}
  function reset({restore=true}={}){
   if(saved&&restore){const supported=safeWalkTarget(saved.position);if(supported)player.position.copy(supported);setYaw(saved.yaw);player.rotation.y=saved.playerYaw;}
   chair(0);for(const item of seatDefinitions)if(item.dynamic){item.dynamic.node.position.copy(item.dynamic.base);item.dynamic.amount=0;item.dynamic.node.updateMatrixWorld(true);}sequence=null;active=null;saved=null;pendingCancel=false;swimVelocity.set(0,0,0);setPoseTarget({});pose={...targetPose};door(0);setState('idle');showPrompt({});onTransitionEnd({position:player.position.clone(),yaw:getYaw()});

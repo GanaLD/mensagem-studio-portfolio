@@ -9,10 +9,13 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {SSAOPass} from 'three/addons/postprocessing/SSAOPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {createFootPlacement,createSeatedFootPlacement,spring} from './avatar-motion.mjs?v=20261014-http-parallel-v3';
-import {createEnvironmentInteractions} from './interactions.mjs?v=20261014-http-parallel-v3';
+import {createEnvironmentInteractions} from './interactions.mjs?v=20261225-casa-melhorias';
 import {partitionStaticScene} from './scene-chunks.mjs?v=20261014-http-parallel-v3';
 import {createHeroEmbedding} from './embedded-host.mjs?v=20261017-house-navigation-v1';
 import {createJumpController} from './jump-controller.mjs?v=20261014-http-parallel-v3';
+import {melhorarMateriais,carregarLuz,ajustarSol,uniforms as casaUniforms} from "./casa-melhorias.mjs?v=20261225-casa-melhorias";
+import {criarDecor} from "./casa-decor.mjs?v=20261225-casa-melhorias";
+import {criarVisita} from './casa-visita.mjs?v=20261225-casa-melhorias';
 import {loadHouseAsset,versionedAssetURL} from './asset-loader.mjs?v=20261202-casa-warmup';
 import {buildOctreeCooperatively,createYieldBudget,yieldMainThread} from './async-octree.mjs?v=20261014-http-parallel-v3';
 
@@ -40,7 +43,10 @@ async function prepareDraws(root,name){
  const all=[],selected=new Set();scene.traverse(object=>{if(object.isMesh)all.push([object,object.layers.mask]);});
  root.traverse(object=>{if(object.isMesh)selected.add(object);});
  const meshes=all.filter(([object,mask])=>selected.has(object)&&object.visible&&(mask&camera.layers.mask));
- const target=new THREE.WebGLRenderTarget(16,16,{depthBuffer:true,stencilBuffer:false});
+ const target=new THREE.WebGLRenderTarget(16,16,{depthBuffer:true,stencilBuffer:false,colorSpace:THREE.SRGBColorSpace});
+ // Usa os mesmos programas do desenho direto na tela (tom e cor), em vez de compilar
+ // uma segunda versão de cada material antes da primeira imagem.
+ target.isXRRenderTarget=true;
  const priorTarget=renderer.getRenderTarget();
  const shadow=renderer.shadowMap, priorShadowAuto=shadow.autoUpdate, priorShadowNeeds=shadow.needsUpdate;
  let maximumDrawMs=0;preparingGraphics=true;startLoadStage(name);
@@ -73,14 +79,14 @@ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 document.body.prepend(renderer.domElement);
 const scene=new THREE.Scene(); scene.background=new THREE.Color('#c7b79b'); scene.fog=new THREE.FogExp2('#c7b79b',.0008);
 const pmrem=new THREE.PMREMGenerator(renderer);
-scene.add(new THREE.HemisphereLight(0xe5efff,0xb39a78,.78));
+const hemisferio=new THREE.HemisphereLight(0xf1efe9,0xb39a78,.78);scene.add(hemisferio);
 const sun=new THREE.DirectionalLight(0xffca87,2.5); sun.position.set(-65,20,-48); sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,far:160}); sun.shadow.normalBias=.035;sun.shadow.bias=-.0005; scene.add(sun);
-const sky=new THREE.Mesh(new THREE.SphereGeometry(2100,24,12),new THREE.ShaderMaterial({name:'GoldenHourAtmosphere',side:THREE.BackSide,depthWrite:false,uniforms:{sunDirection:{value:sun.position.clone().normalize()},zenith:{value:new THREE.Color('#8299b6')},horizon:{value:new THREE.Color('#e9c59a')},warm:{value:new THREE.Color('#ffc47c')}},vertexShader:'varying vec3 skyWorld;void main(){vec4 p=modelMatrix*vec4(position,1.0);skyWorld=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:`
- varying vec3 skyWorld;uniform vec3 sunDirection;uniform vec3 zenith;uniform vec3 horizon;uniform vec3 warm;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,far:160}); sun.shadow.normalBias=.035;sun.shadow.bias=-.0005; scene.add(sun);ajustarSol(sun,scene);
+const sky=new THREE.Mesh(new THREE.SphereGeometry(2100,24,12),new THREE.ShaderMaterial({name:'GoldenHourAtmosphere',side:THREE.BackSide,depthWrite:false,uniforms:{noite:{value:0},sunDirection:{value:sun.position.clone().normalize()},zenith:{value:new THREE.Color('#8299b6')},horizon:{value:new THREE.Color('#e9c59a')},warm:{value:new THREE.Color('#ffc47c')}},vertexShader:'varying vec3 skyWorld;void main(){vec4 p=modelMatrix*vec4(position,1.0);skyWorld=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:`
+ varying vec3 skyWorld;uniform float noite;uniform vec3 sunDirection;uniform vec3 zenith;uniform vec3 horizon;uniform vec3 warm;
  float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}
  float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
- void main(){vec3 d=normalize(skyWorld-cameraPosition);float elevation=max(0.0,d.y);vec3 c=mix(horizon,zenith,pow(elevation,.43));float alignment=max(0.0,dot(d,sunDirection));c+=warm*pow(alignment,28.0)*.24;float disk=smoothstep(.99990,.99996,alignment);c+=vec3(5.5,3.6,1.7)*disk;vec2 q=d.xz/max(.12,d.y+.12);float n=noise(q*2.4)*.55+noise(q*5.1)*.28+noise(q*10.8)*.17;float clouds=smoothstep(.61,.80,n)*smoothstep(.02,.14,d.y)*(1.0-smoothstep(.55,.9,d.y));c=mix(c,mix(vec3(.92,.88,.80),warm,alignment*.45),clouds*.5);if(d.y<0.0)c=mix(c,vec3(.35,.32,.25),min(1.0,-d.y*4.0));gl_FragColor=vec4(c,1.0);
+ void main(){vec3 d=normalize(skyWorld-cameraPosition);float elevation=max(0.0,d.y);vec3 c=mix(horizon,zenith,pow(elevation,.43));float alignment=max(0.0,dot(d,sunDirection));c+=warm*pow(alignment,28.0)*.24;float disk=smoothstep(.99990,.99996,alignment);c+=mix(vec3(5.5,3.6,1.7),vec3(.95,1.0,1.12),noite)*disk;if(noite>.01&&d.y>.02){vec3 cel=d*210.0;float estrela=hash(floor(cel.xy)+floor(cel.z)*17.0);vec3 fr=fract(cel)-.5;c+=vec3(.85,.9,1.0)*step(.9965,estrela)*smoothstep(.34,.05,length(fr))*noite*smoothstep(.02,.3,d.y);}vec2 q=d.xz/max(.12,d.y+.12);float n=noise(q*2.4)*.55+noise(q*5.1)*.28+noise(q*10.8)*.17;float clouds=smoothstep(.61,.80,n)*smoothstep(.02,.14,d.y)*(1.0-smoothstep(.55,.9,d.y));c=mix(c,mix(vec3(.92,.88,.80),warm,alignment*.45)*mix(1.0,.10,noite),clouds*.5);if(d.y<0.0)c=mix(c,vec3(.35,.32,.25)*mix(1.0,.14,noite),min(1.0,-d.y*4.0));gl_FragColor=vec4(c,1.0);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`}));sky.name='RUNTIME_GoldenHourSky';sky.renderOrder=-1;sky.frustumCulled=false;scene.add(sky);
@@ -109,7 +115,7 @@ const rooms={
  garage:{p:[15.6,-6.9,4.22],t:[9.4,-6.9,4.7],title:'Garagem · Countach'}
 };
 let mode='loading',route=[],progress=0,heroCompleted=false,introElapsed=0,last=performance.now(),collisionLoadPromise=null,collisionTaskController=null,collisionLoadFailed=false;
-let yaw=-2.20,pitch=0,pointer=null,wheelStep=0,walkBlend=0,runBlend=0,playerModel,mixer,idleAction,walkAction,runAction,jumpAction,jumpController,jumpBlend=0,modelBaseY=0,footPlacement,seatedFootPlacement,interactions,interactionMetadata={},vehicleBounds,environmentRoot,playerReady=false,playerLoadPromise=null,playerLoadFailure=null;
+let yaw=-2.20,pitch=0,pointer=null,wheelStep=0,walkBlend=0,runBlend=0,playerModel,mixer,idleAction,walkAction,runAction,jumpAction,jumpController,jumpBlend=0,modelBaseY=0,footPlacement,seatedFootPlacement,interactions,interactionMetadata={},vehicleBounds,environmentRoot,decor=null,visita=null,playerReady=false,playerLoadPromise=null,playerLoadFailure=null;
 const interactionActions={};let playerClipNames=[];
 let cameraMode='first',heroPath,heroTargets,viewTransition=0;
 const velocity=new THREE.Vector3(),eyeSpring={value:0,velocity:0},bodySpring={value:0,velocity:0};
@@ -143,7 +149,7 @@ function setMode(next){
  if(!playerReady||!['intro','scroll','free'].includes(next))return;
  if(next==='intro'){startIntro();return;}
  if(next==='free'&&mode!=='free'){finishIntro();return;}
- if(next!=='free')interactions?.reset();
+ if(next!=='free'){interactions?.reset();olhar=null;}
  mode=next;resetFrameClock();dismissHandoff();
  if(next==='scroll'){progress=0;heroCompleted=false;setViewMode('first');viewTransition=0;placePlayer('living');}
  updateModeUI();window.scrollTo(0,0);
@@ -154,9 +160,20 @@ function startIntro(){
  mode='intro';introElapsed=0;progress=0;heroCompleted=false;resetFrameClock();dismissHandoff();
  setViewMode('first');viewTransition=0;placePlayer('living');updateModeUI();window.scrollTo(0,0);sample(0);ui.progress.style.width='0%';last=performance.now();
 }
+// Ao entrar, o olhar desce até os livros da mesa; qualquer comando do visitante assume na hora.
+let olhar=null;
+function olharLivros(){
+ const livros=decor?.livrosAlvo;if(!livros)return;const dx=livros.x-player.position.x,dz=livros.z-player.position.z;if(Math.hypot(dx,dz)>3)return;
+ const alvo=Math.atan2(-dx,-dz),giro=Math.atan2(Math.sin(alvo-yaw),Math.cos(alvo-yaw));olhar={t:0,yaw,pitch,giro,desce:.68-pitch};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){yaw+=giro;pitch=.68;olhar=null;}
+}
+function moverOlhar(dt){
+ if(!olhar)return;if(pointer||keys.size){olhar=null;return;}
+ olhar.t=Math.min(1,olhar.t+Math.min(dt,.12)/1.8);const k=olhar.t*olhar.t*(3-2*olhar.t);yaw=olhar.yaw+olhar.giro*k;pitch=olhar.pitch+olhar.desce*k;if(olhar.t===1)olhar=null;
+}
 function finishIntro(){
  if(mode==='free')return;
- sample(1);progress=1;mode='free';heroCompleted=true;resetFrameClock();
+ sample(1);progress=1;mode='free';heroCompleted=true;resetFrameClock();olharLivros();
  updateModeUI();window.scrollTo(0,0);ui.roomTitle.textContent='Sala · exploração livre';ui.progress.style.width='100%';ui.handoff.hidden=false;
 }
 function applyEmbeddedState(state){
@@ -169,7 +186,7 @@ function applyEmbeddedState(state){
   return;
  }
  if(mode==='free'&&playerReady){
-  interactions?.reset();setViewMode('first');viewTransition=0;placePlayer('living');
+    olhar=null;interactions?.reset();setViewMode('first');viewTransition=0;placePlayer('living');
  }
  if(mode!=='embedded'||!state.active)resetFrameClock();
  if(mode!=='embedded'||Math.abs(progress-state.progress)>1e-6)embeddedNeedsDraw=true;
@@ -484,6 +501,7 @@ function tick(now){
  if(mode==='intro'){introElapsed+=elapsed;progress=Math.min(1,introElapsed/HERO_SECONDS);sample(progress);updateProgress();if(progress>=1)finishIntro();}
  else if(mode==='scroll'){progress=THREE.MathUtils.clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),0,1);sample(progress);updateProgress();if(progress>=.999)finishIntro();}
  else if(mode==='free'){
+  moverOlhar(elapsed);
   const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),delta=new THREE.Vector3();
   // Consume the active frame in bounded steps, split further at key changes.
   // Capsule movement still checks every 6.5cm during slow graphics frames.
@@ -521,6 +539,8 @@ function tick(now){
  if(mode!=='free')interactions?.update(dt);
  if(mode==='free'&&((cameraMode==='third'&&movedLastFrame>.001)||interactions?.getState().transition)&&now-lastShadowUpdate>90){sun.shadow.needsUpdate=true;lastShadowUpdate=now;}
  if(playerModel&&mode!=='free')playerModel.visible=camera.position.distanceTo(player.position.clone().add(new THREE.Vector3(0,EYE_HEIGHT,0)))>.65;
+ visita?.atualizar(dt,mode==='free');
+ const passo=decor?.atualizar(Math.min(dt,.1));if(passo?.mudou){lastVisualMotion=now;if(passo.sombra&&now-lastShadowUpdate>90){sun.shadow.needsUpdate=true;lastShadowUpdate=now;}}
  updateAvatar(dt,movedLastFrame);renderer.info.autoReset=false;renderer.info.reset();
  // Contact shading returns once the view rests; moving navigation avoids
  // rendering the entire environment again for the screen-space AO pass.
@@ -529,7 +549,7 @@ function tick(now){
  if(mode==='free')composer.render();else renderer.render(scene,camera);
 }
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);sizeComposer();embeddedNeedsDraw=true;});
-window.__hero={scene,camera,renderer,player,bones,octree,rooms,gotoRoom,setMode,startIntro,resolvePosition,setViewMode,
+window.__hero={casaUniforms,get decor(){return decor;},get visita(){return visita;},sun,contactAO,scene,camera,renderer,player,bones,octree,rooms,gotoRoom,setMode,startIntro,resolvePosition,setViewMode,
  embedding,
  get visualReady(){return !!window.__visualReady;},get playerReady(){return playerReady;},get playerError(){return playerLoadFailure;},ensurePlayerReady,
  get interactions(){return interactions;},get interactionMetadata(){return interactionMetadata;},get jump(){return jumpController;},get seatedFeet(){return seatedFootPlacement;},
@@ -585,7 +605,8 @@ async function ensurePlayerReady(){
   const clip=avatar.animations.find(a=>a.name===name);if(!clip)throw new Error(`Animação de interação ${name} não encontrada`);interactionActions[key]=mixer.clipAction(clip).play().setEffectiveWeight(0);
  }
  jumpController=createJumpController({player,octree,supportAt,resolvePosition,resolveDynamic:resolveDynamicSeats,radius:RADIUS,height:HEIGHT,onLand:()=>{footPlacement?.reset();sun.shadow.needsUpdate=true;},onRecover:()=>{velocity.set(0,0,0);footPlacement?.reset();}});
- interactions=createEnvironmentInteractions({scene,player,camera,renderer,metadata:interactionMetadata,resolvePosition,getViewMode:()=>cameraMode,getYaw:()=>yaw,setYaw:value=>{yaw=value;},getIsExploring:()=>mode==='free'&&!jumpController.airborne&&!jumpController.queued,
+ interactionMetadata={...interactionMetadata,seats:[...(interactionMetadata.seats||[]).filter(s=>!decor.assentos.some(a=>a.id===s.id)),...decor.assentos]};
+ interactions=createEnvironmentInteractions({extras:decor.interacoes,aviso:visita.aviso,onDescoberta:visita.descobrir,scene,player,camera,renderer,metadata:interactionMetadata,resolvePosition,getViewMode:()=>cameraMode,getYaw:()=>yaw,setYaw:value=>{yaw=value;},getIsExploring:()=>mode==='free'&&!jumpController.airborne&&!jumpController.queued,
   onPrompt:prompt=>{ui.interactionHint.hidden=!prompt.visible;ui.interactionText.textContent=prompt.text;ui.interactionAction.textContent=prompt.action||'Interagir';ui.interactionAction.hidden=prompt.busy||!prompt.visible;ui.interactionAction.disabled=!!prompt.busy;ui.interactionHint.setAttribute('aria-busy',String(!!prompt.busy));if(prompt.visible)dismissHandoff();},
   onStateChange:()=>{sun.shadow.needsUpdate=true;},
   onTransitionEnd:()=>{velocity.set(0,0,0);footPlacement?.reset();eyeSpring.velocity=0;bodySpring.velocity=0;}
@@ -601,6 +622,8 @@ async function ensurePlayerReady(){
  placePlayer('living');sample(progress);scene.updateMatrixWorld(true);
  playerModel.visible=true;
  await renderer.compileAsync(scene,camera);
+ // Versão usada pela oclusão do passeio: compila aqui, já com a casa na tela.
+ {const alvo=renderer.getRenderTarget();renderer.setRenderTarget(composer.renderTarget1);const pronto=renderer.compileAsync(scene,camera);renderer.setRenderTarget(alvo);await pronto;}
  await prepareDraws(playerModel,'playerDrawUpload');
  await yieldMainThread();playerModel.visible=false;sun.shadow.needsUpdate=true;
  // One full-resolution AO draw warms the real first-person view. The preceding
@@ -628,9 +651,13 @@ try{
  if(!embeddedVehicle)throw new Error('CASA_HERO.glb está incompleto: o carro articulado CASA_VEHICLE deve estar incluído no ambiente.');
  startLoadStage('partition');const spatialPartition=await partitionStaticScene(house.scene);window.__scenePartition=spatialPartition;endLoadStage('partition');
  environmentRoot=new THREE.Group();environmentRoot.name='CASA_Environment';environmentRoot.add(house.scene);scene.add(environmentRoot);vehicleBounds=new THREE.Box3().setFromObject(embeddedVehicle).expandByScalar(.08);
+ await carregarLuz({renderer,pmrem});melhorarMateriais(environmentRoot);
+ decor=await criarDecor({raiz:environmentRoot,gltf:loader,api:{camera,jogador:player.position,primeiraPessoa:()=>cameraMode==='first'}});environmentRoot.add(decor.grupo);environmentRoot.updateMatrixWorld(true);
+ {const led=new Set();environmentRoot.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))if(m.name==='MAT_LED_Warm')led.add(m);});
+  visita=criarVisita({renderer,scene,sun,hemisferio,pmrem,led:[...led],ceu:{...sky.material.uniforms,malha:sky},marcarSombra:()=>{sun.shadow.needsUpdate=true;},marcarMovimento:()=>{lastVisualMotion=performance.now();}});}
  environmentRoot.traverse(o=>{
   if(o.isLight)o.visible=false;if(!o.isMesh)return;const materials=Array.isArray(o.material)?o.material:[o.material];
-  o.castShadow=!materials.every(m=>m.transmission>0);o.receiveShadow=true;
+  o.castShadow=!materials.every(m=>m.transmission>0||/^(vidro|agua|queda)$/.test(m.userData.casa||''))&&!o.userData.semSombra;o.receiveShadow=true;
   for(const m of materials)for(const texture of [m.map,m.normalMap,m.roughnessMap,m.metalnessMap])if(texture)texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   if(materials.some(m=>m.transmission>0||m.transparent))transparentMeshes.push(o);
  });
