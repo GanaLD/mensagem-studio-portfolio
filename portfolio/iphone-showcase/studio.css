@@ -1,7 +1,7 @@
 :root{
   color-scheme:dark;
-  --white:#f7f8f3;
-  --muted:rgba(247,248,243,.64);
+  --white:#f7f7f7;
+  --muted:rgba(247,247,247,.64);
   --glass:rgba(255,255,255,.055);
   --glass-strong:rgba(255,255,255,.11);
   --glass-border:rgba(255,255,255,.16);

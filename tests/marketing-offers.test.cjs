@@ -36,7 +36,7 @@ for (const [file, expected] of priceRows) {
 const catalog = [
   ['Manual essencial', 250],
   ['Manual completo', 500],
-  ['Modelo 3D Produto', 100],
+  ['Modelo 3D de produto', 100],
   ['Produto + vídeo render animado', 225],
   ['Ambiente 3D + produto + render', 400],
   ['Landing Page Básica (1 página)', 200],
@@ -67,7 +67,7 @@ test('web packages show the confirmed previous prices and retain the current sta
 test('landing page and video keep working contact links and price styles', () => {
   for (const p of ['video-ia/index.html', 'landing-pages/index.html']) {
     assert.match(read(p), /https:\/\/wa\.me\/5541999999937/);
-    assert.match(read(p), /assets\/lp-campaigns\.css\?v=20261116-lp/);
+    assert.match(read(p), /assets\/lp-campaigns\.css\?v=20261206-paleta-marca/);
   }
   assert.match(read('assets/lp-campaigns.css'), /\.discount-price/);
   assert.match(read('servicos/service-page.css'), /\.discount-price/);

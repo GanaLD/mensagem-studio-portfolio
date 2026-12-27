@@ -1,13 +1,13 @@
 /* PREVIEW — GLASS BUTTONS V40
    Visual reference: the EXISTING 3D carousel BorderGlow.
    Exact carousel palette used here:
-   warm cream #f6f1d9 · royal blue #4169e1 · lime #ffda27
+   warm cream #f6f1d9 · royal blue #164dda · lime #ffda27
    glow hsl(48deg 90% 86%)
    This stylesheet does not target or alter the carousel itself. */
 
 :root{
   --ms-btn-cream:#f6f1d9;
-  --ms-btn-blue:#4169e1;
+  --ms-btn-blue:#164dda;
   --ms-btn-lime:#ffda27;
   --ms-btn-glow:hsl(48deg 90% 86%);
   --ms-btn-radius:10px;
@@ -27,7 +27,7 @@
 
   /* Same glass surface values used by the installed 3D BorderGlow host. */
   background:
-    linear-gradient(145deg,#ffffff1b,#ffffff0a 34%,#18253c29 68%,#4169e111),
+    linear-gradient(145deg,#ffffff1b,#ffffff0a 34%,#18253c29 68%,#164dda11),
     #070c1442!important;
   -webkit-backdrop-filter:blur(28px) saturate(145%) contrast(1.03)!important;
   backdrop-filter:blur(28px) saturate(145%) contrast(1.03)!important;
@@ -59,12 +59,12 @@
 
   background:
     radial-gradient(at 80% 55%,#f6f1d9 0px,transparent 50%) padding-box,
-    radial-gradient(at 69% 34%,#4169e1 0px,transparent 50%) padding-box,
+    radial-gradient(at 69% 34%,#164dda 0px,transparent 50%) padding-box,
     radial-gradient(at 8% 6%,#ffda27 0px,transparent 50%) padding-box,
     radial-gradient(at 41% 38%,#f6f1d9 0px,transparent 50%) padding-box,
-    radial-gradient(at 86% 85%,#4169e1 0px,transparent 50%) padding-box,
+    radial-gradient(at 86% 85%,#164dda 0px,transparent 50%) padding-box,
     radial-gradient(at 82% 18%,#ffda27 0px,transparent 50%) padding-box,
-    radial-gradient(at 51% 4%,#4169e1 0px,transparent 50%) padding-box!important;
+    radial-gradient(at 51% 4%,#164dda 0px,transparent 50%) padding-box!important;
 
   -webkit-mask-image:
     linear-gradient(to bottom,#000,#000),
@@ -106,7 +106,7 @@
     rgba(246,241,217,.82) 6%,
     transparent 16%,
     transparent 78%,
-    rgba(65,105,225,.88) 90%,
+    rgba(22,77,218,.88) 90%,
     rgba(255,218,39,.72) 96%,
     var(--ms-btn-glow) 100%
   )!important;
@@ -120,7 +120,7 @@
   opacity:.28!important;
   filter:
     drop-shadow(0 0 3px hsl(48deg 90% 86% / 36%))
-    drop-shadow(0 0 7px rgba(65,105,225,.24))
+    drop-shadow(0 0 7px rgba(22,77,218,.24))
     drop-shadow(0 0 6px rgba(255,218,39,.18))!important;
   transition:opacity .18s ease,filter .18s ease!important;
 }
@@ -139,7 +139,7 @@
     inset 0 -1px #ffffff0d,
     0 12px 38px #00000055,
     0 0 8px hsl(48deg 90% 86% / 40%),
-    0 0 17px rgba(65,105,225,.30),
+    0 0 17px rgba(22,77,218,.30),
     0 0 14px rgba(255,218,39,.22)!important;
 }
 
@@ -153,7 +153,7 @@
   opacity:1!important;
   filter:
     drop-shadow(0 0 5px hsl(48deg 90% 86% / 70%))
-    drop-shadow(0 0 12px rgba(65,105,225,.48))
+    drop-shadow(0 0 12px rgba(22,77,218,.48))
     drop-shadow(0 0 10px rgba(255,218,39,.32))!important;
 }
 
@@ -173,7 +173,7 @@
   color:#fff!important;
   border-color:hsl(48deg 90% 86% / 50%)!important;
   background:
-    linear-gradient(145deg,#ffffff20,#ffffff0c 34%,#18253c30 68%,#4169e119),
+    linear-gradient(145deg,#ffffff20,#ffffff0c 34%,#18253c30 68%,#164dda19),
     #070c1452!important;
 }
 

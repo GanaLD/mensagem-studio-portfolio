@@ -36,7 +36,7 @@ for (const [file, expected] of priceRows) {
 const catalog = [
   ['Manual essencial', 250],
   ['Manual completo', 500],
-  ['Modelo 3D Produto', 100],
+  ['Modelo 3D de produto', 100],
   ['Produto + vídeo render animado', 225],
   ['Ambiente 3D + produto + render', 400],
   ['Landing Page Básica (1 página)', 200],

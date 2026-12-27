@@ -18,6 +18,18 @@
     })).filter((item) => item.name);
   }
 
+  // O serviço de orçamentos valida pelos nomes antigos destes três itens.
+  // O site mostra o nome novo e envia o que o catálogo do servidor aceita.
+  const INTAKE_NAMES = {
+    "Modelo 3D de produto": "Modelo 3D Produto",
+    "Pacote com 4 vídeos": "Pack 4 Vídeos",
+    "Pacote com 4 Reels": "Pacote 4 Reels",
+  };
+  const intakePayload = (payload) => ({
+    ...payload,
+    services: payload.services.map((service) => ({ ...service, name: INTAKE_NAMES[service.name] || service.name })),
+  });
+
   function makePayload() {
     const email = getValue("clientEmail").toLowerCase();
     let attribution;
@@ -152,7 +164,7 @@
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...payload, request_id: requestId }),
+        body: JSON.stringify({ ...intakePayload(payload), request_id: requestId }),
         cache: "no-store",
         ...(signal ? { signal } : {}),
       });
