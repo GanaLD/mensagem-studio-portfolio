@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {materialAgua} from './casa-melhorias.mjs?v=20261225-casa-melhorias';
+import {materialAgua} from './casa-melhorias.mjs?v=20261227-casa-jornada';
 
 // Coordinates in interactions.json are already glTF / Three.js coordinates:
 // X right, Y up, Z horizontal. Walking outside these authored interactions

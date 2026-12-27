@@ -1,11 +1,11 @@
 // Mobile shows the same camera journey as a cinematic, without creating WebGL
 // or downloading the interactive environment and character.
-const loadCinematic=()=>import('./mobile-tour.mjs?v=20261225-casa-melhorias');
+const loadCinematic=()=>import('./mobile-tour.mjs?v=20261227-casa-jornada');
 const cinematic=matchMedia('(max-width:760px), (pointer:coarse)').matches;
 try{
  if(cinematic)await loadCinematic();
  else{
-  try{await import('./viewer.mjs?v=20261225-casa-melhorias');}
+  try{await import('./viewer.mjs?v=20261227-casa-jornada');}
   catch(error){
    // Keep the interactive house whenever the browser can render WebGL.
    // If the renderer cannot start, continue with the existing cinematic.

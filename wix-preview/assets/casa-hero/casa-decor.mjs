@@ -1,7 +1,9 @@
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {casaMaterial,materialAgua,uniforms} from './casa-melhorias.mjs?v=20261225-casa-melhorias';
+import {casaMaterial,materialAgua,uniforms} from './casa-melhorias.mjs?v=20261227-casa-jornada';
+import {criarJornada} from './casa-jornada.mjs?v=20261227-casa-jornada';
+import {prepararLivro} from './casa-livros.mjs?v=20261227-casa-jornada';
 
 // Mobiliário, paisagismo, obras e portões acrescentados à casa.
 // Tudo é gerado por código e agrupado por ambiente e material: cada ambiente
@@ -11,16 +13,24 @@ const BASE='./melhorias/',V=(x,y,z)=>new THREE.Vector3(x,y,z),PI=Math.PI;
 function sorteio(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 
 export const OBRAS=[
- {id:'criacao',titulo:'A criação de Adão',autor:'Michelangelo',ano:'c. 1512',texto:'O instante em que duas mãos quase se tocam.',approach:[5.9,.07,-16.5]},
- {id:'viajante',arquivo:'arte-viajante',titulo:'O viajante sobre o mar de névoa',autor:'Caspar David Friedrich',ano:'c. 1818',texto:'O herói diante do desconhecido.',c:[-1.72,1.65,.862],w:.70,h:1.06,dir:'-z',approach:[-1.72,.07,-.35],dentroDaMoldura:true},
- {id:'lua',arquivo:'arte-dois-homens-lua',titulo:'Dois homens contemplando a lua',autor:'Caspar David Friedrich',ano:'c. 1819',texto:'Duas pessoas, uma mesma mensagem.',c:[7.052,2.03,-10.4],w:1.44,h:1.19,dir:'-x',approach:[5.9,.07,-10.4],dentroDaMoldura:true},
- {id:'lua-mar',arquivo:'arte-lua-nascente',titulo:'Lua nascente sobre o mar',autor:'Caspar David Friedrich',ano:'1822',texto:'A travessia vista da margem.',c:[0,1.86,5.168],w:1.26,h:.86,dir:'-z',approach:[-.9,.07,4.2],dentroDaMoldura:true},
- {id:'fases',arquivo:'arte-arvore-solitaria',titulo:'A árvore solitária',autor:'Caspar David Friedrich',ano:'1822',texto:'O eixo que permanece quando tudo muda.',c:[0,1.86,18.238],w:1.26,h:.86,dir:'-z',approach:[-.6,.07,17.2],dentroDaMoldura:true},
- {id:'mulher-sol',arquivo:'arte-mulher-sol',titulo:'Mulher diante do sol',autor:'Caspar David Friedrich',ano:'c. 1818',texto:'O chamado, na luz da primeira hora.',c:[-1.75,1.72,1.105],w:1.35,h:.972,dir:'+z',approach:[-1.75,.07,2.35]},
- {id:'abadia',arquivo:'arte-abadia',titulo:'Abadia no carvalhal',autor:'Caspar David Friedrich',ano:'1809-1810',texto:'O limiar entre dois mundos.',c:[-1.4,1.72,12.295],w:1.5,h:.961,dir:'+z',approach:[-1.4,.07,13.55]},
- {id:'monge',arquivo:'arte-monge-mar',titulo:'Monge à beira-mar',autor:'Caspar David Friedrich',ano:'1808-1810',texto:'Espaço negativo antes de existir a expressão.',c:[12.25,5.85,-2.825],w:1.9,h:1.19,dir:'-z',approach:[12.25,4.207,-4.1]},
- {id:'estagios',arquivo:'arte-estagios-da-vida',titulo:'As fases da vida',autor:'Caspar David Friedrich',ano:'1835',texto:'Cinco barcos, cinco idades, uma jornada.',c:[10.6,5.8,-2.575],w:2.0,h:1.547,dir:'+z',approach:[10.6,4.207,-1.2]},
- {id:'naufragio',arquivo:'arte-naufragio',titulo:'O naufrágio do Minotauro',autor:'J. M. W. Turner',ano:'c. 1810',texto:'A prova central: atravessar a tempestade.',c:[10.6,5.8,2.175],w:2.0,h:1.379,dir:'-z',approach:[10.6,4.207,.9]}
+ {id:'criacao',titulo:'A criação de Adão',autor:'Michelangelo',ano:'c. 1512',texto:'O instante em que duas mãos quase se tocam.',approach:[5.9, 0.07, -16.5]},
+ {id:'mona-lisa',arquivo:'arte-mona-lisa',titulo:'Mona Lisa',autor:'Leonardo da Vinci',ano:'c. 1503-1519',texto:'Um sorriso que não explica nada, e por isso ninguém esquece.',c:[-1.72, 1.65, 0.862],w:0.7,h:1.06,dir:'-z',approach:[-1.72, 0.07, -0.35],dentroDaMoldura:true},
+ {id:'noite-estrelada',arquivo:'arte-noite-estrelada',titulo:'A noite estrelada',autor:'Vincent van Gogh',ano:'1889',texto:'O céu como ele sentia, não como ele via.',c:[-0.28, 1.72, 0.9],w:1.36,h:1.078,dir:'-z',approach:[-0.28, 0.07, -0.35]},
+ {id:'ultima-ceia',arquivo:'arte-ultima-ceia',titulo:'A última ceia',autor:'Leonardo da Vinci',ano:'1495-1498',texto:'Treze pessoas, uma frase, e cada rosto reage de um jeito.',c:[7.12, 1.9, -13.4],w:2.4,h:1.305,dir:'-x',approach:[5.9, 0.07, -13.4]},
+ {id:'ronda-noturna',arquivo:'arte-ronda-noturna',titulo:'A ronda noturna',autor:'Rembrandt',ano:'1642',texto:'A luz escolhe quem conta a história.',c:[7.052, 2.03, -10.4],w:1.44,h:1.19,dir:'-x',approach:[5.9, 0.07, -9.7],dentroDaMoldura:true,raio:.8},
+ {id:'brinco-perola',arquivo:'arte-brinco-perola',titulo:'Moça com brinco de pérola',autor:'Johannes Vermeer',ano:'c. 1665',texto:'Um olhar por cima do ombro e um único ponto de luz.',c:[7.12, 1.68, 3.0],w:0.98,h:1.16,dir:'-x',approach:[6.25, 0.07, 3.0]},
+ {id:'o-grito',arquivo:'arte-o-grito',titulo:'O grito',autor:'Edvard Munch',ano:'1893',texto:'A emoção deforma a paisagem inteira.',c:[7.12, 1.68, 5.6],w:0.92,h:1.18,dir:'-x',approach:[6.25, 0.07, 5.6]},
+ {id:'autorretrato',arquivo:'arte-autorretrato',titulo:'Autorretrato com chapéu de palha',autor:'Vincent van Gogh',ano:'1887',texto:'Sem modelo para pagar, ele pintou a si mesmo.',c:[7.12, 1.68, 8.2],w:0.9,h:1.145,dir:'-x',approach:[6.25, 0.07, 8.2]},
+ {id:'as-meninas',arquivo:'arte-as-meninas',titulo:'As meninas',autor:'Diego Velázquez',ano:'1656',texto:'Quem está sendo retratado: eles ou você?',c:[7.12, 1.72, 10.8],w:1.15,h:1.325,dir:'-x',approach:[6.25, 0.07, 10.8]},
+ {id:'grande-onda',arquivo:'arte-grande-onda',titulo:'A grande onda de Kanagawa',autor:'Katsushika Hokusai',ano:'c. 1830-1832',texto:'O monte Fuji cabe inteiro na curva da onda.',c:[0, 1.86, 5.168],w:1.26,h:0.86,dir:'-z',approach:[-0.9, 0.07, 4.2],dentroDaMoldura:true},
+ {id:'sombrinha',arquivo:'arte-sombrinha',titulo:'Mulher com sombrinha',autor:'Claude Monet',ano:'1875',texto:'Vento, luz e alguns segundos de uma tarde.',c:[-1.75, 1.64, 1.105],w:0.95,h:1.183,dir:'+z',approach:[-1.75, 0.07, 2.35]},
+ {id:'ponte-japonesa',arquivo:'arte-ninfeias',titulo:'A ponte japonesa',autor:'Claude Monet',ano:'1899',texto:'O jardim que ele plantou para poder pintar.',c:[-1.55, 1.74, 12.105],w:0.88,h:1.104,dir:'-z',approach:[-1.55, 0.07, 10.95]},
+ {id:'grande-jatte',arquivo:'arte-grande-jatte',titulo:'Uma tarde de domingo na Grande Jatte',autor:'Georges Seurat',ano:'1884-1886',texto:'Milhares de pontos que só viram parque de longe.',c:[0, 1.86, 18.238],w:1.26,h:0.86,dir:'-z',approach:[-0.6, 0.07, 17.2],dentroDaMoldura:true},
+ {id:'o-beijo',arquivo:'arte-o-beijo',titulo:'O beijo',autor:'Gustav Klimt',ano:'1907-1908',texto:'Dois corpos, um só manto de ouro.',c:[-1.4, 1.7, 12.295],w:1.2,h:1.204,dir:'+z',approach:[-1.4, 0.07, 13.55]},
+ {id:'viajante',arquivo:'arte-viajante',titulo:'O viajante sobre o mar de névoa',autor:'Caspar David Friedrich',ano:'c. 1818',texto:'O herói diante do desconhecido.',c:[12.25, 5.85, -2.825],w:1.12,h:1.4,dir:'-z',approach:[12.25, 4.207, -4.1]},
+ {id:'venus',arquivo:'arte-venus',titulo:'O nascimento de Vênus',autor:'Sandro Botticelli',ano:'c. 1485',texto:'Uma chegada desenhada para nunca mais ser esquecida.',c:[10.6, 5.8, -2.575],w:2.0,h:1.255,dir:'+z',approach:[10.6, 4.207, -1.2]},
+ {id:'impressao',arquivo:'arte-impressao',titulo:'Impressão, nascer do sol',autor:'Claude Monet',ano:'1872',texto:'O quadro que deu nome ao Impressionismo.',c:[10.6, 5.8, 2.175],w:1.8,h:1.4,dir:'-z',approach:[10.6, 4.207, 0.9]},
+ {id:'composicao-vii',arquivo:'arte-composicao-vii',titulo:'Composição VII',autor:'Wassily Kandinsky',ano:'1913',texto:'Música que virou cor.',c:[11.0, 5.9, 2.425],w:2.8,h:1.84,dir:'+z',approach:[11.0, 4.207, 3.9]}
 ];
 
 class Lote{
@@ -132,7 +142,7 @@ export async function criarDecor({raiz,gltf,sol,api={}}){
     // Arandela de quadro.
     caixa(latao,-.22,.22,h+.10,h+.125,.10,.125);caixa(led,-.2,.2,h+.094,h+.1,.103,.122);caixa(latao,-.01,.01,h+.03,h+.12,-.03,.11);}
   }
-  interacoes.push({id:'obra-'+o.id,grupo:'obra',approach:V(...o.approach),triggerRadius:1.05,texto:()=>'E · conhecer a obra',acao:()=>'Ver obra',ativar:({aviso})=>aviso({titulo:o.titulo,sub:o.autor+' · '+o.ano,texto:o.texto})});
+  interacoes.push({id:'obra-'+o.id,grupo:'obra',approach:V(...o.approach),triggerRadius:o.raio||1.05,texto:()=>'E · conhecer a obra',acao:()=>'Ver obra',ativar:({aviso})=>aviso({titulo:o.titulo,sub:o.autor+' · '+o.ano,texto:o.texto})});
  });
 
  // ---- Suíte 1 -------------------------------------------------------------
@@ -176,14 +186,14 @@ export async function criarDecor({raiz,gltf,sol,api={}}){
  // ---- Mesa da sala: livros -------------------------------------------------
  const livros=await gltf.loadAsync(BASE+'livros.glb');
  const LIV=[
-  {n:'BOOK_JUNG_ROOT',p:[-.22,.413,-16.44],r:PI/2+.16,s:1.15,titulo:'O Livro Vermelho',sub:'Carl Gustav Jung · Liber Novus',texto:'O mergulho no inconsciente, de onde nascem os símbolos que uma marca usa para falar.'},
-  {n:'BOOK_CAMPBELL_ROOT',p:[.17,.413,-15.90],r:PI/2-.22,s:1.35,titulo:'O Herói de Mil Faces',sub:'Joseph Campbell · 1949',texto:'O chamado, a prova e o retorno. A jornada que organiza toda boa narrativa.'}];
- const alvoMao=new THREE.Vector3(),giroMao=new THREE.Quaternion(),CAPA=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(-1,0,0),V(0,0,1),V(0,1,0)));
- for(const l of LIV){const o=livros.scene.getObjectByName(l.n);const g=new THREE.Group();g.name='CASA_Book_'+l.n;g.position.set(...l.p);g.rotation.y=l.r;g.scale.setScalar(l.s);g.add(o);o.traverse(m=>{if(m.isMesh){casaMaterial(m.material);m.castShadow=m.receiveShadow=true;}});grupo.add(g);
+  {n:'BOOK_JUNG_ROOT',p:[-.22,.413,-16.44],r:PI/2+.16,s:1.15,mao:[.20,.05,-.98],titulo:'O Livro Vermelho',sub:'Carl Gustav Jung · Liber Novus',texto:'O mergulho no inconsciente, de onde nascem os símbolos que uma marca usa para falar.'},
+  {n:'BOOK_CAMPBELL_ROOT',p:[.17,.413,-15.90],r:PI/2-.22,s:1.35,mao:[.12,.03,-.66],titulo:'O Herói de Mil Faces',sub:'Joseph Campbell · 1949',texto:'O chamado, a prova e o retorno. A jornada que organiza toda boa narrativa.'}];
+ const alvoMao=new THREE.Vector3(),giroMao=new THREE.Quaternion(),RETO=new THREE.Quaternion().setFromAxisAngle(V(0,1,0),PI/2+.05),CAPA=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(-1,0,0),V(0,0,1),V(0,1,0)));
+ for(const l of LIV){const o=livros.scene.getObjectByName(l.n);const g=new THREE.Group();g.name='CASA_Book_'+l.n;g.position.set(...l.p);g.rotation.y=l.r;g.scale.setScalar(l.s);g.add(o);o.traverse(m=>{if(m.isMesh){casaMaterial(m.material);m.castShadow=m.receiveShadow=true;}});grupo.add(g);const folhear=prepararLivro(o,l.n.includes('JUNG')?'jung':'campbell');
   const e={v:0,alvo:0,base:g.position.clone(),q:g.quaternion.clone()};dinamicos.push(dt=>{if(Math.abs(e.v-e.alvo)<1e-3){if(e.v===e.alvo&&!e.v)return false;e.v=e.alvo;}else e.v+=(e.alvo-e.v)*Math.min(1,dt*4);
-   if(e.alvo&&api.jogador&&Math.hypot(api.jogador.x-e.base.x,api.jogador.z-e.base.z)>2.4)e.alvo=0;const k=e.v,cam=api.camera;
+   if(e.alvo&&api.jogador&&Math.hypot(api.jogador.x-e.base.x,api.jogador.z-e.base.z)>2.4)e.alvo=0;const k=e.v,cam=api.camera;folhear(k);
    // Em primeira pessoa o livro vem para a mão e acompanha o olhar; em terceira, só se ergue da mesa.
-   if(cam&&api.primeiraPessoa?.()){alvoMao.set(.17,-.02,-.68).applyQuaternion(cam.quaternion).add(cam.position);g.position.lerpVectors(e.base,alvoMao,k);giroMao.copy(cam.quaternion).multiply(CAPA).multiply(e.q);g.quaternion.slerpQuaternions(e.q,giroMao,k);}
+   if(cam&&api.primeiraPessoa?.()){alvoMao.set(...l.mao);alvoMao.z*=Math.max(1,.98/cam.aspect);alvoMao.applyQuaternion(cam.quaternion).add(cam.position);g.position.lerpVectors(e.base,alvoMao,k);giroMao.copy(cam.quaternion).multiply(CAPA).multiply(RETO);g.quaternion.slerpQuaternions(e.q,giroMao,k);}
    else{g.position.copy(e.base).add(V(-.10*k,.50*k,-.16*k));g.quaternion.setFromAxisAngle(V(1,0,0),-.95*k).multiply(e.q);}
    return true;});
   interacoes.push({id:'livro-'+l.n,grupo:'livro',approach:l.n.includes('JUNG')?V(-.42,.07,-17.25):V(.62,.07,-17.25),triggerRadius:.62,texto:()=>e.alvo?'E · devolver o livro à mesa':'E · abrir '+l.titulo,acao:()=>e.alvo?'Devolver':'Pegar livro',ativar:({aviso})=>{e.alvo=e.alvo?0:1;if(e.alvo)aviso({titulo:l.titulo,sub:l.sub,texto:l.texto});}});}
@@ -253,12 +263,15 @@ export async function criarDecor({raiz,gltf,sol,api={}}){
  const plantar=(x0,z0,x1,z1,y,seq,passo=.42)=>{const R=sorteio(Math.round((x0*31+z0*17)*100)),lz=z1-z0,lx=x1-x0,n=Math.max(1,Math.floor(Math.max(lx,lz)/passo));for(let i=0;i<n;i++){const t=(i+.5)/n,k=seq[i%seq.length];lugar[k].push([lx>lz?x0+lx*t:(x0+x1)/2+(R()-.5)*.06,y,lx>lz?(z0+z1)/2+(R()-.5)*.06:z0+lz*t,R()*6.28,.85+R()*.3]);}};
  {const y=jardineira(-.9,-10.62,.9,-10.12,4.203);plantar(-.9,-10.62,.9,-10.12,y,['capim','lavanda','capim','agave']);const y2=jardineira(1.6,-10.62,5.2,-10.12,4.203);plantar(1.6,-10.62,5.2,-10.12,y2,['capim','capim','lavanda']);const y3=jardineira(1.0,-3.55,4.6,-3.08,4.203,.40);plantar(1.0,-3.55,4.6,-3.08,y3,['lavanda','agave','lavanda','capim']);}
  // ---- Terraço sul: espelho d'água e anel da jornada ------------------------
- B.em('terracoS');chao(deck,TS.x0,TS.z0,TS.x1,TS.z1,4.203,-1.5,3,'terracoS');
+ let anel;B.em('terracoS');chao(deck,TS.x0,TS.z0,TS.x1,TS.z1,4.203,-1.5,3,'terracoS');
  {const x0=.55,x1=4.45,z0=4.3,z1=9.7,y=4.203,e=.16,h=.34;B.cx(pedra,x0,y,z0,x1,y+h,z0+e,{r:.012});B.cx(pedra,x0,y,z1-e,x1,y+h,z1,{r:.012});B.cx(pedra,x0,y,z0+e,x0+e,y+h,z1-e,{r:.012});B.cx(pedra,x1-e,y,z0+e,x1,y+h,z1-e,{r:.012});B.cx(escura,x0+e,y,z0+e,x1-e,y+.03,z1-e);
   const g=new THREE.PlaneGeometry(x1-x0-2*e,z1-z0-2*e);g.rotateX(-PI/2);g.translate((x0+x1)/2,y+h-.05,(z0+z1)/2);const w=new THREE.Mesh(g,agua);w.name='CASA_Water_Espelho';w.receiveShadow=true;grupo.add(w);
   B.cx(led,x0-.004,y+.01,z0+.05,x0,y+.022,z1-.05);
-  B.cil(escura,2.5,y,7.0,y+h+.02,.34,.34,32);const t=new THREE.TorusGeometry(.92,.055,16,72);t.rotateY(PI/2);t.translate(2.5,y+h+.96,7.0);B.geo(latao,t);
-  for(let i=0;i<12;i++){const a=i/12*PI*2;B.geo(latao,new THREE.SphereGeometry(i%3?.022:.045,12,8),{p:V(2.5,y+h+.96+Math.cos(a)*.76,7.0+Math.sin(a)*.76)});}}
+  B.cil(escura,2.5,y,7.0,y+h+.02,.34,.34,32);const t=new THREE.TorusGeometry(.92,.055,16,72);t.rotateY(PI/2);
+  // Peça solta do lote: ela gira quando a jornada se completa.
+  const ga=new THREE.Group();ga.name='CASA_Anel';ga.position.set(2.5,y+h+.96,7.0);anel={grupo:ga,esferas:[],semSombra(){ga.traverse(o=>{o.castShadow=false;});}};const pecas=[t];
+  for(let i=0;i<12;i++){const a=i/12*PI*2,p=V(0,Math.cos(a)*.76,Math.sin(a)*.76),s=new THREE.SphereGeometry(i%3?.022:.045,12,8);s.translate(p.x,p.y,p.z);pecas.push(s);anel.esferas.push(p);}
+  const m=new THREE.Mesh(mergeGeometries(pecas),latao);m.name='CASA_Anel_Latao';m.castShadow=m.receiveShadow=true;ga.add(m);grupo.add(ga);}
  interacoes.push({id:'anel',grupo:'anel',approach:V(-.05,4.207,7.0),triggerRadius:1.0,texto:()=>'E · conhecer a escultura',acao:()=>'Ver escultura',ativar:({aviso})=>aviso({titulo:'O anel da jornada',sub:'Escultura · doze estágios',texto:'Partida, iniciação e retorno. O ciclo do herói desenhado como um caminho que volta transformado.'})});
  {const y=jardineira(1.0,10.75,5.2,11.3,4.203);plantar(1.0,10.75,5.2,11.3,y,['capim','lavanda','capim','agave']);const y2=jardineira(1.0,2.8,4.4,3.3,4.203,.40);plantar(1.0,2.8,4.4,3.3,y2,['lavanda','capim','lavanda','agave']);}
  // Oliveira em vaso
@@ -302,11 +315,14 @@ export async function criarDecor({raiz,gltf,sol,api={}}){
  for(const[k,g]of[['capim',capim(3)],['lavanda',lavanda(5)],['agave',agave(9)]])for(const[z,l]of porLado(lugar[k]))instanciar(grupo,k+z,[{mat:folha,g}],l);
  {const g=new THREE.IcosahedronGeometry(.24,2),p=g.attributes.position;for(let i=0;i<p.count;i++){const q=V().fromBufferAttribute(p,i),n=1+.16*Math.sin(q.x*17+1)+.12*Math.sin(q.z*21)+.08*Math.sin(q.y*29);p.setXYZ(i,q.x*n*1.25,q.y*n*.7,q.z*n);}g.computeVertexNormals();instanciar(grupo,'pedras',[{mat:M('MAT_Granite'),g}],lugar.pedra);}
 
+ // ---- Galeria do corredor: passadeira -------------------------------------
+ B.em('galeria');B.cx(tapete,5.86,.060,1.9,6.72,.076,11.9,{r:.006});
+ const jornada=criarJornada({B,grupo,interacoes,dinamicos,api,nova,sorteio,anel,mat:{madeira,preto,latao,cromo,ceramica,cores}});
  const lotes=B.fechar();
  // Pontos de luz internos: posição e alcance.
  const L=[[1.8,2.0,-10.4,5.5],[2.3,2.1,-5.5,4.5],[.2,2.3,-16.2,5.5],[3.2,.95,1.9,3.2],[3.2,.95,4.3,3.2],[3.6,.95,13.8,3.4],[3.6,.95,16.4,3.4],[4.6,1.9,10.4,3.6],[5.4,1.9,24,4],[1.5,2.6,20.5,4.5],[9.5,6.7,-7,6.5],[10.6,6.9,-.2,5],[9.8,6.9,6.9,7],[3,2.2,-1,3.6]];
  L.forEach((l,i)=>uniforms.casaLuzes.value[i].set(...l));
- return{grupo,livrosAlvo:V(-.03,.43,-16.17),interacoes,assentos,lotes,fogo,
+ return{grupo,jornada,livrosAlvo:V(-.03,.43,-16.17),interacoes,assentos,lotes,fogo,
   atualizar(dt){let sombra=false,mudou=false;for(const f of dinamicos){const r=f(dt);if(r){mudou=true;if(r==='sombra')sombra=true;}}return{mudou,sombra};}};
 }
 

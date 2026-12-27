@@ -9,13 +9,13 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {SSAOPass} from 'three/addons/postprocessing/SSAOPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {createFootPlacement,createSeatedFootPlacement,spring} from './avatar-motion.mjs?v=20261014-http-parallel-v3';
-import {createEnvironmentInteractions} from './interactions.mjs?v=20261225-casa-melhorias';
+import {createEnvironmentInteractions} from './interactions.mjs?v=20261227-casa-jornada';
 import {partitionStaticScene} from './scene-chunks.mjs?v=20261014-http-parallel-v3';
 import {createHeroEmbedding} from './embedded-host.mjs?v=20261017-house-navigation-v1';
 import {createJumpController} from './jump-controller.mjs?v=20261014-http-parallel-v3';
-import {melhorarMateriais,carregarLuz,ajustarSol,uniforms as casaUniforms} from "./casa-melhorias.mjs?v=20261225-casa-melhorias";
-import {criarDecor} from "./casa-decor.mjs?v=20261225-casa-melhorias";
-import {criarVisita} from './casa-visita.mjs?v=20261225-casa-melhorias';
+import {melhorarMateriais,carregarLuz,ajustarSol,uniforms as casaUniforms} from "./casa-melhorias.mjs?v=20261227-casa-jornada";
+import {criarDecor} from "./casa-decor.mjs?v=20261227-casa-jornada";
+import {criarVisita} from './casa-visita.mjs?v=20261227-casa-jornada';
 import {loadHouseAsset,versionedAssetURL} from './asset-loader.mjs?v=20261202-casa-warmup';
 import {buildOctreeCooperatively,createYieldBudget,yieldMainThread} from './async-octree.mjs?v=20261014-http-parallel-v3';
 
@@ -553,7 +553,7 @@ window.__hero={casaUniforms,get decor(){return decor;},get visita(){return visit
  embedding,
  get visualReady(){return !!window.__visualReady;},get playerReady(){return playerReady;},get playerError(){return playerLoadFailure;},ensurePlayerReady,
  get interactions(){return interactions;},get interactionMetadata(){return interactionMetadata;},get jump(){return jumpController;},get seatedFeet(){return seatedFootPlacement;},
- sampleHero:sample,heroDuration:HERO_SECONDS,
+ sampleHero:sample,heroDuration:HERO_SECONDS,olhar(y,p=0){yaw=y;pitch=p;},
  get mode(){return mode;},get heroCompleted(){return heroCompleted;},get progress(){return progress;},get introElapsed(){return introElapsed;},get walkBlend(){return walkBlend;},get idleTime(){return idleAction?.time||0;},
  setProgress(p){setMode('scroll');window.scrollTo(0,p*(document.documentElement.scrollHeight-innerHeight));},
  metrics(){return{triangles:renderer.info.render.triangles,calls:renderer.info.render.calls,textures:renderer.info.memory.textures,position:camera.position.toArray(),player:player.position.toArray(),collisionTriangles:collisionTriangleCount,walkBlend,runBlend,jumpBlend,jump:jumpController?.metrics(),speed:velocity.length(),walkSpeed:WALK_SPEED,runSpeed:RUN_SPEED,cameraMode,eyeHeight:interactions?.getEyeHeight(EYE_HEIGHT)??EYE_HEIGHT,eyeY:eyeSpring.value,blockedLastMove,interaction:interactions?.getState().state||'idle',animations:mixer?._actions.map(a=>a.getClip().name)||[],assetAnimations:[...playerClipNames]};}
@@ -652,7 +652,9 @@ try{
  startLoadStage('partition');const spatialPartition=await partitionStaticScene(house.scene);window.__scenePartition=spatialPartition;endLoadStage('partition');
  environmentRoot=new THREE.Group();environmentRoot.name='CASA_Environment';environmentRoot.add(house.scene);scene.add(environmentRoot);vehicleBounds=new THREE.Box3().setFromObject(embeddedVehicle).expandByScalar(.08);
  await carregarLuz({renderer,pmrem});melhorarMateriais(environmentRoot);
- decor=await criarDecor({raiz:environmentRoot,gltf:loader,api:{camera,jogador:player.position,primeiraPessoa:()=>cameraMode==='first'}});environmentRoot.add(decor.grupo);environmentRoot.updateMatrixWorld(true);
+ decor=await criarDecor({raiz:environmentRoot,gltf:loader,api:{camera,jogador:player.position,primeiraPessoa:()=>cameraMode==='first',
+  explorando:()=>mode==='free',andando:()=>velocity.length()>.25,arrastando:()=>!!pointer,definirVista:setViewMode,visita:()=>visita,
+  olhar(y,p,k){yaw+=Math.atan2(Math.sin(y-yaw),Math.cos(y-yaw))*k;pitch+=(p-pitch)*k;}}});environmentRoot.add(decor.grupo);environmentRoot.updateMatrixWorld(true);
  {const led=new Set();environmentRoot.traverse(o=>{if(o.isMesh)for(const m of [].concat(o.material))if(m.name==='MAT_LED_Warm')led.add(m);});
   visita=criarVisita({renderer,scene,sun,hemisferio,pmrem,led:[...led],ceu:{...sky.material.uniforms,malha:sky},marcarSombra:()=>{sun.shadow.needsUpdate=true;},marcarMovimento:()=>{lastVisualMotion=performance.now();}});}
  environmentRoot.traverse(o=>{
