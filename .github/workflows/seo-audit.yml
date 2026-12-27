@@ -13,6 +13,7 @@ on:
       - 'motion-transitions/**'
       - 'servicos/**'
       - 'sobre/**'
+      - 'política-de-privacidade/**'
       - 'sitemap.xml'
       - 'robots.txt'
       - 'llms.txt'
@@ -112,6 +113,7 @@ jobs:
               "landing-pages/index.html": base + "landing-pages/",
           })
 
+          pages["política-de-privacidade/index.html"] = base + "pol%C3%ADtica-de-privacidade/"
           pages["motion-transitions/index.html"] = base + "motion-transitions/"
           pages["video-ia/comerciais-com-ia/index.html"] = base + "video-ia/comerciais-com-ia/"
           errors = []
