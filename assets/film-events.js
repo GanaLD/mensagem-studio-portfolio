@@ -30,7 +30,9 @@
     }
     video.addEventListener('timeupdate', progress);
   }
-  document.querySelector('a.download')?.addEventListener('click', () =>
-    track('installer_download_click', { product: 'Motion Transitions', version: '0.9.0' }));
+  document.querySelector('a.download')?.addEventListener('click', event => {
+    const version = event.currentTarget.pathname.match(/Motion-Transitions-(\d+\.\d+\.\d+)\.exe$/i)?.[1];
+    track('installer_download_click', { product: 'Motion Transitions', ...(version ? { version } : {}) });
+  });
   // Direct WhatsApp links are handled once by analytics-config.js.
 })();

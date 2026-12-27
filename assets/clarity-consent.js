@@ -42,7 +42,7 @@
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-label', 'Preferências de análise de navegação');
     Object.assign(banner.style, {
-      position: 'fixed', left: '16px', bottom: '48px', zIndex: '2147483000',
+      position: 'fixed', left: '16px', bottom: 'calc(68px + env(safe-area-inset-bottom, 0px))', maxHeight: 'calc(100dvh - 92px)', overflowY: 'auto', zIndex: '2147483000',
       width: 'min(410px, calc(100vw - 32px))', padding: '17px', borderRadius: '12px',
       background: 'rgba(12,12,12,.96)', border: '1px solid rgba(255,218,39,.45)',
       color: '#fff', boxShadow: '0 12px 35px rgba(0,0,0,.5)',
@@ -87,7 +87,9 @@
       borderRadius: '6px', padding: '5px 8px', font: '11px Arial, sans-serif', cursor: 'pointer'
     });
     privacy.addEventListener('click', showChoices);
-    document.body.appendChild(privacy);
+    const dock = document.querySelector('.ms-sound-dock');
+    if (dock) Object.assign(privacy.style, {position:'static', minHeight:'36px', zIndex:'auto'});
+    (dock || document.body).appendChild(privacy);
     const choice = read();
     if (choice === 'accepted') activate();
     else if (choice !== 'rejected') showChoices();

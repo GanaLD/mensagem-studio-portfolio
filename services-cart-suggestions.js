@@ -8,6 +8,7 @@
 
   const style=document.createElement('style');
   style.textContent=`
+    .ms-cart-suggestion small{display:block;margin-top:4px;color:#ffda27;font-size:12px}
     .ms-cart-suggestions{margin:20px 0 4px;padding:18px;border:1px solid rgba(255,218,39,.20);border-radius:16px;background:linear-gradient(145deg,rgba(255,218,39,.07),rgba(255,255,255,.02))}
     .ms-cart-suggestions-head{display:flex;justify-content:space-between;gap:14px;align-items:end;margin-bottom:12px}.ms-cart-suggestions-head strong{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff9e8}.ms-cart-suggestions-head small{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#ffda27}
     .ms-cart-suggestion-list{display:grid;gap:8px}.ms-cart-suggestion{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:12px 13px;border:1px solid rgba(255,255,255,.10);border-radius:12px;background:rgba(255,255,255,.035);color:#f7f9fc;cursor:pointer;transition:.18s ease}.ms-cart-suggestion:hover,.ms-cart-suggestion:focus-visible{outline:none;border-color:rgba(255,218,39,.55);background:rgba(255,218,39,.08);transform:translateX(2px)}.ms-cart-suggestion span{min-width:0;font-size:12px;line-height:1.3}.ms-cart-suggestion b{font-size:18px;color:#ffda27;font-weight:500}.ms-cart-suggestions-empty{font-size:11px;line-height:1.5;color:#84909d}
@@ -48,15 +49,26 @@
     return host;
   }
   function render(){
-    const host=ensureHost(),names=suggestionNames();
-    host.innerHTML=`<div class="ms-cart-suggestions-head"><strong>Combine com</strong><small>Sugestões de serviços</small></div>`+(names.length?`<div class="ms-cart-suggestion-list">${names.map(name=>`<button class="ms-cart-suggestion" type="button" data-ms-suggest="${name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"><span>${name}</span><b>+</b></button>`).join('')}</div>`:`<div class="ms-cart-suggestions-empty">Seu orçamento já cobre as principais combinações sugeridas.</div>`);
+    const host=ensureHost();
+    host.hidden=!selectedNames().size;
+    if(host.hidden)return;
+    const names=suggestionNames();
+    const price=name=>{
+      const service=SERVICES.find(item=>normalize(item[1])===name);
+      return service?servicePrice(service):'';
+    };
+    host.innerHTML=`<div class="ms-cart-suggestions-head"><strong>Combine com</strong><small>Sugestões de serviços</small></div>`+(names.length?`<div class="ms-cart-suggestion-list">${names.map(name=>`<button class="ms-cart-suggestion" type="button" data-ms-suggest="${name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"><span>${name}<small>${price(name)}</small></span><b>+</b></button>`).join('')}</div>`:`<div class="ms-cart-suggestions-empty">Seu orçamento já cobre as principais combinações sugeridas.</div>`);
   }
   drawer.addEventListener('click',e=>{
     const btn=e.target.closest('[data-ms-suggest]');if(!btn)return;
     const name=normalize(btn.dataset.msSuggest),entry=catalogCards().find(c=>c.name===name);
-    if(entry?.add){entry.add.click();setTimeout(render,60)}
+    if(entry?.add&&!entry.add.disabled){
+      entry.add.click();
+      const row=[...items.querySelectorAll('.item')].find(item=>normalize(item.querySelector('strong')?.textContent)===name);
+      row?.querySelector('[data-plus]')?.focus();
+    }
   });
-  document.querySelector('#cartBtn')?.addEventListener('click',()=>setTimeout(render,40));
+  new MutationObserver(()=>{if(drawer.classList.contains('open'))render()}).observe(drawer,{attributes:true,attributeFilter:['class']});
   new MutationObserver(()=>{if(drawer.classList.contains('open'))render()}).observe(items,{childList:true,subtree:true});
   render();
 })();
