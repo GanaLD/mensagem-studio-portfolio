@@ -55,7 +55,7 @@
   left:0;
   top:0;
   width:clamp(138px,12vw,188px);
-  color:#f4f5ef;
+  color:#f4f4f4;
   text-decoration:none;
   opacity:var(--ms-card-opacity);
   pointer-events:auto;
@@ -124,7 +124,7 @@
   position:absolute;
   inset:0;
   pointer-events:none;
-  background:linear-gradient(180deg,transparent 58%,rgba(3,6,5,.34));
+  background:linear-gradient(180deg,transparent 58%,rgba(5,5,5,.34));
 }
 .ms-holo-card__media img{
   display:block;

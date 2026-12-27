@@ -128,7 +128,7 @@
   const style = document.createElement('style');
   style.id = 'ms-global-ui-style';
   style.textContent = `
-    :root{--ms-ui-lime:#ffda27;--ms-ui-royal:#2457ff;--ms-ui-royal-2:#173dcc;--ms-ui-fg:#f4f5ef;--ms-ui-muted:#aab0a3;--ms-ui-glass:rgba(8,10,8,.48);--ms-ui-line:rgba(255,255,255,.16)}
+    :root{--ms-ui-lime:#ffda27;--ms-ui-royal:#164dda;--ms-ui-royal-2:#173dcc;--ms-ui-fg:#f4f4f4;--ms-ui-muted:#aeaeae;--ms-ui-glass:rgba(8,10,8,.48);--ms-ui-line:rgba(255,255,255,.16)}
     .ms-universal-menu-btn,.ms-sound-toggle,.ms-contact-close{font:inherit;color:var(--ms-ui-fg);appearance:none;-webkit-appearance:none}
     .ms-universal-menu-btn{position:fixed;z-index:100050;top:14px;left:14px;width:43px;height:43px;border:1px solid rgba(255,255,255,.20);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025));backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 1px rgba(255,218,39,.035) inset,0 8px 34px rgba(0,0,0,.28);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
     .ms-universal-menu-btn:hover,.ms-universal-menu-btn:focus-visible{outline:none;transform:translateY(-1px);border-color:rgba(255,218,39,.60);box-shadow:0 0 22px rgba(255,218,39,.13),0 8px 34px rgba(0,0,0,.32)}
@@ -137,14 +137,14 @@
 
     .ms-menu-overlay{position:fixed;z-index:100040;inset:0;display:flex;align-items:flex-start;justify-content:flex-start;padding:72px 18px 18px;background:rgba(2,4,3,.34);backdrop-filter:blur(24px) saturate(118%);-webkit-backdrop-filter:blur(24px) saturate(118%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease}
     .ms-menu-overlay.open{opacity:1;visibility:visible;pointer-events:auto}
-    .ms-menu-panel{width:min(760px,calc(100vw - 36px));max-height:calc(100vh - 90px);overflow:auto;border:1px solid rgba(255,255,255,.16);border-radius:24px;background:linear-gradient(145deg,rgba(7,9,7,.72),rgba(7,9,7,.43));box-shadow:0 34px 110px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.05);padding:18px 20px 20px;transform:translateY(-8px) scale(.985);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+    .ms-menu-panel{width:min(760px,calc(100vw - 36px));max-height:calc(100vh - 90px);overflow:auto;border:1px solid rgba(255,255,255,.16);border-radius:24px;background:linear-gradient(145deg,rgba(8,8,8,.72),rgba(8,8,8,.43));box-shadow:0 34px 110px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.05);padding:18px 20px 20px;transform:translateY(-8px) scale(.985);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
     .ms-menu-overlay.open .ms-menu-panel{transform:none}
     .ms-menu-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 5px 16px;color:var(--ms-ui-muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
     .ms-menu-list{display:grid}
-    .ms-menu-link{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 6px 17px;border-top:1px solid rgba(255,255,255,.10);font-weight:860;font-size:clamp(40px,7vw,82px);line-height:.88;letter-spacing:-.055em;text-transform:uppercase;color:rgba(244,245,239,.88);transition:color .18s ease,padding-left .18s ease,text-shadow .18s ease}
+    .ms-menu-link{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 6px 17px;border-top:1px solid rgba(255,255,255,.10);font-weight:860;font-size:clamp(40px,7vw,82px);line-height:.88;letter-spacing:-.055em;text-transform:uppercase;color:rgba(244,244,244,.88);transition:color .18s ease,padding-left .18s ease,text-shadow .18s ease}
     .ms-menu-link small{font-size:9px;letter-spacing:.16em;font-weight:700;color:rgba(255,218,39,.65);white-space:nowrap}
     .ms-menu-link:hover,.ms-menu-link:focus-visible,.ms-menu-link.active{outline:none;color:var(--ms-ui-lime);padding-left:14px;text-shadow:0 0 30px rgba(255,218,39,.20)}
-    .ms-menu-link.pending{color:rgba(244,245,239,.48)}
+    .ms-menu-link.pending{color:rgba(244,244,244,.48)}
     .ms-menu-pending-note{min-height:18px;padding:14px 6px 2px;color:var(--ms-ui-lime);font-size:9px;letter-spacing:.13em;text-transform:uppercase;opacity:0;transition:opacity .2s ease}
     .ms-menu-pending-note.show{opacity:1}
     .ms-menu-quote{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:14px 16px;border:1px solid rgba(255,218,39,.34);border-radius:16px;background:linear-gradient(145deg,rgba(255,218,39,.11),rgba(255,255,255,.025));color:var(--ms-ui-lime);font-size:10px;letter-spacing:.14em;font-weight:850;text-transform:uppercase;box-shadow:0 0 22px rgba(255,218,39,.07),inset 0 1px rgba(255,255,255,.07);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
@@ -159,20 +159,20 @@
     .ms-quote-fab:hover,.ms-quote-fab:focus-visible{outline:none;transform:translateY(-2px);border-color:rgba(176,193,255,.90);background:linear-gradient(145deg,rgba(46,99,255,.46),rgba(24,63,207,.25) 58%,rgba(255,255,255,.075));box-shadow:0 16px 38px rgba(0,0,0,.34),0 0 38px rgba(36,87,255,.30),inset 0 1px 0 rgba(255,255,255,.36),inset 0 -1px 0 rgba(36,87,255,.22)}
     body[data-page="servicos"].ms-global-ui-mounted #cartBtn{visibility:hidden!important;pointer-events:none!important}
 
-    .ms-sound-toggle{position:fixed;z-index:100030;left:16px;bottom:16px;min-width:50px;height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(7,9,7,.46);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-size:9px;letter-spacing:.13em;text-transform:uppercase;box-shadow:0 8px 28px rgba(0,0,0,.28);transition:.2s ease}
+    .ms-sound-toggle{position:fixed;z-index:100030;left:16px;bottom:16px;min-width:50px;height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(8,8,8,.46);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-size:9px;letter-spacing:.13em;text-transform:uppercase;box-shadow:0 8px 28px rgba(0,0,0,.28);transition:.2s ease}
     .ms-sound-toggle:hover,.ms-sound-toggle:focus-visible{outline:none;border-color:rgba(255,218,39,.58);box-shadow:0 0 20px rgba(255,218,39,.10),0 8px 28px rgba(0,0,0,.32)}
     .ms-sound-toggle .icon{width:14px;height:14px;display:grid;place-items:center;color:var(--ms-ui-lime)}
     .ms-sound-toggle.muted{opacity:.62}
 
     .ms-contact-overlay{position:fixed;z-index:100060;inset:0;display:grid;place-items:center;padding:20px;background:rgba(2,3,2,.36);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease}
     .ms-contact-overlay.open{opacity:1;visibility:visible;pointer-events:auto}
-    .ms-contact-card{position:relative;width:min(620px,100%);border:1px solid rgba(255,218,39,.30);border-radius:28px;padding:clamp(32px,5vw,48px);background:linear-gradient(145deg,rgba(18,22,17,.68),rgba(5,8,6,.52));backdrop-filter:blur(28px) saturate(135%);-webkit-backdrop-filter:blur(28px) saturate(135%);box-shadow:0 34px 120px rgba(0,0,0,.58),0 0 42px rgba(255,218,39,.12),inset 0 1px rgba(255,255,255,.10),inset 0 0 42px rgba(255,218,39,.035);transform:translateY(14px) scale(.975);transition:transform .32s cubic-bezier(.2,.85,.2,1),border-color .25s ease,box-shadow .25s ease;overflow:hidden}
+    .ms-contact-card{position:relative;width:min(620px,100%);border:1px solid rgba(255,218,39,.30);border-radius:28px;padding:clamp(32px,5vw,48px);background:linear-gradient(145deg,rgba(21,21,21,.68),rgba(7,7,7,.52));backdrop-filter:blur(28px) saturate(135%);-webkit-backdrop-filter:blur(28px) saturate(135%);box-shadow:0 34px 120px rgba(0,0,0,.58),0 0 42px rgba(255,218,39,.12),inset 0 1px rgba(255,255,255,.10),inset 0 0 42px rgba(255,218,39,.035);transform:translateY(14px) scale(.975);transition:transform .32s cubic-bezier(.2,.85,.2,1),border-color .25s ease,box-shadow .25s ease;overflow:hidden}
     .ms-contact-overlay.open .ms-contact-card{transform:none;border-color:rgba(255,218,39,.44);box-shadow:0 34px 120px rgba(0,0,0,.58),0 0 54px rgba(255,218,39,.16),inset 0 1px rgba(255,255,255,.11),inset 0 0 46px rgba(255,218,39,.04)}
     .ms-contact-card:before{content:"";position:absolute;inset:-45% -20%;background:radial-gradient(circle at 16% 15%,rgba(255,218,39,.10),transparent 30%),linear-gradient(110deg,transparent 34%,rgba(255,255,255,.055) 48%,transparent 62%);pointer-events:none;transform:translateX(-18%);opacity:.85}
     .ms-contact-close{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.20);background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;font-size:18px;display:grid;place-items:center;box-shadow:0 0 18px rgba(255,218,39,.06);transition:.2s ease}
     .ms-contact-close:hover,.ms-contact-close:focus-visible{outline:none;border-color:rgba(255,218,39,.58);color:var(--ms-ui-lime);box-shadow:0 0 22px rgba(255,218,39,.12)}
     .ms-contact-card h2{position:relative;z-index:1;margin:0 0 20px;padding-right:52px;font-size:clamp(34px,4.6vw,56px);line-height:.94;letter-spacing:-.045em;text-transform:uppercase;max-width:14ch;color:var(--ms-ui-fg);text-wrap:balance}
-    .ms-contact-card p{position:relative;z-index:1;margin:0 0 28px;color:#c9cec3;font-size:14px;line-height:1.62;max-width:50ch}
+    .ms-contact-card p{position:relative;z-index:1;margin:0 0 28px;color:#cccccc;font-size:14px;line-height:1.62;max-width:50ch}
     .ms-contact-actions{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .ms-glass-cta{position:relative;min-height:60px;border:1px solid rgba(255,218,39,.26);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.115),rgba(255,255,255,.03));backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);display:flex;align-items:center;justify-content:center;gap:0;padding:0 20px;font-size:10px;letter-spacing:.13em;font-weight:850;text-transform:uppercase;color:var(--ms-ui-fg);overflow:hidden;box-shadow:inset 0 1px rgba(255,255,255,.08),0 0 18px rgba(255,218,39,.045);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
     .ms-glass-cta:before{content:"";position:absolute;inset:-80% -30%;background:linear-gradient(100deg,transparent 34%,rgba(255,218,39,.22) 48%,transparent 62%);transform:translateX(-58%);transition:transform .55s ease;pointer-events:none}
@@ -183,18 +183,18 @@
 
     /* Compact YouTube soundtrack controller */
     .ms-sound-dock{position:fixed;z-index:100035;left:16px;bottom:16px;display:flex;align-items:center;gap:6px}
-    .ms-sound-dock .ms-sound-toggle{position:static;left:auto;bottom:auto;min-width:68px;height:38px;padding:0 11px;border-color:rgba(255,255,255,.18);background:rgba(7,9,7,.54);gap:7px}
+    .ms-sound-dock .ms-sound-toggle{position:static;left:auto;bottom:auto;min-width:68px;height:38px;padding:0 11px;border-color:rgba(255,255,255,.18);background:rgba(8,8,8,.54);gap:7px}
     .ms-sound-dock .ms-sound-toggle .icon{width:16px;height:16px;display:grid;place-items:center;color:var(--ms-ui-lime)}
     .ms-sound-dock .ms-sound-toggle .icon svg{width:15px;height:15px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .ms-sound-dock .ms-sound-toggle .label{display:inline;font-size:9px;letter-spacing:.14em;font-weight:800}
     .ms-sound-dock .ms-sound-toggle.muted{opacity:.60}
-    .ms-sound-more{width:38px;height:38px;padding:0;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(7,9,7,.54);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;place-items:center;cursor:pointer;color:var(--ms-ui-fg);box-shadow:0 8px 28px rgba(0,0,0,.28);transition:.2s ease}
+    .ms-sound-more{width:38px;height:38px;padding:0;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(8,8,8,.54);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;place-items:center;cursor:pointer;color:var(--ms-ui-fg);box-shadow:0 8px 28px rgba(0,0,0,.28);transition:.2s ease}
     .ms-sound-more:hover,.ms-sound-more:focus-visible,.ms-sound-more[aria-expanded="true"]{outline:none;border-color:rgba(255,218,39,.58);box-shadow:0 0 20px rgba(255,218,39,.10),0 8px 28px rgba(0,0,0,.32)}
     .ms-sound-more .dots{display:flex;gap:3px;align-items:center;justify-content:center}
     .ms-sound-more .dots i{display:block;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.84}
-    .ms-sound-panel{position:absolute;left:0;bottom:46px;width:220px;padding:12px;border:1px solid rgba(255,255,255,.17);border-radius:15px;background:linear-gradient(145deg,rgba(7,9,7,.88),rgba(7,9,7,.72));backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%);box-shadow:0 20px 54px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.045);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(7px) scale(.98);transform-origin:0 100%;transition:opacity .18s ease,visibility .18s ease,transform .18s ease}
+    .ms-sound-panel{position:absolute;left:0;bottom:46px;width:220px;padding:12px;border:1px solid rgba(255,255,255,.17);border-radius:15px;background:linear-gradient(145deg,rgba(8,8,8,.88),rgba(8,8,8,.72));backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%);box-shadow:0 20px 54px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.045);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(7px) scale(.98);transform-origin:0 100%;transition:opacity .18s ease,visibility .18s ease,transform .18s ease}
     .ms-sound-panel.open{opacity:1;visibility:visible;pointer-events:auto;transform:none}
-    .ms-sound-track{min-width:0;margin:0 0 10px;padding:0 2px 9px;border-bottom:1px solid rgba(255,255,255,.09);font-size:9px;line-height:1.35;letter-spacing:.06em;color:#d8dcd3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ms-sound-track{min-width:0;margin:0 0 10px;padding:0 2px 9px;border-bottom:1px solid rgba(255,255,255,.09);font-size:9px;line-height:1.35;letter-spacing:.06em;color:#dadada;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .ms-sound-volume{display:grid;grid-template-columns:15px minmax(0,1fr) 25px;align-items:center;gap:8px;margin-bottom:10px;color:var(--ms-ui-muted);font-size:8px;letter-spacing:.08em}
     .ms-sound-volume svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .ms-sound-volume input{width:100%;height:16px;margin:0;accent-color:var(--ms-ui-lime);cursor:pointer}
@@ -243,7 +243,7 @@
       flex:0 0 auto!important;
     }
     .ms-rubber-topnav-legacy[aria-hidden="true"]:has(+ #ms-rubber-topnav-root [role="radio"]){display:none!important}
-    #ms-rubber-topnav-root .rubber-segment__thumb .rubber-segment__copy{color:#04130d!important}
+    #ms-rubber-topnav-root .rubber-segment__thumb .rubber-segment__copy{color:#132348!important}
     html.ms-topnav-no-active #ms-rubber-topnav-root .rubber-segment__thumb{
       opacity:0!important;
     }
@@ -259,8 +259,8 @@
 
   // Actual React Bits RubberSegment top navigation.
   // This loads the bundle built from the installed @react-bits/RubberSegment-JS-CSS component.
-  const topNavCssHref = ROOT + 'assets/react-bits-rubber-topnav/rubber-segment-topnav.css?v=20260923-r43';
-  const topNavJsSrc = ROOT + 'assets/react-bits-rubber-topnav/rubber-segment-topnav.js?v=20260923-r43';
+  const topNavCssHref = ROOT + 'assets/react-bits-rubber-topnav/rubber-segment-topnav.css?v=20261206-paleta-marca';
+  const topNavJsSrc = ROOT + 'assets/react-bits-rubber-topnav/rubber-segment-topnav.js?v=20261206-paleta-marca';
 
   if(!document.querySelector('link[data-ms-rubber-topnav]')){
     const topNavCss = document.createElement('link');
@@ -283,7 +283,7 @@
   if(!document.querySelector('link[data-ms-carousel-glass-buttons-v2],link[href*="ms-carousel-glass-buttons-v2.css"]')){
     const buttonCss=document.createElement('link');
     buttonCss.rel='stylesheet';
-    buttonCss.href=ROOT+'assets/ms-carousel-glass-buttons-v2.css?v=20260923-r43';
+    buttonCss.href=ROOT+'assets/ms-carousel-glass-buttons-v2.css?v=20261206-paleta-marca';
     buttonCss.dataset.msCarouselGlassButtonsV2='1';
     document.head.appendChild(buttonCss);
   }

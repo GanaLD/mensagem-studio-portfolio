@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--bg:#080b09;--panel:#111b31;--panel2:#132348;--line:rgba(230,241,228,.14);--ink:#f4f7f2;--muted:#aab5aa;--lime:#ffda27;--yellow:#f6d85b;--blue:#315be8;--blue2:#6f8bff;--max:1160px;--radius:26px}
+:root{color-scheme:dark;--bg:#0a0a0a;--panel:#111b31;--panel2:#132348;--line:rgba(238,238,238,.14);--ink:#f6f6f6;--muted:#b2b2b2;--lime:#ffda27;--yellow:#f6d85b;--blue:#315be8;--blue2:#6f8bff;--max:1160px;--radius:26px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:radial-gradient(ellipse at 12% 0,rgba(22,77,218,.12),transparent 38rem),radial-gradient(ellipse at 100% 25%,rgba(49,91,232,.09),transparent 34rem),var(--bg);color:var(--ink);font:400 16px/1.65 Inter,Arial,sans-serif;overflow-x:hidden}
@@ -23,7 +23,7 @@ h1,h2{font-family:"Fugaz One",Inter,Arial,sans-serif;font-weight:400;letter-spac
 h1{font-size:clamp(42px,7vw,84px);margin:20px 0 24px;max-width:780px}
 h2{font-size:clamp(32px,5vw,58px);margin:16px 0 22px}
 h3{font-size:20px;line-height:1.25;margin:0 0 12px}
-.lead{font-size:clamp(17px,1.7vw,20px);line-height:1.7;color:#d4ddd3;max-width:640px}
+.lead{font-size:clamp(17px,1.7vw,20px);line-height:1.7;color:#dadada;max-width:640px}
 .muted{color:var(--muted)}
 .hero-actions,.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 20px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.015em;transition:transform .2s ease,border-color .2s ease,background .2s ease;cursor:pointer}
@@ -34,7 +34,7 @@ h3{font-size:20px;line-height:1.25;margin:0 0 12px}
 .hero-media,.media-frame,.demo-frame{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:#111b31;box-shadow:0 25px 80px rgba(0,0,0,.32)}
 .hero-media{aspect-ratio:4/5;max-height:640px}
 .hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover}
-.media-caption{position:absolute;left:16px;right:16px;bottom:16px;padding:11px 14px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(5,8,6,.68);backdrop-filter:blur(16px);font-size:11px;color:#e8eee6}
+.media-caption{position:absolute;left:16px;right:16px;bottom:16px;padding:11px 14px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(7,7,7,.68);backdrop-filter:blur(16px);font-size:11px;color:#ececec}
 .lp-section{padding:clamp(68px,9vw,112px) 0;border-top:1px solid rgba(255,255,255,.07)}
 .section-head{max-width:740px;margin-bottom:34px}
 .section-head p{color:var(--muted);max-width:650px;margin-bottom:0}
@@ -65,7 +65,7 @@ h3{font-size:20px;line-height:1.25;margin:0 0 12px}
 .price{font-family:"Fugaz One",Inter,sans-serif;font-size:clamp(34px,4vw,46px);line-height:1;margin:8px 0}
 .price small{font:500 12px/1.3 Inter,Arial,sans-serif;color:var(--muted)}
 .price-card .button{margin-top:auto;align-self:flex-start}
-.notice{margin-top:20px;padding:16px 18px;border-left:2px solid var(--yellow);background:rgba(246,216,91,.055);color:#d4d6c9;font-size:12px}
+.notice{margin-top:20px;padding:16px 18px;border-left:2px solid var(--yellow);background:rgba(246,216,91,.055);color:#d5d5d5;font-size:12px}
 .faq-list{display:grid;gap:10px}
 .faq-item{padding:0 20px}
 .faq-item summary{cursor:pointer;list-style:none;padding:19px 30px 19px 0;font-weight:700;position:relative}
@@ -80,7 +80,7 @@ h3{font-size:20px;line-height:1.25;margin:0 0 12px}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px}
 .footer-links{display:flex;gap:18px;flex-wrap:wrap}
 .footer-links a{text-underline-offset:4px}
-.small-note{font-size:11px;color:#929e92}
+.small-note{font-size:11px;color:#9b9b9b}
 .inline-highlight{color:var(--yellow)}
 @media(max-width:900px){.hero{grid-template-columns:1fr minmax(260px,.72fr);gap:28px}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.cross-sell{align-items:flex-start;flex-direction:column}}
 @media(max-width:680px){.lp-shell{width:min(var(--max),calc(100% - 36px))}.lp-header{padding:18px 0}.header-note{display:none}.hero{grid-template-columns:1fr;padding:54px 0 58px;gap:30px}.hero-media{max-height:none;aspect-ratio:4/5}.hero-actions .button{flex:1 1 100%}h1{font-size:clamp(42px,13vw,66px)}.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.service-card,.step-card{padding:22px}.case-body{padding:19px}.case-media{aspect-ratio:9/12;max-height:560px}.demo-frame{min-height:280px;aspect-ratio:4/3}.demo-frame iframe{min-height:280px}.price-card{min-height:250px}.lp-section{padding:66px 0}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{gap:14px}.cross-sell .button{width:100%}}
@@ -88,6 +88,6 @@ h3{font-size:20px;line-height:1.25;margin:0 0 12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* 2026-11-02: commercial prices and honest scope comparisons */
-.price-card .price .original-price{display:block;font:500 13px/1.35 Inter,Arial,sans-serif;text-decoration:line-through;color:#9da99d;margin-bottom:7px}
+.price-card .price .original-price{display:block;font:500 13px/1.35 Inter,Arial,sans-serif;text-decoration:line-through;color:#a6a6a6;margin-bottom:7px}
 .price-card .price .discount-price{display:block;font:400 clamp(29px,3.4vw,42px)/1.15 'Fugaz One',Inter,Arial,sans-serif;color:var(--yellow)}
 .price-card .price small{display:block;margin-top:6px}

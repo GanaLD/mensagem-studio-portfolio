@@ -1,0 +1,99 @@
+/* Preview: fundo imersivo da marca (Projetos e Serviços).
+   Aurora em azul royal #164DDA e marinho #132348, um brilho mínimo de amarelo #FFDA27,
+   grade fina e granulação de filme. Fica atrás do conteúdo e nunca recebe clique. */
+.ms-fundo{
+  --ms-fundo-scroll:0;
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:clip;
+}
+.ms-fundo--fixed{position:fixed;z-index:-1}
+body:has(>.ms-fundo--fixed){isolation:isolate}
+/* largura total dentro de um host isolado com max-width (catálogo de Serviços):
+   fica acima do ::before do host (z -2) e abaixo dos cards */
+.ms-fundo--bleed{left:50%;right:auto;width:100vw;transform:translateX(-50%);z-index:-1}
+.ms-fundo__stage{
+  position:sticky;
+  top:0;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+}
+.ms-fundo--fixed .ms-fundo__stage{position:absolute;inset:0;height:100%}
+.ms-fundo__blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(70px);
+  will-change:transform;
+  mix-blend-mode:screen;
+}
+.ms-fundo__blob--a{
+  width:62vmax;height:62vmax;left:-18vmax;top:-22vmax;
+  background:radial-gradient(circle at 50% 50%,rgba(22,77,218,.42),rgba(22,77,218,.12) 46%,transparent 70%);
+  transform:translate3d(calc(var(--ms-fundo-scroll) * 14vw),calc(var(--ms-fundo-scroll) * 18vh),0);
+  animation:msFundoA 34s ease-in-out infinite alternate;
+}
+.ms-fundo__blob--b{
+  width:54vmax;height:54vmax;right:-20vmax;top:18vh;
+  background:radial-gradient(circle at 50% 50%,rgba(19,35,72,.85),rgba(19,35,72,.32) 48%,transparent 72%);
+  transform:translate3d(calc(var(--ms-fundo-scroll) * -10vw),calc(var(--ms-fundo-scroll) * -12vh),0);
+  animation:msFundoB 41s ease-in-out infinite alternate;
+}
+.ms-fundo__blob--c{
+  width:30vmax;height:30vmax;left:42%;bottom:-16vmax;
+  background:radial-gradient(circle at 50% 50%,rgba(255,218,39,.10),rgba(255,218,39,.03) 50%,transparent 72%);
+  transform:translate3d(calc(var(--ms-fundo-scroll) * -6vw),calc(var(--ms-fundo-scroll) * -20vh),0);
+  animation:msFundoC 28s ease-in-out infinite alternate;
+}
+.ms-fundo__grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:72px 72px;
+  background-position:center calc(var(--ms-fundo-scroll) * -180px);
+  -webkit-mask-image:radial-gradient(75% 65% at 50% 40%,#000 0,transparent 80%);
+  mask-image:radial-gradient(75% 65% at 50% 40%,#000 0,transparent 80%);
+}
+.ms-fundo__grain{
+  position:absolute;inset:-50%;
+  opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:msFundoGrain 1.2s steps(4) infinite;
+}
+.ms-fundo__vignette{
+  position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(3,5,10,.55) 100%);
+}
+@keyframes msFundoA{to{translate:6vw 8vh;scale:1.08}}
+@keyframes msFundoB{to{translate:-7vw 6vh;scale:.94}}
+@keyframes msFundoC{to{translate:-9vw -4vh;scale:1.12}}
+@keyframes msFundoGrain{
+  0%{transform:translate3d(0,0,0)}25%{transform:translate3d(-4%,3%,0)}
+  50%{transform:translate3d(3%,-5%,0)}75%{transform:translate3d(-2%,-2%,0)}100%{transform:translate3d(0,0,0)}
+}
+@media(max-width:650px){
+  .ms-fundo__blob{filter:blur(48px)}
+  .ms-fundo__grain{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .ms-fundo__blob,.ms-fundo__grain{animation:none!important}
+  .ms-fundo{--ms-fundo-scroll:0!important}
+}
+
+/* Spotlight nos cards (padrão Spotlight Card do React Bits, em CSS/JS puro):
+   um brilho suave segue o ponteiro dentro do card. Só em ponteiro fino. */
+.ms-spot__glow{
+  position:absolute;inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:6;
+  opacity:0;
+  transition:opacity .35s ease;
+  background:radial-gradient(420px circle at var(--ms-spot-x,50%) var(--ms-spot-y,50%),rgba(255,218,39,.09),rgba(22,77,218,.09) 42%,transparent 70%);
+}
+.ms-spot.is-lit>.ms-spot__glow{opacity:1}
+@media(hover:none),(pointer:coarse){.ms-spot__glow{display:none}}

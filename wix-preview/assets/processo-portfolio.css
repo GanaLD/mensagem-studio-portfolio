@@ -10,7 +10,7 @@
 #processo-criativo .stage-side button{color:var(--fg);font:inherit;font-size:11px;font-weight:800;text-align:left;cursor:pointer;min-height:44px}
 #processo-criativo .stage-side button.active{color:#ffda27;border-color:#ffda27}
 #processo-criativo .stage-side button:focus-visible{outline:2px solid #ffda27;outline-offset:2px}
-#processo-criativo .stage-note{position:absolute;background:rgba(4,5,4,.78);border:1px solid var(--line);padding:10px 12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#d4d7ce;pointer-events:none}
+#processo-criativo .stage-note{position:absolute;background:rgba(4,5,4,.78);border:1px solid var(--line);padding:10px 12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#d6d6d6;pointer-events:none}
   #processo-criativo .wrap{width:100%;max-width:none;padding-left:0;padding-right:0}
   #processo-criativo .section-head{width:min(1600px,100%);margin-left:auto;margin-right:auto;padding-left:var(--pad);padding-right:var(--pad)}
   #processo-criativo .section-head h2{max-width:12ch}

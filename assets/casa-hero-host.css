@@ -56,10 +56,10 @@ html.ms-casa-hero-enabled #hero {
   padding: 20px;
   transform: translateX(-50%);
   border: 1px solid rgba(255,218,39, .5);
-  background: linear-gradient(135deg, rgba(7, 14, 12, .9), rgba(9, 23, 20, .67));
+  background: linear-gradient(135deg, rgba(12, 12, 12, .9), rgba(20, 20, 20, .67));
   box-shadow: 0 0 24px rgba(255,218,39, .14), inset 0 0 18px rgba(22,77,218, .035);
   backdrop-filter: blur(12px);
-  color: #f4f5ef;
+  color: #f4f4f4;
   font-family: Inter, Arial, Helvetica, sans-serif;
   text-align: center;
   pointer-events: none;
@@ -93,8 +93,8 @@ html.ms-casa-hero-enabled #hero {
   min-height: 44px;
   padding: 12px 16px;
   border: 1px solid rgba(255,218,39, .45);
-  background: rgba(5, 14, 12, .8);
-  color: #f4f5ef;
+  background: rgba(12, 12, 12, .8);
+  color: #f4f4f4;
   font: 700 11px/1.2 Inter, Arial, Helvetica, sans-serif;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -105,7 +105,7 @@ html.ms-casa-hero-enabled #hero {
 
 .ms-casa-hero-actions .ms-casa-explore {
   background: #ffda27;
-  color: #10130b;
+  color: #121212;
   border-color: #ffda27;
 }
 

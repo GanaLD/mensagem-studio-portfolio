@@ -5,7 +5,7 @@
   overflow:visible;
   background:
     radial-gradient(80% 60% at 50% 0%,rgba(0,255,255,.055),transparent 64%),
-    linear-gradient(180deg,#050706 0%,#061016 48%,#050806 100%);
+    linear-gradient(180deg,#050706 0%,#061016 48%,#070707 100%);
 }
 
 .projects-shader.light-rays-react-bits-active::before{
