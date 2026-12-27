@@ -182,6 +182,7 @@
 
 
     /* Compact YouTube soundtrack controller */
+    body.ms-global-ui-mounted footer:is(.footer,.ms-site-footer){padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
     .ms-sound-dock{position:fixed;z-index:100035;left:16px;bottom:16px;display:flex;align-items:center;gap:6px}
     .ms-sound-dock .ms-sound-toggle{position:static;left:auto;bottom:auto;min-width:68px;height:38px;padding:0 11px;border-color:rgba(255,255,255,.18);background:rgba(8,8,8,.54);gap:7px}
     .ms-sound-dock .ms-sound-toggle .icon{width:16px;height:16px;display:grid;place-items:center;color:var(--ms-ui-lime)}
@@ -192,6 +193,7 @@
     .ms-sound-more:hover,.ms-sound-more:focus-visible,.ms-sound-more[aria-expanded="true"]{outline:none;border-color:rgba(255,218,39,.58);box-shadow:0 0 20px rgba(255,218,39,.10),0 8px 28px rgba(0,0,0,.32)}
     .ms-sound-more .dots{display:flex;gap:3px;align-items:center;justify-content:center}
     .ms-sound-more .dots i{display:block;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.84}
+    body.budget-open .ms-sound-dock{display:none}
     .ms-sound-panel{position:absolute;left:0;bottom:46px;width:220px;padding:12px;border:1px solid rgba(255,255,255,.17);border-radius:15px;background:linear-gradient(145deg,rgba(8,8,8,.88),rgba(8,8,8,.72));backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%);box-shadow:0 20px 54px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.045);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(7px) scale(.98);transform-origin:0 100%;transition:opacity .18s ease,visibility .18s ease,transform .18s ease}
     .ms-sound-panel.open{opacity:1;visibility:visible;pointer-events:auto;transform:none}
     .ms-sound-track{min-width:0;margin:0 0 10px;padding:0 2px 9px;border-bottom:1px solid rgba(255,255,255,.09);font-size:9px;line-height:1.35;letter-spacing:.06em;color:#dadada;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -738,9 +740,6 @@
       });
     }
 
-    if(el.id==='cartBtn'){
-      window.MSAnalytics.event('quote_open',{source:'cart_button'});
-    }
 
     if(el.tagName!=='A')return;
     const raw=el.getAttribute('href')||'';
@@ -754,20 +753,6 @@
         window.MSAnalytics.event('whatsapp_click',{source:'site',cta_type:'link',transport_type:'beacon'});
       }
       return;
-    }
-
-    if(url.hash==='#briefing'){
-      window.MSAnalytics.event('briefing_open',{
-        link_text:textLabel(el),
-        source:'link'
-      });
-    }
-
-    if(url.hash==='#orcamento'||url.searchParams.get('orcamento')==='1'){
-      window.MSAnalytics.event('quote_open',{
-        link_text:textLabel(el),
-        source:'link'
-      });
     }
 
     if(url.origin===location.origin&&/^\/portfolio\/[^/]+\/?$/.test(url.pathname)&&url.pathname!=='/portfolio/'){
@@ -798,13 +783,6 @@
       source:'page_view'
     });
   }
-  if(location.pathname.includes('/servicos/')){
-    if(location.hash==='#briefing')window.MSAnalytics.event('briefing_open',{source:'page_state'});
-    if(location.hash==='#orcamento'||new URLSearchParams(location.search).get('orcamento')==='1'){
-      window.MSAnalytics.event('quote_open',{source:'page_state'});
-    }
-  }
-
   document.documentElement.dataset.msGlobalUi=VERSION;
 })();
 // Load the Google Ads saved quote conversion handler on this entry page.

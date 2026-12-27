@@ -10,6 +10,43 @@
   const getValue = (id) => (document.getElementById(id)?.value || "").trim();
   let requestInProgress = false;
   let savedQuote = null;
+  const newQuote = document.getElementById("newQuote");
+  const drawer = document.getElementById("drawer");
+  const fields = ["clientName","clientEmail","brandName","deadline","details","marketingEmailOptIn","msAttributionConsent"];
+  function syncLock() {
+    const locked = requestInProgress || !!savedQuote;
+    if (drawer) drawer.toggleAttribute("data-locked",locked);
+    for (const id of fields) {
+      const control = document.getElementById(id);
+      if (control) control.disabled = locked;
+    }
+    for (const control of document.querySelectorAll("#items button, [data-add], [data-oferta-add], [data-ms-suggest]")) {
+      control.disabled = locked;
+    }
+    if (newQuote) {
+      newQuote.hidden = !savedQuote;
+      newQuote.disabled = requestInProgress;
+    }
+  }
+  if (newQuote) newQuote.onclick = () => {
+    if (requestInProgress || !savedQuote) return;
+    savedQuote = null;
+    for (const id of fields) {
+      const input = document.getElementById(id);
+      if (input.type === "checkbox") input.checked = false;
+      else input.value = "";
+    }
+    whatsappButton.hidden = true;
+    whatsappButton.classList.remove("send");
+    whatsappButton.textContent = "Falar no WhatsApp sem protocolo";
+    if (retryButton) retryButton.hidden = true;
+    sendButton.hidden = sendButton.disabled = false;
+    sendButton.removeAttribute("aria-hidden");
+    try { storage()?.removeItem("ms.quote.request"); } catch {}
+    setFeedback("", "");
+    syncLock();
+    window.resetQuoteCart();
+  };
 
   function selectedServices() {
     return Array.from(document.querySelectorAll("#items .item")).map((element) => ({
@@ -155,6 +192,7 @@
     const signal = globalThis.AbortSignal?.timeout?.(12000);
     let handedOff = false;
     requestInProgress = true;
+    syncLock();
     whatsappButton.disabled = true;
     sendButton.disabled = true;
     if (retryButton) retryButton.disabled = true;
@@ -192,10 +230,6 @@
         const retryable = [notices.studio, notices.customer].some((state) => state === "pending");
         retryButton.hidden = !retryable;
       }
-      for (const id of ["clientName", "clientEmail", "brandName", "deadline", "details", "marketingEmailOptIn", "msAttributionConsent"]) {
-        const control = document.getElementById(id);
-        if (control) control.disabled = true;
-      }
       sendButton.hidden = true;
       sendButton.setAttribute("aria-hidden", "true");
       if (startWhatsApp && (payload.services.length || payload.details || payload.email)) {
@@ -225,6 +259,7 @@
     } finally {
       if (!handedOff) closeWhatsApp(popup);
       requestInProgress = false;
+      syncLock();
       whatsappButton.disabled = false;
       if (!savedQuote) sendButton.disabled = false;
       if (startWhatsApp && savedQuote && !handedOff) whatsappButton.focus?.();

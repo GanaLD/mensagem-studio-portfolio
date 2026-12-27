@@ -34,8 +34,13 @@ function createHarness({ email = "cliente.teste@example.test", marketing = false
     } else controls[id] = value;
   }
   const button = () => ({ onclick: null, disabled: false, hidden: false, attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } });
+  const drawer = { toggleAttribute(key,value){ this[key]=value; } };
+  const newQuote = button();
+  const quantity = button();
   const send = button();
+  send.removeAttribute = key => delete send.attributes[key];
   const whatsapp = button();
+  whatsapp.classList = {remove(){}, add(){}};
   whatsapp.hidden = true;
   const retry = button();
   const status = { textContent: "", dataset: {} };
@@ -67,6 +72,7 @@ function createHarness({ email = "cliente.teste@example.test", marketing = false
   const order = [];
   const popups = [];
   const window = {
+    resetQuoteCart(){ order.push("reset"); },
     sessionStorage: { getItem(key) { return session.get(key) ?? null; }, setItem(key, value) { session.set(key, value); } },
     MSQuoteAttribution: attribution,
     MSAnalytics: { event(name, data) { events.push({ name, data }); } },
@@ -88,9 +94,9 @@ function createHarness({ email = "cliente.teste@example.test", marketing = false
   };
   const document = {
     getElementById(id) {
-      return ({ sendBtn: send, whatsappFallback: whatsapp, retryQuote: retry, quoteFeedback: status })[id] || controls[id] || null;
+      return ({ drawer, newQuote, sendBtn: send, whatsappFallback: whatsapp, retryQuote: retry, quoteFeedback: status })[id] || controls[id] || null;
     },
-    querySelectorAll(selector) { return selector === "#items .item" && hasService ? [item] : []; },
+    querySelectorAll(selector) { if(selector.startsWith("#items button"))return [quantity]; return selector === "#items .item" && hasService ? [item] : []; },
   };
   const context = {
     window, document, crypto: webcrypto, TextEncoder, fetch: fakeFetch,
@@ -98,7 +104,7 @@ function createHarness({ email = "cliente.teste@example.test", marketing = false
   };
   vm.runInNewContext(source, context);
   return {
-    send, whatsapp, retry, status, controls, posted, events, opened, order, popups,
+    drawer, newQuote, quantity, send, whatsapp, retry, status, controls, posted, events, opened, order, popups,
     fetchCount: () => fetchCalls,
     resolveFetch: (value) => resolveFetch(value),
   };
@@ -252,4 +258,29 @@ test("attribution requires explicit consent and a value, independent of marketin
     assert.equal("attribution" in missing.posted[0], false);
     assert.equal(missing.status.dataset.state, "success");
   }
+});
+
+test("a saved protocol keeps the original items until a new quote starts", async () => {
+  const h = createHarness();
+  await h.send.onclick();
+  assert.equal(h.quantity.disabled, true);
+  assert.equal(h.drawer["data-locked"], true);
+  assert.equal(h.newQuote.hidden, false);
+  h.newQuote.onclick();
+  assert.equal(h.order.at(-1), "reset");
+  assert.equal(h.quantity.disabled, false);
+  assert.equal(h.drawer["data-locked"], false);
+  assert.equal(h.whatsapp.hidden, true);
+  assert.equal(h.send.hidden, false);
+  assert.equal(h.controls.clientEmail.value, "");
+  assert.equal(h.events.filter(x=>x.name==="ads").length, 1);
+});
+
+test("a failed request leaves the cart editable", async () => {
+  const h = createHarness({response:()=>Response.json({}, {status:503})});
+  await h.send.onclick();
+  assert.equal(h.quantity.disabled, false);
+  assert.equal(h.drawer["data-locked"], false);
+  assert.equal(h.newQuote.hidden, true);
+  assert.equal(h.whatsapp.hidden, false);
 });

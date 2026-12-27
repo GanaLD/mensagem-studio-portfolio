@@ -76,7 +76,7 @@
 
     if ('MutationObserver' in window) {
       catalogObserver = new MutationObserver(() => prepare(catalog));
-      catalogObserver.observe(catalog, { childList:true, subtree:true });
+      catalogObserver.observe(catalog, { childList:true });
     }
   }
 

@@ -2125,7 +2125,7 @@ h1,h2,h3,.brand{font-family:var(--v4-futura)}
 .ms-menu-overlay{position:fixed!important;z-index:100040!important}
 </style>
 <link rel="stylesheet" href="./catalog-motion.css?v=20260915-r1-motion">
-<script defer src="./catalog-motion.js?v=20260915-r1-motion"></script>
+<script defer src="./catalog-motion.js?v=20261227-detalhes"></script>
 <script id="services-section-scroll-sync-v3">
 /* SERVICES_SECTION_SCROLL_SYNC_V3
    Rail follows the viewport with an immutable sentinel, layout spacer and sticky fallback. */
@@ -2351,6 +2351,23 @@ html,body{max-width:100%;overflow-x:clip}
 .drawer{
   z-index:200001 !important;
 }
+#drawer [hidden]{display:none!important}
+#drawer[data-locked] .ms-cart-suggestions{display:none}
+#drawer #newQuote{width:auto;margin:14px 0;padding:12px 16px}
+#drawer button:disabled{cursor:not-allowed;opacity:.65}
+#drawer .total:empty{display:none}
+#drawer .total{position:sticky;top:0;background:#0a0d13;z-index:2;padding:12px 0}
+#drawer :is(input,textarea,button){scroll-margin-block:68px}
+#drawer #sendBtn{position:sticky;bottom:0;z-index:2;background:#2457ff;color:white}
+#drawer #sendBtn:disabled{position:static}
+@media(max-height:520px){#drawer .total,#drawer #sendBtn{position:static}}
+.filters-wrap.has-overflow #rubber-segment-services-root{padding-inline:max(48px,var(--pad))}
+.filters-wrap .ms-category-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;display:grid;place-items:center;border:1px solid #ffffff38;color:#ffda27;background:#0c1b36;border-radius:50%;cursor:pointer}
+.ms-category-arrow:first-of-type{left:4px}
+.ms-category-arrow:last-of-type{right:4px}
+.ms-category-arrow[hidden]{display:none}
+.ms-category-arrow:disabled{opacity:.32;cursor:default}
+.ms-category-arrow:focus-visible{outline:2px solid #ffda27}
 body.budget-open #cartBtn{
   opacity:0 !important;
   visibility:hidden !important;
@@ -2480,7 +2497,7 @@ body.budget-open .filters-wrap.ms-rail-fixed{
 .ms-quote-feedback{font-size:12px;line-height:1.55;margin:10px 0 0;color:var(--muted2)}
 .ms-quote-feedback[data-state="error"]{color:#ff9a9a}
 .ms-quote-feedback[data-state="success"]{color:var(--green)}</style>
-<div class="shade" id="shade"></div><aside class="drawer" id="drawer" role="dialog" aria-modal="true" inert aria-label="Orçamento"><div class="dhead"><h2>Seu orçamento</h2><button class="close" id="closeBtn">Fechar</button></div><p class="drawer-intro">Escolha os serviços e conte sobre o projeto, se quiser. Para dar andamento ao orçamento, envie a mensagem pelo WhatsApp com o protocolo preenchido.</p><div class="items" id="items"></div><div class="total" id="total"></div><div class="fields"><label>Briefing</label><input id="clientName" placeholder="Seu nome"><label for="clientEmail" class="ms-email-label">E-mail para receber o comprovante (opcional)</label><input id="clientEmail" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="seuemail@exemplo.com" aria-label="E-mail para confirmação do recebimento"><input id="brandName" placeholder="Marca / empresa"><input id="deadline" placeholder="Prazo desejado"><textarea id="details" maxlength="5000" placeholder="Detalhes do projeto"></textarea><label class="ms-honeypot" aria-hidden="true">Deixe este campo vazio<input id="msWebsite" tabindex="-1" autocomplete="off"></label><label class="ms-marketing-consent" for="msAttributionConsent"><input id="msAttributionConsent" type="checkbox"><span>Autorizo o estúdio a guardar a origem e o identificador do anúncio junto ao pedido para medir quais campanhas geram vendas (opcional).</span></label><label class="ms-marketing-consent" for="marketingEmailOptIn"><input id="marketingEmailOptIn" type="checkbox"><span>Quero receber novidades, portfólio e ofertas por e-mail (opcional). A inscrição só será concluída após confirmação em um e-mail separado.</span></label><small class="ms-email-note">Seu pedido fica em ambiente privado. Se informar o e-mail, enviaremos apenas o comprovante de recebimento. O atendimento continua pelo WhatsApp. Marketing exige autorização e confirmação separadas.</small></div><p class="legal">Valores são estimativas iniciais. Escopo, prazo, volume e complexidade podem alterar o orçamento final.</p><button class="send" id="sendBtn" type="button">Registrar e continuar pelo WhatsApp</button><button class="ms-whatsapp-fallback" id="whatsappFallback" type="button" hidden>Falar no WhatsApp sem protocolo</button><button class="ms-whatsapp-fallback" id="retryQuote" type="button" hidden>Tentar novamente o envio das notificações</button><p class="ms-quote-feedback" id="quoteFeedback" role="status" aria-live="polite"></p></aside>
+<div class="shade" id="shade"></div><aside class="drawer" id="drawer" role="dialog" aria-modal="true" inert aria-label="Orçamento"><div class="dhead"><h2>Seu orçamento</h2><button class="close" id="closeBtn">Fechar</button></div><p class="drawer-intro">Escolha os serviços e conte sobre o projeto, se quiser. Para dar andamento ao orçamento, envie a mensagem pelo WhatsApp com o protocolo preenchido.</p><div class="items" id="items"></div><div class="total" id="total" role="status" aria-live="polite"></div><div class="fields"><label>Briefing</label><input id="clientName" placeholder="Seu nome"><label for="clientEmail" class="ms-email-label">E-mail para receber o comprovante (opcional)</label><input id="clientEmail" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="seuemail@exemplo.com" aria-label="E-mail para confirmação do recebimento"><input id="brandName" placeholder="Marca / empresa"><input id="deadline" placeholder="Prazo desejado"><textarea id="details" maxlength="5000" placeholder="Detalhes do projeto"></textarea><label class="ms-honeypot" aria-hidden="true">Deixe este campo vazio<input id="msWebsite" tabindex="-1" autocomplete="off"></label><label class="ms-marketing-consent" for="msAttributionConsent"><input id="msAttributionConsent" type="checkbox"><span>Autorizo o estúdio a guardar a origem e o identificador do anúncio junto ao pedido para medir quais campanhas geram vendas (opcional).</span></label><label class="ms-marketing-consent" for="marketingEmailOptIn"><input id="marketingEmailOptIn" type="checkbox"><span>Quero receber novidades, portfólio e ofertas por e-mail (opcional). A inscrição só será concluída após confirmação em um e-mail separado.</span></label><small class="ms-email-note">Seu pedido fica em ambiente privado. Se informar o e-mail, enviaremos apenas o comprovante de recebimento. O atendimento continua pelo WhatsApp. Marketing exige autorização e confirmação separadas.</small></div><p class="legal">Valores são estimativas iniciais. Escopo, prazo, volume e complexidade podem alterar o orçamento final.</p><button class="send" id="sendBtn" type="button">Registrar e continuar pelo WhatsApp</button><button class="ms-whatsapp-fallback" id="whatsappFallback" type="button" hidden>Falar no WhatsApp sem protocolo</button><button class="ms-whatsapp-fallback" id="retryQuote" type="button" hidden>Tentar novamente o envio das notificações</button><p class="ms-quote-feedback" id="quoteFeedback" role="status" aria-live="polite"></p><button type="button" class="close" id="newQuote" hidden>Novo orçamento</button></aside>
 <script>
 const SERVICES=[
 ['Social Media','Arte avulsa para post ou story',50],['Social Media','Carrossel com até 5 páginas',150],['Social Media','Pacote com 10 criativos',500],
@@ -2562,14 +2579,26 @@ const KEY='mensagem.quote.wix.v2',WA='5541999999937';let active='Todos',cart;try
 const SERVICE_ALIASES={'Modelo 3D Produto':'Modelo 3D de produto','Pack 4 Vídeos':'Pacote com 4 vídeos','Pacote 4 Reels':'Pacote com 4 Reels','HTML — sem domínio / sem publicação':'Landing Page Básica (1 página)','Landing Page HTML Essencial (até 3 seções)':'Landing Page Básica (1 página)','HTML + domínio publicado*':'Criação de sites','HTML + domínio publicado':'Criação de sites'};
 cart=cart.filter(x=>x&&x.n!=='Editor independente + HTML').map(x=>{const name=SERVICE_ALIASES[x.n]||x.n;const current=SERVICES.find(s=>s[1]===name);return current?{...x,n:current[1],c:current[0],p:current[2],exact:current[0]==='E-commerce'}:x});
 const filters=document.querySelector('#filters'),catalog=document.querySelector('#catalog'),drawer=document.querySelector('#drawer'),shade=document.querySelector('#shade'),items=document.querySelector('#items'),count=document.querySelector('#cartCount'),total=document.querySelector('#total');
-const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});const starting=n=>'A partir de '+brl(n);const categories=CATS.slice(1);
-function save(){localStorage.setItem(KEY,JSON.stringify(cart))}let quoteTrigger;
-function openDrawer(){
+const currency=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const brl=n=>currency.format(n);const starting=n=>'A partir de '+brl(n);const categories=CATS.slice(1);
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(cart))}catch{ /* Keep the in-memory cart usable. */ }
+}
+let quoteTrigger;
+function openDrawer(source='catalog'){
  if(drawer.classList.contains('open'))return;
  quoteTrigger=document.activeElement;
  drawer.inert=false;
  drawer.classList.add('open');shade.classList.add('open');document.body.classList.add('budget-open');document.body.style.overflow='hidden';document.getElementById('cartBtn')?.setAttribute('aria-expanded','true');
- document.getElementById('closeBtn').focus({preventScroll:true});
+ drawer.scrollTop=0;
+ const briefing=source==='briefing';
+ const name=document.getElementById('clientName');
+ if(briefing&&name&&!name.disabled)name.focus();
+ else document.getElementById('closeBtn').focus({preventScroll:true});
+ try{
+   window.MSAnalytics?.event('quote_open',{source});
+   if(briefing)window.MSAnalytics?.event('briefing_open',{source});
+ }catch{ /* Contact stays available without analytics. */ }
 }
 drawer.addEventListener('keydown',event=>{
  if(event.key!=='Tab')return;
@@ -2581,6 +2610,9 @@ drawer.addEventListener('keydown',event=>{
 });
 function closeDrawer(){
  if(!drawer.classList.contains('open'))return;
+ if(['#briefing','#orcamento'].includes(location.hash)){
+   history.replaceState(history.state,'',location.pathname+location.search);
+ }
  drawer.inert=true;
  drawer.classList.remove('open');shade.classList.remove('open');document.body.classList.remove('budget-open');document.body.style.overflow='';document.getElementById('cartBtn')?.setAttribute('aria-expanded','false');
  const target=quoteTrigger?.isConnected&&quoteTrigger!==document.body?quoteTrigger:document.querySelector('.ms-quote-fab');
@@ -2589,37 +2621,120 @@ function closeDrawer(){
 function servicePrice(s){return s[0]==='E-commerce'?brl(s[2]):starting(s[2])}
 const PROMO_REFERENCE={'Manual essencial':1500,'Manual completo':3000,'Modelo 3D de produto':200,'Produto + vídeo render animado':450,'Ambiente 3D + produto + render':800};const WEB_DE={'Landing Page Básica (1 página)':600,'Criação de sites':900,'Site completo + domínio e hospedagem':1500};const MOTION_DE={'Animação de logotipo':250,'Motion + VFX':350,'Pacote com 4 vídeos':800};function promoPair(previous,current,exact=false){return '<s>De: '+brl(previous)+'</s><span class="promo">Por: '+(exact?'':'a partir de ')+brl(current)+'</span>'}
 const CURRENT_PROMOS={"Arte avulsa para post ou story":90,"Carrossel com até 5 páginas":250,"Pacote com 10 criativos":800,"Reel básico de até 90 segundos":120,"Reel com motion, legendas e efeitos":280,"Pacote com 4 Reels":450,"Edição de vídeo PRO":600,"Montagem simples":80,"Composição publicitária":250,"Composição complexa":700,"Key visual de campanha":500,"Pacote visual de campanha":1000,"Direção de arte":800,"Vídeo IA Start (5–8 segundos)":100};
-const discountLabel=(previous,current)=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format((previous-current)*100/previous)+'% de desconto';
+const percent=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
+const discountLabel=(previous,current)=>percent.format((previous-current)*100/previous)+'% de desconto';
 function priceHTML(s){const previous=Object.hasOwn(CURRENT_PROMOS,s[1])?CURRENT_PROMOS[s[1]]:null;if(previous>s[2])return promoPair(previous,s[2])+'<span class="offer">'+discountLabel(previous,s[2])+'</span>';if(s[0]==='Web / HTML'&&Object.hasOwn(WEB_DE,s[1]))return promoPair(WEB_DE[s[1]],s[2]);if(Object.hasOwn(MOTION_DE,s[1]))return promoPair(MOTION_DE[s[1]],s[2])+'<span class="offer">50% de desconto</span>';if(s[0]==='E-commerce')return promoPair(s[2]*2,s[2],true)+'<span class="offer">Oferta E-commerce</span>';const reference=PROMO_REFERENCE[s[1]];return reference?promoPair(reference,s[2])+'<span class="offer">Condição de lançamento</span>':starting(s[2])}
 function renderFilters(){filters.innerHTML=CATS.map(c=>`<button class="chip ${c===active?'on':''}" data-cat="${c}">${c}</button>`).join('')}
-function detailHTML(s,i){const d=SERVICE_DETAILS[s[1]]||['','',''];return `<div class="expand-hint" aria-hidden="true"><span>Entenda este serviço</span><b>+</b></div><div class="card-details" id="service-details-${i}"><div class="card-details-inner"><div class="detail-list"><div class="detail-block"><strong>Seu problema</strong><p>${d[0]}</p></div><div class="detail-block"><strong>Como resolvemos</strong><p>${d[1]}</p></div><div class="detail-block delivery"><strong>O que você recebe</strong><p>${d[2]}</p></div></div></div></div>`}
-function cardHTML(s){const i=SERVICES.indexOf(s);return `<article class="card" data-service-card="${i}" tabindex="0" aria-expanded="false" aria-controls="service-details-${i}"><span class="cat">${s[0]}</span><h3>${s[1]}</h3>${detailHTML(s,i)}<div class="price">${priceHTML(s)}</div>${s[3]?`<small class="note">${s[3]}</small>`:''}<button class="add" data-add="${i}">Adicionar ao orçamento</button></article>`}
+function detailHTML(i){return `<div class="expand-hint" aria-hidden="true"><span>Entenda este serviço</span><b>+</b></div><div class="card-details" id="service-details-${i}"></div>`}
+function detailContent(s){const d=SERVICE_DETAILS[s[1]];return `<div class="card-details-inner"><div class="detail-list"><div class="detail-block"><strong>Seu problema</strong><p>${d[0]}</p></div><div class="detail-block"><strong>Como resolvemos</strong><p>${d[1]}</p></div><div class="detail-block delivery"><strong>O que você recebe</strong><p>${d[2]}</p></div></div></div>`}
+function cardHTML(s){const i=SERVICES.indexOf(s);return `<article class="card" data-service-card="${i}" tabindex="0" aria-expanded="false" aria-controls="service-details-${i}"><span class="cat">${s[0]}</span><h3>${s[1]}</h3>${detailHTML(i)}<div class="price">${priceHTML(s)}</div>${s[3]?`<small class="note">${s[3]}</small>`:''}<button class="add" data-add="${i}">Adicionar ao orçamento</button></article>`}
+const categoryLinks = new Map(Array.from(catalog.querySelectorAll('section.category[id]'),section=>[
+  section.id,section.querySelector('h2 a')?.outerHTML
+]));
 const landingLinks = new Map(
   Array.from(catalog.querySelectorAll('section.category[id]')).map(section => [
     section.id,
     section.querySelector('a.category-case[href$="/video-ia/"], a.category-case[href$="/landing-pages/"]')?.outerHTML || ''
   ])
 );
-function sectionHTML(cat,idx){const anchor=CAT_ANCHORS[cat],list=SERVICES.filter(s=>s[0]===cat),m=CAT_META[cat]||{title:cat,description:''},ref=CAT_REFERENCE[cat]||null;return `<section class="category" id="cat-${anchor}" data-service-category="${cat}"><div class="category-head"><span class="category-index">${String(idx+1).padStart(2,'0')} / ${categories.length}</span><h2>${m.title}</h2><p class="category-desc">${m.description}</p>${ref?`<a class="category-case" href="${ref.href}">${ref.label}</a>`:''}${landingLinks.get(`cat-${anchor}`) || ''}</div><div class="grid" data-count="${list.length}">${list.map(cardHTML).join('')}</div></section>`}
-function renderCatalog(){const shown=active==='Todos'?categories:[active];catalog.innerHTML=shown.map(cat=>sectionHTML(cat,categories.indexOf(cat))).join('')}
+function sectionHTML(cat,idx){const anchor=CAT_ANCHORS[cat],list=SERVICES.filter(s=>s[0]===cat),m=CAT_META[cat]||{title:cat,description:''},ref=CAT_REFERENCE[cat]||null;return `<section class="category" id="cat-${anchor}" data-service-category="${cat}"><div class="category-head"><span class="category-index">${String(idx+1).padStart(2,'0')} / ${categories.length}</span><h2>${categoryLinks.get(`cat-${anchor}`) || m.title}</h2><p class="category-desc">${m.description}</p>${ref?`<a class="category-case" href="${ref.href}">${ref.label}</a>`:''}${landingLinks.get(`cat-${anchor}`) || ''}</div><div class="grid" data-count="${list.length}">${list.map(cardHTML).join('')}</div></section>`}
+function renderCatalog(){const shown=active==='Todos'?categories:[active];catalog.innerHTML=shown.map(cat=>sectionHTML(cat,categories.indexOf(cat))).join('');
+ if(drawer.hasAttribute('data-locked'))catalog.querySelectorAll('[data-add]').forEach(btn=>btn.disabled=true);
+}
+function resetQuoteCart(){
+ cart=[];
+ renderCart();
+ drawer.scrollTop=0;
+ document.getElementById('clientName').focus();
+}
 function renderCart(){count.textContent=cart.reduce((a,x)=>a+x.q,0);items.innerHTML=cart.length?cart.map((x,i)=>`<div class="item"><div><strong>${x.n}</strong><br><small>${x.c} · ${x.exact?brl(x.p):starting(x.p)}</small></div><div class="qty"><button data-minus="${i}" aria-label="Diminuir quantidade — item ${i+1}">−</button><span>${x.q}</span><button data-plus="${i}" aria-label="Aumentar quantidade — item ${i+1}">+</button><button class="delete" data-del="${i}" aria-label="Remover — item ${i+1}">×</button></div></div>`).join(''):'<p class="legal">Nenhum serviço selecionado.</p>';const sum=cart.reduce((a,x)=>a+x.p*x.q,0);total.textContent=cart.length?'Estimativa inicial: '+brl(sum):'';save()}
 filters.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;active=b.dataset.cat;
+ if(location.hash.startsWith('#cat-'))history.replaceState(history.state,'',location.pathname+location.search+(active==='Todos'?'':'#cat-'+CAT_ANCHORS[active]));
  filters.querySelectorAll('[data-cat]').forEach(btn=>{
   btn.classList.toggle('on',btn===b);
   btn.setAttribute('aria-current',String(btn===b));
  });
  renderCatalog();window.scrollTo({top:Math.max(0,document.querySelector('.catalog').offsetTop-140),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})});
-function toggleServiceCard(card){if(!card)return;const willOpen=!card.classList.contains('is-open');catalog.querySelectorAll('.card.is-open').forEach(other=>{if(other!==card){other.classList.remove('is-open');other.setAttribute('aria-expanded','false')}});card.classList.toggle('is-open',willOpen);card.setAttribute('aria-expanded',String(willOpen))}
-catalog.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){const s=SERVICES[+b.dataset.add],existing=cart.find(x=>x.n===s[1]);existing?existing.q++:cart.push({c:s[0],n:s[1],p:s[2],q:1,exact:s[0]==='E-commerce'});renderCart();openDrawer();return}const card=e.target.closest('[data-service-card]');if(card)toggleServiceCard(card)});
+function toggleServiceCard(card){
+ if(!card)return;
+ const willOpen=!card.classList.contains('is-open');
+ const details=card.querySelector('.card-details');
+ if(willOpen && !details.firstElementChild)details.innerHTML=detailContent(SERVICES[Number(card.dataset.serviceCard)]);
+ catalog.querySelectorAll('.card.is-open').forEach(other=>{if(other!==card){other.classList.remove('is-open');other.setAttribute('aria-expanded','false')}});card.classList.toggle('is-open',willOpen);card.setAttribute('aria-expanded',String(willOpen))}
+catalog.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){if(drawer.hasAttribute('data-locked')){openDrawer('saved');return}const s=SERVICES[+b.dataset.add],existing=cart.find(x=>x.n===s[1]);existing?existing.q++:cart.push({c:s[0],n:s[1],p:s[2],q:1,exact:s[0]==='E-commerce'});renderCart();openDrawer();return}const card=e.target.closest('[data-service-card]');if(card)toggleServiceCard(card)});
 catalog.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-service-card]')){e.preventDefault();toggleServiceCard(e.target)}});
-items.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const raw=b.dataset.plus??b.dataset.minus??b.dataset.del;if(raw===undefined)return;const i=+raw;if(b.dataset.plus!==undefined)cart[i].q++;if(b.dataset.minus!==undefined)cart[i].q=Math.max(1,cart[i].q-1);if(b.dataset.del!==undefined)cart.splice(i,1);renderCart();
+items.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||drawer.hasAttribute('data-locked'))return;const raw=b.dataset.plus??b.dataset.minus??b.dataset.del;if(raw===undefined)return;const i=+raw;if(b.dataset.plus!==undefined)cart[i].q++;if(b.dataset.minus!==undefined)cart[i].q=Math.max(1,cart[i].q-1);if(b.dataset.del!==undefined)cart.splice(i,1);renderCart();
  const row=items.querySelectorAll('.item')[Math.min(i,cart.length-1)];
  (row?.querySelector(b.hasAttribute('data-plus')?'[data-plus]':b.hasAttribute('data-minus')?'[data-minus]':'[data-del]')||document.getElementById('closeBtn')).focus({preventScroll:true})});
-document.getElementById('heroQuote').onclick=openDrawer;
-document.querySelector('#cartBtn').onclick=openDrawer;document.querySelector('#closeBtn').onclick=closeDrawer;shade.onclick=closeDrawer;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
-function jumpToHash(){const id=decodeURIComponent(location.hash.slice(1));if(id==='orcamento'||id==='briefing'){requestAnimationFrame(()=>requestAnimationFrame(()=>{openDrawer();if(id==='briefing')document.querySelector('#clientName')?.focus()}));return}if(!/^cat-(?:[1-9]|1[0-3])$/.test(id))return;const target=document.getElementById(id);if(!target)return;requestAnimationFrame(()=>requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'auto'})))}
+document.getElementById('heroQuote').onclick=()=>openDrawer('hero');
+document.querySelector('a[href="#briefing"]').addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  history.replaceState(history.state,'',location.pathname+location.search+'#briefing');
+  openDrawer('briefing');
+});
+document.querySelector('#cartBtn').onclick=()=>openDrawer('cart_button');document.querySelector('#closeBtn').onclick=closeDrawer;shade.onclick=closeDrawer;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+function categoryForHash(){
+ return categories.find(cat=>location.hash==='#cat-'+CAT_ANCHORS[cat]);
+}
+function jumpToHash(){
+ const id=location.hash.slice(1);
+ if(id==='orcamento'||id==='briefing'){
+   requestAnimationFrame(()=>requestAnimationFrame(()=>openDrawer(id==='briefing'?'briefing':'page_state')));
+   return;
+ }
+ const category=categoryForHash();
+ if(!category)return;
+ if(active!==category){
+   active=category;
+   renderFilters();
+   renderCatalog();
+ }
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(location.hash==='#'+id)document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'});
+ }));
+}
 window.addEventListener('hashchange',jumpToHash);
+active=categoryForHash()||'Todos';
 renderFilters();renderCatalog();renderCart();jumpToHash();
+window.addEventListener('DOMContentLoaded',()=>{
+  const wrap=document.querySelector('.filters-wrap');
+  const root=wrap?.querySelector('#rubber-segment-services-root');
+  if(!root)return;
+  let track;
+  const arrows=[-1,1].map(direction=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='ms-category-arrow';
+    button.setAttribute('aria-label',direction<0?'Categorias anteriores':'Próximas categorias');
+    button.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="'+(direction<0?'M13 4l-6 6 6 6':'M7 4l6 6-6 6')+'"/></svg>';
+    button.hidden=true;
+    button.onclick=()=>track?.scrollBy({left:direction*track.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    wrap.append(button);
+    return button;
+  });
+  function update(){
+    const max=track?track.scrollWidth-track.clientWidth:0;
+    wrap.classList.toggle('has-overflow',max>1);
+    arrows.forEach(button=>button.hidden=max<=1);
+    if(!track)return;
+    arrows[0].disabled=track.scrollLeft<=1;
+    arrows[1].disabled=track.scrollLeft>=max-1;
+  }
+  function connect(){
+    const next=root.querySelector('.ms-rubber-segment-scroll');
+    if(next!==track){
+      track?.removeEventListener('scroll',update);
+      track=next;
+      track?.addEventListener('scroll',update,{passive:true});
+    }
+    update();
+  }
+  new MutationObserver(connect).observe(root,{childList:true,subtree:true});
+  window.addEventListener('resize',connect);
+  document.fonts?.ready.then(connect);
+  connect();
+});
 const quoteParams=new URLSearchParams(location.search);
 if(quoteParams.get('orcamento')==='1'){
   const projeto=quoteParams.get('projeto')||'';
@@ -2628,7 +2743,7 @@ if(quoteParams.get('orcamento')==='1'){
   if(detailsField && !detailsField.value && (projeto||ref)){
     detailsField.value='Referência de projeto: '+(projeto||ref);
   }
-  requestAnimationFrame(()=>requestAnimationFrame(openDrawer));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>openDrawer('project')));
 }
 </script>
 <script src="./ofertas-rail.js?v=20261206-visual-v1"></script>
@@ -2642,7 +2757,7 @@ if(quoteParams.get('orcamento')==='1'){
   function loadSuggestions(){
     observer?.disconnect();
     const script=document.createElement('script');
-    script.src='../services-cart-suggestions.js?v=20261206-paleta-marca';
+    script.src='../services-cart-suggestions.js?v=20261227-precos';
     document.head.append(script);
   }
   if(drawer.classList.contains('open')||!('MutationObserver' in window))loadSuggestions();
@@ -2922,7 +3037,7 @@ if(quoteParams.get('orcamento')==='1'){
 })();
 </script>
 <script defer src="/assets/quote-origin.js?v=20261215-medicao"></script>
-<script defer src="/assets/quote-intake.js?v=20261227-nomes"></script>
+<script defer src="/assets/quote-intake.js?v=20261227-pedido"></script>
 <script type="module" src="../assets/showcase-playback.mjs?v=20261202-viewport-video"></script>
 <script defer src="./react-bits-rubber-segment/rubber-segment-services.js?v=20260921-rubber-external-v7"></script>
 </body>
