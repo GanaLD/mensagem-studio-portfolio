@@ -29,10 +29,11 @@ if (process.env.QUOTE_VERIFY_PRODUCTION === "1") {
     assert.doesNotMatch(drawer, /\brequired(?:\s|>)/i);
     verifyMarketingIsSeparate(drawer, true);
     assert.match(drawer, /id="sendBtn"[^>]*>Registrar e continuar pelo WhatsApp/);
-    assert.match(drawer, /id="whatsappFallback"[^>]*hidden[^>]*>Falar no WhatsApp sem protocolo/);
+    assert.match(drawer, /id="whatsappFallback"[^>]*hidden[^>]*>Falar diretamente no WhatsApp/);
     assert.match(drawer, /Para dar andamento ao orçamento, envie a mensagem pelo WhatsApp/);
+    assert.doesNotMatch(drawer, /WhatsApp com o protocolo preenchido/i);
     assert.match(drawer, /role="status" aria-live="polite"/);
-    assert.match(html, /src="\/assets\/quote-intake\.js\?v=20261227-pedido"/);
+    assert.match(html, /src="\/assets\/quote-intake\.js\?v=20261228-mensagem"/);
     assert.doesNotMatch(html, /Seu e-mail será incluído na solicitação enviada pelo WhatsApp/);
     assert.doesNotMatch(html, /if\(!cart\.length\)\{openDrawer\(\);return\}/);
   });
