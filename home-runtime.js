@@ -1,4 +1,4 @@
-const SERVICES_URL='https://mensagemstudio.shop/servicos/';
+const SERVICES_URL='./servicos/';
 const BRIEFING_URL='https://mensagemstudio.shop/servicos/#briefing';
 const WHATSAPP_URL='https://wa.me/5541999999937?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Mensagem%20Studio%20e%20quero%20falar%20sobre%20um%20projeto.';
 const INSTAGRAM_URL='https://www.instagram.com/mensagem_studio/';
@@ -100,8 +100,6 @@ function addStyles(){
   @media(max-width:899px){.ms-footer-inner{display:block}.ms-footer-particle-stage{width:100%;min-height:280px;margin-top:42px}.ms-footer-meta{margin-top:42px}}
   @media(max-width:560px){.ms-footer-particle-stage{min-height:230px;margin-top:32px}.ms-footer-particle-fallback{font-size:clamp(42px,15vw,72px)}}
   @media(prefers-reduced-motion:reduce){.ms-footer-particle-canvas{pointer-events:none}}
-  #msHomeWhatsapp{width:58px!important;height:58px!important;min-height:58px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#164dda!important;color:#fff!important;border:1px solid rgba(255,255,255,.34)!important;box-shadow:0 14px 42px rgba(0,0,0,.38),0 0 28px rgba(36,87,255,.24)!important;font-size:0!important}
-  #msHomeWhatsapp i{display:none!important}#msHomeWhatsapp svg{width:30px;height:30px;display:block;fill:currentColor}
   @media(max-width:1024px){.ms3d-shell{min-height:570px;perspective:1450px}.ms3d-stage{height:410px}.ms3d-card{width:181px;height:240px;margin-left:-90.5px;margin-top:-120px}.ms3d-inner{padding:17px}.ms3d-edge{width:52px;height:52px}.brief-grid{grid-template-columns:1fr!important}}
   @media(max-width:760px){.ms3d-shell{min-height:520px;perspective:none}.ms3d-shell:after{background:linear-gradient(90deg,#070806 0,transparent 4%,transparent 96%,#070806 100%)}.ms3d-stage{height:370px;transform-style:flat;overflow:visible}.ms3d-deck{transform-style:flat!important;transform:none!important}.ms3d-card{width:min(72vw,250px);height:300px;margin-left:calc(min(72vw,250px)/-2);margin-top:-150px;border-radius:21px;transform-style:flat!important;backface-visibility:visible!important}.ms3d-card.is-mobile-active{visibility:visible!important}.ms3d-inner{padding:18px;transform:none}.ms3d-copy{margin-top:26px;gap:9px}.ms3d-copy h3{font-size:27px;max-width:11ch}.ms3d-copy p{font-size:11px;line-height:1.42}.ms3d-foot{padding-top:12px;font-size:8px}.ms3d-edge{width:44px;height:44px;font-size:24px}.ms3d-edge.prev{left:8px}.ms3d-edge.next{right:8px}.ms3d-meta{bottom:4px;font-size:8px}.video-scroll-label{left:16px!important;right:16px;bottom:38px!important;font-size:10.5px!important;line-height:1.35}.video-scroll-meter{left:16px!important;right:16px!important}.ms-brief-action{min-height:72px;padding:0 18px}.ms-footer-links{display:grid;grid-template-columns:1fr 1fr}.ms-footer-link{width:100%}.ms-footer-meta{flex-direction:column}.stage-side{max-width:calc(100vw - 32px);overflow:auto}#msHomeWhatsapp{width:54px!important;height:54px!important;min-height:54px!important;right:16px!important;bottom:16px!important}}
   /* MOBILE SERVICES: native horizontal rail. Keeps the content visible even if the 3D carousel engine is unavailable. */
@@ -354,12 +352,9 @@ function initFooterParticleTypography(){
   setTimeout(restart,80);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(restart).catch(()=>{});
 }
-function upgradeWhatsapp(){
-  const a=document.querySelector('#msHomeWhatsapp');if(!a)return;a.href=WHATSAPP_URL;a.setAttribute('aria-label','Falar com a Mensagem Studio pelo WhatsApp');a.innerHTML=`<svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.149-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.009-.371-.011-.57-.011-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.99c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.055 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.69 1.448h.005c6.558 0 11.893-5.335 11.896-11.893a11.821 11.821 0 0 0-3.489-8.413Z"/></svg>`;
-}
 
 function safeUpgrade(name,fn){try{fn()}catch(err){console.error('[Mensagem Studio home runtime] '+name,err)}}
-function init(){safeUpgrade('styles',addStyles);safeUpgrade('services',upgradeServices);safeUpgrade('brief',upgradeBrief);safeUpgrade('footer',upgradeFooter);safeUpgrade('whatsapp',upgradeWhatsapp)}
+function init(){safeUpgrade('styles',addStyles);safeUpgrade('services',upgradeServices);safeUpgrade('brief',upgradeBrief);safeUpgrade('footer',upgradeFooter)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 
 // Load the Google Ads WhatsApp conversion handler on this entry page.

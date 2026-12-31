@@ -3,7 +3,7 @@
    Com .is-live: caderno flutuando ao lado dos links, com um botão de cada lado. */
 .livro{--livro-ink:#fff;--livro-soft:#d5def2;--livro-yellow:#ffda27;position:relative;color:var(--livro-ink);background:#080f1f}
 .livro a{color:inherit;text-decoration:none}
-.livro-intro{margin:0;font-size:12px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--livro-yellow)}
+
 .livro-links{list-style:none;margin:0;padding:0;display:grid}
 .livro-links a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;min-height:64px;padding:18px 0;border-top:1px solid #ffffff38}
 .livro-links li:last-child a{border-bottom:1px solid #ffffff38}

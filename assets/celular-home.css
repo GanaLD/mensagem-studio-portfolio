@@ -1,0 +1,39 @@
+/* Home no celular: controles flutuantes em uma linha, alvos de toque e textos legíveis. */
+@media(max-width:760px){
+  :root{--ms-canto:max(16px,env(safe-area-inset-bottom))}
+  /* Estes botões ficavam sem rótulo no celular, mas ainda recebiam toques. O menu cobre a navegação. */
+  #msSectionNav{display:none!important}
+
+  .ms-sound-dock{left:16px!important;bottom:var(--ms-canto)!important}
+  .ms-sound-dock .ms-sound-toggle{height:44px!important;min-width:72px!important}
+  .ms-sound-dock .ms-sound-toggle .label{font-size:11px!important}
+  .ms-sound-dock .ms-sound-more{width:44px!important;height:44px!important}
+  .ms-sound-dock{transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s!important}
+  html.ms-descendo .ms-sound-dock{transform:translateY(calc(100% + 32px));visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s!important}
+
+  /* Área de toque de 48px sem aumentar o desenho do botão. */
+  :is(.ms-universal-menu-btn,.ms-quote-fab)::after{content:"";position:absolute;inset:-4px}
+  .ms-quote-fab:not(.is-compact){width:138px!important;font-size:11px!important}
+
+  #msServicesMobileFallback .ms-mobile-service-card p{font-size:15px!important;line-height:1.45!important}
+  #msServicesMobileFallback .ms-mobile-service-foot{font-size:12px!important;letter-spacing:.04em!important}
+  #msServicesMobileFallback .ms-touch-cue{font-size:13px!important}
+  #three :is(.three-sidebar-label,.stage-note-3d b,.stage-note-3d small){font-size:11px!important}
+  #three .ms-carousel-glass-btn{font-size:12px!important}
+  #projects small{font-size:9px!important}
+  :is(#projects,#motion,#brief) .kicker,.ms-footer-kicker{font-size:12px!important}
+  .ms-footer-particle-hint{font-size:11px!important}
+
+  /* PDF: a página ocupa a largura toda; seletor em cima, setas embaixo. */
+  #pdf .stage{grid-template-columns:minmax(0,1fr)!important;min-height:0!important}
+  #pdf .stage-main{min-height:0!important;height:auto!important}
+  #pdf .pdf-menu-shell{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:14px;padding:12px 14px!important;border-right:0!important;border-bottom:1px solid rgba(255,255,255,.14)}
+  #pdf .pdf-menu-panel{left:12px!important;top:calc(100% + 8px)!important;width:min(260px,calc(100vw - 60px))!important}
+  #pdf .stage-note{display:none!important}
+}
+.pdf-atual{display:none}
+@media(max-width:760px){
+  .pdf-atual{display:grid;gap:3px;min-width:0;color:#fff;font:700 15px/1.25 'Work Sans',sans-serif}
+  .pdf-atual small{color:#c3cbdd;font-size:13px;font-weight:400}
+}
+@media(prefers-reduced-motion:reduce){.ms-sound-dock{transition:none!important}}

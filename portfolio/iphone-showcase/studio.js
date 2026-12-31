@@ -10,6 +10,16 @@ const coarsePointer=matchMedia('(pointer: coarse)').matches||navigator.maxTouchP
 const state={time:0,playing:false,speed:2,camera:'cinematic',color:'#431523',screen:'art',loaded:false,hostVisible:window.parent===window,userPaused:false};
 let model,mixer,action,phoneTilt,menu,art,timeline,filmCamera;
 let duration=54;
+// Sem janela: a página pede um canvas maior que a seção (folga). O aparelho mantém o tamanho e a
+// sobra fica livre em volta, para o zoom não encontrar borda.
+const folga=Math.min(2,Math.max(1,Number(new URLSearchParams(location.search).get('folga'))||1));
+if(folga>1){
+  document.documentElement.classList.add('sem-janela');
+  document.documentElement.style.setProperty('--sobra',`${(folga-1)/(2*folga)*100}vh`);
+}
+const abertura=(fov,extra=1)=>THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(fov/2))*extra*folga));
+const RETOMAR_MS=4500;
+let retomar=0,volta=null,rolagemDaPagina=-1e9;
 const materials=new Map();
 const originalColors=new Map();
 const viewport=$('viewport');
@@ -48,12 +58,94 @@ if(coarsePointer){
   renderer.domElement.style.touchAction='pan-y';
 }
 controls.addEventListener('start',()=>{
+  clearTimeout(retomar);
+  volta=null;
   state.camera='free';
   state.playing=false;
   state.userPaused=true;
   updateCameraButtons();
   drawState();
 });
+
+// Depois de girar ou dar zoom, a cena volta sozinha, com a câmera indo suave até o filme.
+controls.addEventListener('end',()=>{
+  clearTimeout(retomar);
+  if(reducedMotion)return;
+  retomar=setTimeout(()=>{
+    if(state.camera!=='free')return;
+    guardarPartida();
+    ensureAutoplay();
+  },RETOMAR_MS);
+});
+// A roda dá zoom com o mouse no aparelho; fora dele, no limite do zoom ou com a página em
+// movimento, ela rola a página.
+const caixa=new THREE.Box3(),canto=new THREE.Vector3();
+function sobreAparelho(event){
+  if(!phoneTilt)return false;
+  const r=renderer.domElement.getBoundingClientRect();
+  const x=(event.clientX-r.left)/r.width*2-1,y=1-(event.clientY-r.top)/r.height*2;
+  caixa.setFromObject(phoneTilt);
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(let i=0;i<8;i++){
+    canto.set(i&1?caixa.max.x:caixa.min.x,i&2?caixa.max.y:caixa.min.y,i&4?caixa.max.z:caixa.min.z).applyMatrix4(camera.matrixWorldInverse);
+    if(canto.z>-camera.near)return true; // câmera dentro do aparelho
+    canto.applyMatrix4(camera.projectionMatrix);
+    x0=Math.min(x0,canto.x);x1=Math.max(x1,canto.x);y0=Math.min(y0,canto.y);y1=Math.max(y1,canto.y);
+  }
+  return x>x0&&x<x1&&y>y0&&y<y1;
+}
+viewport.addEventListener('wheel',event=>{
+  if(folga===1)return;
+  const d=controls.getDistance(),fora=event.deltaY>0;
+  const limite=fora?d>=controls.maxDistance*.995:d<=controls.minDistance*1.005;
+  if(limite||performance.now()-rolagemDaPagina<350||!sobreAparelho(event))event.stopPropagation();
+},{capture:true,passive:true});
+
+// O zoom para rente à superfície: a câmera não entra no aparelho.
+const METADE=[.0393,.082,.0117],RENTE=.016;
+const eixo=new THREE.Vector3(),centro=new THREE.Vector3(),meio=new THREE.Vector3(),giro=new THREE.Quaternion();
+// Distância de `origem` até sair do aparelho, seguindo `direcao` (unitária).
+function saidaDoAparelho(origem,direcao){
+  phoneTilt.getWorldQuaternion(giro).invert();
+  phoneTilt.getWorldPosition(meio);
+  eixo.copy(direcao).applyQuaternion(giro);
+  centro.copy(origem).sub(meio).applyQuaternion(giro);
+  let saida=1;
+  for(let i=0;i<3;i++){
+    const d=eixo.getComponent(i);
+    if(Math.abs(d)>1e-4)saida=Math.min(saida,(Math.sign(d)*METADE[i]-centro.getComponent(i))/d);
+  }
+  return Math.max(0,saida);
+}
+const rumo=new THREE.Vector3();
+function limitarZoom(){
+  if(folga===1||state.camera!=='free'||!phoneTilt)return;
+  rumo.copy(camera.position).sub(controls.target).normalize();
+  controls.minDistance=Math.max(.008,saidaDoAparelho(controls.target,rumo)+RENTE);
+}
+// Volta ao filme contornando o aparelho, com ele sempre no quadro, em vez de atravessá-lo.
+const polo=new THREE.Spherical(),olhar=new THREE.Matrix4(),mira=new THREE.Quaternion(),nucleo=new THREE.Vector3(),reto=new THREE.Quaternion();
+function mirar(posicao){return mira.setFromRotationMatrix(olhar.lookAt(posicao,nucleo,camera.up));}
+function guardarPartida(){
+  phoneTilt.getWorldPosition(nucleo);
+  volta={inicio:performance.now(),fov:camera.fov,
+    polo:new THREE.Spherical().setFromVector3(rumo.copy(camera.position).sub(nucleo)),
+    desvio:mirar(camera.position).clone().invert().multiply(camera.quaternion)};
+}
+function contornar(k){
+  phoneTilt.getWorldPosition(nucleo);
+  const desvio=mirar(camera.position).clone().invert().multiply(camera.quaternion);
+  polo.setFromVector3(rumo.copy(camera.position).sub(nucleo));
+  const curva=Math.atan2(Math.sin(polo.theta-volta.polo.theta),Math.cos(polo.theta-volta.polo.theta));
+  polo.set(THREE.MathUtils.lerp(volta.polo.radius,polo.radius,k),THREE.MathUtils.lerp(volta.polo.phi,polo.phi,k),volta.polo.theta+curva*k);
+  rumo.setFromSphericalCoords(1,polo.phi,polo.theta);
+  const raio=Math.max(polo.radius,saidaDoAparelho(nucleo,rumo)+RENTE*4*k*(1-k));
+  camera.position.copy(nucleo).addScaledVector(rumo,raio);
+  // O desvio do zoom (lentes, detalhe) some logo no começo; o enquadramento do filme entra aos poucos.
+  camera.quaternion.copy(mirar(camera.position))
+    .multiply(volta.desvio.clone().slerp(reto,Math.min(1,k*3)))
+    .multiply(reto.clone().slerp(desvio,k));
+}
 
 const pmrem=new THREE.PMREMGenerator(renderer);
 const env=new RoomEnvironment();
@@ -91,13 +183,20 @@ resize();
 
 function cameraStep(snap=false){
   if(!state.loaded||state.camera==='free')return;
-  const narrow=camera.aspect<1?1/Math.max(.60,camera.aspect):1;
+  const aspecto=camera.aspect*folga; // proporção da seção, sem a sobra
+  const narrow=aspecto<1?1/Math.max(.60,aspecto):1;
   target.set(0,0,0);
   if(state.camera==='cinematic'&&filmCamera){
     model.updateMatrixWorld(true);
     filmCamera.getWorldPosition(camera.position);
     filmCamera.getWorldQuaternion(camera.quaternion);
-    camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(filmCamera.fov/2))*Math.max(1,(16/9)/camera.aspect)));
+    camera.fov=abertura(filmCamera.fov,Math.max(1,(16/9)/aspecto));
+    if(volta){
+      const t=Math.min(1,(performance.now()-volta.inicio)/1600),k=t*t*(3-2*t);
+      contornar(k);
+      camera.fov=THREE.MathUtils.lerp(volta.fov,camera.fov,k);
+      if(t===1)volta=null;
+    }
     camera.near=.005;
     camera.far=2;
     camera.updateProjectionMatrix();
@@ -117,7 +216,7 @@ function cameraStep(snap=false){
     }
     desired.copy(base.multiplyScalar(narrow).applyQuaternion(q)).add(target);
   }
-  camera.fov=28;
+  camera.fov=abertura(28);
   camera.updateProjectionMatrix();
   if(snap){
     camera.position.copy(desired);
@@ -137,6 +236,8 @@ function updateCameraButtons(){
   });
 }
 function setCamera(name){
+  clearTimeout(retomar);
+  volta=null;
   if(name!=='free'&&name!=='cinematic'&&!presets[name])return;
   state.camera=name;
   if(name==='cinematic'){
@@ -217,6 +318,7 @@ function seek(value,pause=true){
   if(!Number.isFinite(t))return;
   state.time=THREE.MathUtils.clamp(t,0,duration);
   if(pause){
+    clearTimeout(retomar);
     state.playing=false;
     state.userPaused=true;
   }
@@ -236,6 +338,7 @@ function ensureAutoplay(reset=false){
 
 function playPause(){
   if(!state.loaded)return;
+  clearTimeout(retomar);
   if(state.time>=duration)state.time=0;
   state.playing=!state.playing;
   state.userPaused=!state.playing;
@@ -304,6 +407,7 @@ $('retry').addEventListener('click',()=>location.reload());
 
 window.addEventListener('message',event=>{
   const data=event.data||{};
+  if(data.type==='iphone-showcase-page-scroll'){rolagemDaPagina=performance.now();return;}
   if(data.type!=='iphone-showcase-visibility')return;
   state.hostVisible=Boolean(data.visible);
   if(!state.hostVisible){
@@ -334,7 +438,10 @@ renderer.setAnimationLoop(now=>{
     drawState();
   }
   cameraStep();
-  if(state.camera!=='cinematic')controls.update();
+  if(state.camera!=='cinematic'){
+    limitarZoom();
+    controls.update();
+  }
   renderer.render(scene,camera);
 });
 renderer.domElement.addEventListener('webglcontextlost',event=>{

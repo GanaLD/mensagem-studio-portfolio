@@ -11,6 +11,13 @@
   const WHATSAPP_URL = 'https://wa.me/5541999999937?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Mensagem%20Studio%20e%20quero%20falar%20sobre%20um%20projeto.';
   const VERSION = '20261215-medicao';
 
+  // WhatsApp flutuante, o mesmo em todas as páginas.
+  if (!window.__MS_WHATSAPP__ && !document.querySelector('script[src*="whatsapp-flutuante.js"]')) {
+    const whatsapp = document.createElement('script');
+    whatsapp.src = ROOT + 'assets/whatsapp-flutuante.js?v=20261231-hover';
+    document.head.appendChild(whatsapp);
+  }
+
 
   // MS_SITE_TYPOGRAPHY_V1 — shared identity across every Mensagem Studio page.
   const msTypographyFontHref = 'https://fonts.googleapis.com/css2?family=Fugaz+One&family=Work+Sans:ital,wght@0,300..900;1,300..900&display=swap';

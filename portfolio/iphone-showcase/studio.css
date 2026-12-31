@@ -131,3 +131,12 @@ button:focus-visible,input:focus-visible{outline:2px solid rgba(255,255,255,.92)
     touch-action:auto;
   }
 }
+
+/* SEM JANELA: dentro de Projetos o canvas passa da área dos controles, para cima e para baixo */
+.sem-janela .showcase{position:absolute;inset:var(--sobra) 0;height:auto;min-height:0;overflow:visible}
+.sem-janela .viewport{inset:calc(-1*var(--sobra)) 0}
+.sem-janela .viewport:after{display:none}
+.sem-janela :is(.camera-control,.screen-control){left:clamp(14px,4vw,64px)}
+.sem-janela .color-control{right:clamp(14px,4vw,64px)}
+.sem-janela .viewport canvas{cursor:grab}
+.sem-janela .viewport canvas:active{cursor:grabbing}

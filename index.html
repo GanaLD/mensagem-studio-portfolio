@@ -122,9 +122,7 @@ header{position:fixed;z-index:100;top:0;left:0;right:0;height:72px;display:flex;
 }
 .hero-immersive-status[hidden]{display:none}
 #heroModel3D{touch-action:pan-y!important}
-.hero-immersive-status:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;padding:12px;background:#132348ea;border:1px solid #ffda2740;pointer-events:auto}
-.hero-immersive-status button{padding:9px 12px;border:1px solid #ffda2770;background:#101b35;color:#f4f4f4;font:700 11px Inter,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
-.hero-immersive-status button[hidden]{display:none}
+.hero-immersive-status:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;padding:12px;background:#132348ea;border:1px solid #ffda2740}
 @media(min-width:761px){
   /* Keep the character slot aligned vertically with the left hero copy. */
   .hero-art.is-immersive .hero-immersive-wrap{
@@ -876,8 +874,8 @@ body{overflow-x:clip!important}
 /* MOBILE PARITY V2 — desktop implementations adapted to touch without reverting visual language. */
 @media(max-width:760px){
   #hero{height:980svh!important}
-  #hero .hero-sticky{height:100svh!important;min-height:100svh!important;overflow:hidden!important}
-  #hero .hero-grid{
+  :is(#hero,#msUnifiedHeroStage) .hero-sticky{height:100svh!important;min-height:100svh!important;overflow:hidden!important}
+  :is(#hero,#msUnifiedHeroStage) .hero-grid{
     position:relative!important;
     display:block!important;
     width:100%!important;
@@ -887,9 +885,9 @@ body{overflow-x:clip!important}
   }
 
   /* Hero media is no longer a boxed card on mobile. */
-  #hero .hero-art,
-  #hero .hero-art.is-immersive,
-  #hero .hero-art.is-model-3d{
+  :is(#hero,#msUnifiedHeroStage) .hero-art,
+  :is(#hero,#msUnifiedHeroStage) .hero-art.is-immersive,
+  :is(#hero,#msUnifiedHeroStage) .hero-art.is-model-3d{
     position:absolute!important;
     z-index:4!important;
     left:0!important;
@@ -909,27 +907,27 @@ body{overflow-x:clip!important}
     align-self:auto!important;
     justify-self:auto!important;
   }
-  #hero .hero-immersive-wrap{
+  :is(#hero,#msUnifiedHeroStage) .hero-immersive-wrap{
     inset:0!important;
     padding:0 2vw!important;
     background:transparent!important;
     overflow:visible!important;
   }
-  #hero .hero-model-3d{
+  :is(#hero,#msUnifiedHeroStage) .hero-model-3d{
     inset:0!important;
     width:100%!important;
     height:100%!important;
     min-height:0!important;
     background:transparent!important;
   }
-  #hero .hero-3d-interaction{
+  :is(#hero,#msUnifiedHeroStage) .hero-3d-interaction{
     bottom:6px!important;
     min-width:0!important;
     padding:8px 10px!important;
   }
 
   /* Copy remains part of the same composition rather than a second stacked block. */
-  #hero .hero-copy{
+  :is(#hero,#msUnifiedHeroStage) .hero-copy{
     position:absolute!important;
     z-index:8!important;
     left:16px!important;
@@ -941,10 +939,10 @@ body{overflow-x:clip!important}
     padding:0!important;
     align-self:auto!important;
   }
-  #hero .hero-copy .kicker{font-size:10px!important;letter-spacing:.17em!important}
-  #hero .hero-copy h2,
-  #hero .hero-copy h2.is-compact-title,
-  #hero .hero-copy h2.is-relaxed-title{
+  :is(#hero,#msUnifiedHeroStage) .hero-copy .kicker{font-size:10px!important;letter-spacing:.17em!important}
+  :is(#hero,#msUnifiedHeroStage) .hero-copy h2,
+  :is(#hero,#msUnifiedHeroStage) .hero-copy h2.is-compact-title,
+  :is(#hero,#msUnifiedHeroStage) .hero-copy h2.is-relaxed-title{
     max-width:11ch!important;
     margin:7px 0 12px!important;
     font-size:clamp(38px,12.8vw,56px)!important;
@@ -954,7 +952,7 @@ body{overflow-x:clip!important}
     word-break:normal!important;
     hyphens:none!important;
   }
-  #hero .hero-copy p{
+  :is(#hero,#msUnifiedHeroStage) .hero-copy p{
     max-width:39ch!important;
     margin:0 0 14px!important;
     font-size:12.5px!important;
@@ -1024,8 +1022,8 @@ body{overflow-x:clip!important}
   #hero .cta-row .btn > *{position:relative!important;z-index:2!important}
   #hero .cta-row .btn b{display:none!important}
 
-  #hero .hero-progress{right:16px!important;bottom:16px!important}
-  #hero .hero-scroll-cue{bottom:68px!important}
+  :is(#hero,#msUnifiedHeroStage) .hero-progress{right:16px!important;bottom:16px!important}
+  :is(#hero,#msUnifiedHeroStage) .hero-scroll-cue{bottom:68px!important}
   #hero .video-scroll-meter{left:16px!important;right:16px!important;bottom:22px!important}
 
   /* Force the mobile renderer to paint the current 3D implementation. */
@@ -1043,13 +1041,13 @@ body{overflow-x:clip!important}
   }
 }
 @media(max-width:390px){
-  #hero .hero-art,
-  #hero .hero-art.is-immersive,
-  #hero .hero-art.is-model-3d{height:39svh!important;min-height:225px!important}
-  #hero .hero-copy h2,
-  #hero .hero-copy h2.is-compact-title,
-  #hero .hero-copy h2.is-relaxed-title{font-size:clamp(34px,12vw,48px)!important}
-  #hero .hero-copy p{font-size:12px!important}
+  :is(#hero,#msUnifiedHeroStage) .hero-art,
+  :is(#hero,#msUnifiedHeroStage) .hero-art.is-immersive,
+  :is(#hero,#msUnifiedHeroStage) .hero-art.is-model-3d{height:39svh!important;min-height:225px!important}
+  :is(#hero,#msUnifiedHeroStage) .hero-copy h2,
+  :is(#hero,#msUnifiedHeroStage) .hero-copy h2.is-compact-title,
+  :is(#hero,#msUnifiedHeroStage) .hero-copy h2.is-relaxed-title{font-size:clamp(34px,12vw,48px)!important}
+  :is(#hero,#msUnifiedHeroStage) .hero-copy p{font-size:12px!important}
 }
 </style>
 
@@ -1233,15 +1231,16 @@ body{overflow-x:clip!important}
   #msUnifiedHeroStage .hero-art.is-immersive .hero-immersive-wrap{
     top:-92px!important;
     bottom:92px!important;
-    left:-12%!important;
-    right:-12%!important;
-    padding:0!important;
-    transform:none!important;
+    left:0!important;
+    right:0!important;
+    padding:0 2vw!important;
+    transform:scale(.88)!important;
   }
   /* Weapon: shift only the model-viewer visual viewport by the same amount. */
-  #hero .hero-art.is-model-3d .hero-model-3d{
+  #msUnifiedHeroStage .hero-art.is-model-3d .hero-model-3d{
     top:-92px!important;
     bottom:92px!important;
+    scale:.88;
   }
 }
 </style>
@@ -1250,7 +1249,10 @@ body{overflow-x:clip!important}
 
 <link rel="stylesheet" href="./react-bits-border-glow/border-glow-service-cards.css?v=20261206-paleta-marca">
 <link rel="stylesheet" href="./assets/casa-processo.css?v=20261202-studio-paleta">
+<link rel="stylesheet" href="./assets/livro-servicos.css?v=20261231-caderno3d">
 <link rel="stylesheet" href="./assets/blocos-home.css?v=20261202-azul-amarelo">
+<link rel="stylesheet" href="./assets/celular-home.css?v=20261231-ajustes">
+<script src="./assets/celular-home.js?v=20261231-ajustes" defer></script>
 <style id="ms-touch-polish">
 @media(max-width:760px){
   #services .ms-mobile-services-rail{
@@ -1339,8 +1341,21 @@ body{overflow-x:clip!important}
   </div>
 </section>
 <!-- CENA_HERO_1_PRODUCTION_END -->
-<section id="hero" class="content-layer"><div class="hero-sticky"><video id="heroVideo" class="hero-video" muted playsinline webkit-playsinline preload="none" poster="https://static.wixstatic.com/media/7992dba1-ceca-4a21-b8e6-14a673addafc/v1/fill/w_1080,h_1049,al_c/7992dba1-ceca-4a21-b8e6-14a673addafc" data-chunk-prefix="./assets/hero/hero-scroll"></video><div id="heroFullMedia" class="hero-full-media" aria-hidden="true"><img id="heroFullImage" alt=""><video id="heroFullVideo" muted loop playsinline preload="metadata"></video><iframe id="heroFullYouTube" class="hero-full-youtube" title="Showcase audiovisual" tabindex="-1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><span id="heroFullBadge" class="hero-full-badge"><i></i><b>PODCAST</b></span></div><div class="hero-shade"></div><div id="heroCaseStage" class="hero-case-stage"><div class="wrap hero-grid"><div class="hero-copy"><div class="kicker" id="heroCat">HTML</div><h2 id="heroTitle">IMERSÃO COMPLETA</h2><p id="heroDesc">esse HTML é um projeto imersivo e um serviço contratável para sua empresa.</p><div class="cta-row"><a class="btn primary ms-carousel-glass-btn" href="#projects">Ver projeto <b>↗</b></a><a class="btn ms-carousel-glass-btn" href="#services">Serviços <b>↓</b></a></div></div><div class="hero-art is-immersive"><img id="heroArt" alt="Projeto em destaque" src="https://static.wixstatic.com/media/7992dba1-ceca-4a21-b8e6-14a673addafc/v1/fill/w_1080,h_1049,al_c/7992dba1-ceca-4a21-b8e6-14a673addafc" width="1080" height="1049"><div id="heroImmersiveWrap" class="hero-immersive-wrap"><iframe id="heroImmersiveFrame" class="hero-immersive-character" title="Personagem 3D animado com asas" tabindex="-1" data-src="./assets/hero-immersive-3d/character.html?sequence=20261202-early-3d"></iframe><span id="heroImmersiveStatus" class="hero-immersive-status" role="status" aria-live="polite">Carregando personagem…</span></div><video id="heroCardVideo" class="hero-card-video" muted loop playsinline preload="none" src="./assets/hero/dermacast-laila.mp4"></video><model-viewer id="heroModel3D" class="hero-model-3d" data-src="./assets/hero-weapon/WEAPON_CYBERPUNK.glb" data-original-src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/76776a9a-dca3-45ab-9fef-8619cbb9b76a.glb" touch-action="pan-y" alt="Objeto 3D Arma Cyberpunk" camera-controls auto-rotate rotation-per-second="10deg" interaction-prompt="none" shadow-intensity="1.15" shadow-softness="0.8" exposure="1.05" environment-image="neutral" camera-target="auto auto auto" camera-orbit="0deg 75deg 103%" field-of-view="28deg" loading="eager"></model-viewer><span class="hero-3d-interaction" aria-hidden="true"><i></i><span><b>INTERAÇÃO 3D</b><small>ARRASTE · GIRE · ZOOM</small></span></span><span class="hero-podcast-badge" aria-hidden="true"><i></i><span><b>PODCAST</b></span></span></div></div></div><div class="hero-progress" id="heroProgress"><i class="on"></i><i></i></div><div class="hero-scroll-cue" aria-hidden="true"><span class="cue-label">Role para controlar</span><span class="cue-mouse"><span class="cue-wheel"></span></span><span class="cue-arrow"></span></div><div class="video-scroll-meter"><i></i></div></div></section>
-<section id="services" class="section content-layer"><div class="wrap"><div class="section-head"><div><div class="kicker">SERVIÇOS</div><h2>Do conceito à entrega.</h2></div><p>Uma frente integrada de design studio e creative studio para branding, direção de arte, vídeos, IA, 3D, web e experiências digitais.</p></div><div class="services-grid"><a class="service" href="./servicos/identidade-visual-branding/"><span class="num">01</span><div><h3>Branding</h3><p>Identidade visual, direção de arte, sistemas gráficos e posicionamento.</p></div></a><a class="service" href="./servicos/direcao-arte-campanhas/"><span class="num">02</span><div><h3>Imagem & KV</h3><p>Campanhas, peças publicitárias, manipulação, composição e key visuals.</p></div></a><a class="service" href="./servicos/fotos-ecommerce/"><span class="num">03</span><div><h3>E-commerce</h3><p>Tratamento, padronização e direção visual de produto para marketplaces e lojas online.</p></div></a><a class="service" href="./servicos/motion-design-vfx/"><span class="num">04</span><div><h3>Motion & Vídeo</h3><p>Motion design, VFX, animação e peças audiovisuais para campanhas e lançamentos.</p></div></a><a class="service" href="./servicos/modelagem-3d-produto/"><span class="num">05</span><div><h3>3D / CGI</h3><p>Modelagem, materiais, render, animação e experiências de produto em 3D.</p></div></a><a class="service" href="./servicos/sites-html/"><span class="num">06</span><div><h3>Web & Experiências</h3><p>Landing pages, sites e experiências digitais desenvolvidos pelo estúdio.</p></div></a></div><div id="msServicesMobileFallback" aria-label="Serviços em cards 3D para mobile"><div class="ms-mobile-services-rail"><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/#cat-1"><h3>Social Media</h3><p>Posts, stories, carrosséis e pacotes de criativos.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/#cat-2"><h3>Edição de vídeo</h3><p>Reels, edição com motion, legendas, efeitos e vídeo PRO.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/#cat-3"><h3>Produção</h3><p>Diária de serviços para captação e produção audiovisual.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/#cat-4"><h3>Motion e VFX</h3><p>Animação de logotipo, motion design, VFX e packs de vídeo.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/#cat-5"><h3>Fotos</h3><p>Correção, retoque avançado e pacotes de fotografia.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/#cat-6"><h3>Edição criativa de imagens</h3><p>Montagem, composição publicitária e composição complexa.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/#cat-7"><h3>Identidade</h3><p>Manuais de identidade visual essenciais e completos.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/#cat-8"><h3>Campanhas</h3><p>Key visual, pacotes visuais e direção de arte.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/#cat-9"><h3>E-commerce</h3><p>Imagens de produto, kits de marketplace e banners comerciais.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/#cat-10"><h3>Narrativa Visual</h3><p>Ilustração, personagens, roteiro publicitário e storyboard.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/#cat-11"><h3>3D</h3><p>Modelagem de produto, render animado e ambientes 3D.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/#cat-12"><h3>Web / HTML</h3><p>Landing pages, sites e experiências web pelo estúdio.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="/servicos/#cat-13"><h3>Vídeo</h3><p>Vídeos com IA e comerciais completos.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div></div></div><p class="service-landing-links" style="margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.7">Conheça também: <a href="/video-ia/" style="color:var(--green);text-decoration:underline;text-underline-offset:4px">Vídeos publicitários com IA</a><span aria-hidden="true"> · </span><a href="/landing-pages/" style="color:var(--green);text-decoration:underline;text-underline-offset:4px">Landing Pages HTML</a></p></div></section>
+<section id="hero" class="content-layer"><div class="hero-sticky"><video id="heroVideo" class="hero-video" muted playsinline webkit-playsinline preload="none" poster="https://static.wixstatic.com/media/7992dba1-ceca-4a21-b8e6-14a673addafc/v1/fill/w_1080,h_1049,al_c/7992dba1-ceca-4a21-b8e6-14a673addafc" data-chunk-prefix="./assets/hero/hero-scroll"></video><div id="heroFullMedia" class="hero-full-media" aria-hidden="true"><img id="heroFullImage" alt=""><video id="heroFullVideo" muted loop playsinline preload="metadata"></video><iframe id="heroFullYouTube" class="hero-full-youtube" title="Showcase audiovisual" tabindex="-1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><span id="heroFullBadge" class="hero-full-badge"><i></i><b>PODCAST</b></span></div><div class="hero-shade"></div><div id="heroCaseStage" class="hero-case-stage"><div class="wrap hero-grid"><div class="hero-copy"><div class="kicker" id="heroCat">HTML</div><h2 id="heroTitle">IMERSÃO COMPLETA</h2><p id="heroDesc">esse HTML é um projeto imersivo e um serviço contratável para sua empresa.</p><div class="cta-row"><a class="btn primary ms-carousel-glass-btn" href="#projects">Ver projeto <b>↗</b></a><a class="btn ms-carousel-glass-btn" href="#services">Serviços <b>↓</b></a></div></div><div class="hero-art is-immersive"><img id="heroArt" alt="Projeto em destaque" src="https://static.wixstatic.com/media/7992dba1-ceca-4a21-b8e6-14a673addafc/v1/fill/w_1080,h_1049,al_c/7992dba1-ceca-4a21-b8e6-14a673addafc" width="1080" height="1049"><div id="heroImmersiveWrap" class="hero-immersive-wrap"><iframe id="heroImmersiveFrame" class="hero-immersive-character" title="Personagem 3D animado com asas" tabindex="-1" data-src="./assets/hero-immersive-3d/character.html?sequence=20261202-early-3d"></iframe><span id="heroImmersiveStatus" class="hero-immersive-status" role="status" aria-live="polite">Carregando personagem…</span></div><video id="heroCardVideo" class="hero-card-video" muted loop playsinline preload="none" src="./assets/hero/dermacast-laila.mp4"></video><model-viewer id="heroModel3D" class="hero-model-3d" data-src="./assets/hero-weapon/WEAPON_CYBERPUNK.glb" data-original-src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/76776a9a-dca3-45ab-9fef-8619cbb9b76a.glb" touch-action="pan-y" alt="Objeto 3D Arma Cyberpunk" camera-controls auto-rotate rotation-per-second="10deg" interaction-prompt="none" shadow-intensity="1.15" shadow-softness="0.8" exposure="1.05" environment-image="neutral" camera-target="auto auto auto" camera-orbit="0deg 75deg 120%" field-of-view="34deg" loading="eager"></model-viewer><span class="hero-3d-interaction" aria-hidden="true"><i></i><span><b>INTERAÇÃO 3D</b><small>ARRASTE · GIRE · ZOOM</small></span></span><span class="hero-podcast-badge" aria-hidden="true"><i></i><span><b>PODCAST</b></span></span></div></div></div><div class="hero-progress" id="heroProgress"><i class="on"></i><i></i></div><div class="hero-scroll-cue" aria-hidden="true"><span class="cue-label">Role para controlar</span><span class="cue-mouse"><span class="cue-wheel"></span></span><span class="cue-arrow"></span></div><div class="video-scroll-meter"><i></i></div></div></section>
+<section id="caderno" class="content-layer"><!-- LIVRO_SERVICOS_START -->
+<div class="livro" id="livroServicos" role="region" aria-label="Serviços no caderno da Mensagem Studio"><div class="livro-palco">
+<canvas class="livro-canvas" aria-hidden="true"></canvas>
+<div class="livro-texto"><div class="livro-folhas">
+<article class="livro-folha is-on"><img src="./assets/caderno-3d/aberto-1.webp" width="1200" height="840" loading="lazy" decoding="async" alt="Caderno aberto nas páginas Design Audiovisual e Roteiro"><ul class="livro-links"><li><a href="./servicos/producao-audiovisual/"><div><strong>Design Audiovisual</strong><span>Produção audiovisual, da ideia à entrega.</span></div><i aria-hidden="true">→</i></a></li><li><a href="./servicos/#cat-10"><div><strong>Roteiro</strong><span>Roteiro publicitário para sua campanha.</span></div><i aria-hidden="true">→</i></a></li></ul></article>
+<article class="livro-folha"><img src="./assets/caderno-3d/aberto-2.webp" width="1200" height="840" loading="lazy" decoding="async" alt="Caderno aberto nas páginas Edição de Vídeos e Storyboard de Produtos"><ul class="livro-links"><li><a href="./servicos/edicao-video/"><div><strong>Edição de Vídeos</strong><span>Reels, motion, legendas e efeitos.</span></div><i aria-hidden="true">→</i></a></li><li><a href="./servicos/ilustracao-personagens-storyboard/"><div><strong>Storyboard de Produtos</strong><span>A cena desenhada antes de ser gravada.</span></div><i aria-hidden="true">→</i></a></li></ul></article>
+<article class="livro-folha"><img src="./assets/caderno-3d/aberto-3.webp" width="1200" height="840" loading="lazy" decoding="async" alt="Caderno aberto nas páginas Cenas Comerciais e o logo da Mensagem Studio"><ul class="livro-links"><li><a href="./servicos/#cat-13"><div><strong>Cenas Comerciais</strong><span>Comerciais completos e vídeos com IA.</span></div><i aria-hidden="true">→</i></a></li><li><a href="./servicos/"><div><strong>Todos os serviços</strong><span>Veja o catálogo e monte seu orçamento.</span></div><i aria-hidden="true">→</i></a></li></ul></article>
+</div><div class="livro-passos" role="group" aria-label="Páginas do caderno"><button type="button" aria-label="Ir para as páginas 1 e 2" aria-current="true"></button><button type="button" aria-label="Ir para as páginas 3 e 4"></button><button type="button" aria-label="Ir para as páginas 5 e 6"></button></div></div>
+<button type="button" class="livro-seta esq" aria-label="Voltar uma página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="livro-vaga" aria-hidden="true"><img src="./assets/caderno-3d/aberto-1.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="./assets/caderno-3d/aberto-2.webp" alt="" loading="lazy" decoding="async" draggable="false"><img src="./assets/caderno-3d/aberto-3.webp" alt="" loading="lazy" decoding="async" draggable="false"></div>
+<button type="button" class="livro-seta dir" aria-label="Virar a página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<span class="livro-aviso" role="status"></span>
+</div></div><script>if('IntersectionObserver' in window)document.getElementById('livroServicos').classList.add('is-live')</script>
+<!-- LIVRO_SERVICOS_END --></section>
 <section id="word" class="content-layer word-case-showcase" aria-label="Cases em destaque">
   <div class="word-sticky">
     <div class="word-case-visuals" id="wordCaseVisuals" aria-hidden="true">
@@ -1385,6 +1400,7 @@ body{overflow-x:clip!important}
 
   </div>
 </section>
+<section id="services" class="section content-layer"><div class="wrap"><div class="section-head"><div><div class="kicker">SERVIÇOS</div><h2>Do conceito à entrega.</h2></div><p>Uma frente integrada de design studio e creative studio para branding, direção de arte, vídeos, IA, 3D, web e experiências digitais.</p></div><div class="services-grid"><a class="service" href="./servicos/identidade-visual-branding/"><span class="num">01</span><div><h3>Branding</h3><p>Identidade visual, direção de arte, sistemas gráficos e posicionamento.</p></div></a><a class="service" href="./servicos/direcao-arte-campanhas/"><span class="num">02</span><div><h3>Imagem & KV</h3><p>Campanhas, peças publicitárias, manipulação, composição e key visuals.</p></div></a><a class="service" href="./servicos/fotos-ecommerce/"><span class="num">03</span><div><h3>E-commerce</h3><p>Tratamento, padronização e direção visual de produto para marketplaces e lojas online.</p></div></a><a class="service" href="./servicos/motion-design-vfx/"><span class="num">04</span><div><h3>Motion & Vídeo</h3><p>Motion design, VFX, animação e peças audiovisuais para campanhas e lançamentos.</p></div></a><a class="service" href="./servicos/modelagem-3d-produto/"><span class="num">05</span><div><h3>3D / CGI</h3><p>Modelagem, materiais, render, animação e experiências de produto em 3D.</p></div></a><a class="service" href="./servicos/sites-html/"><span class="num">06</span><div><h3>Web & Experiências</h3><p>Landing pages, sites e experiências digitais desenvolvidos pelo estúdio.</p></div></a></div><div id="msServicesMobileFallback" aria-label="Serviços em cards 3D para mobile"><div class="ms-mobile-services-rail"><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="./servicos/#cat-1"><h3>Social Media</h3><p>Posts, stories, carrosséis e pacotes de criativos.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="./servicos/#cat-2"><h3>Edição de vídeo</h3><p>Reels, edição com motion, legendas, efeitos e vídeo PRO.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="./servicos/#cat-3"><h3>Produção</h3><p>Diária de serviços para captação e produção audiovisual.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="./servicos/#cat-4"><h3>Motion e VFX</h3><p>Animação de logotipo, motion design, VFX e packs de vídeo.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="./servicos/#cat-5"><h3>Fotos</h3><p>Correção, retoque avançado e pacotes de fotografia.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="./servicos/#cat-6"><h3>Edição criativa de imagens</h3><p>Montagem, composição publicitária e composição complexa.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="./servicos/#cat-7"><h3>Identidade</h3><p>Manuais de identidade visual essenciais e completos.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="./servicos/#cat-8"><h3>Campanhas</h3><p>Key visual, pacotes visuais e direção de arte.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="./servicos/#cat-9"><h3>E-commerce</h3><p>Imagens de produto, kits de marketplace e banners comerciais.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="./servicos/#cat-10"><h3>Narrativa Visual</h3><p>Ilustração, personagens, roteiro publicitário e storyboard.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="./servicos/#cat-11"><h3>3D</h3><p>Modelagem de produto, render animado e ambientes 3D.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="./servicos/#cat-12"><h3>Web / HTML</h3><p>Landing pages, sites e experiências web pelo estúdio.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div><div class="ms-mobile-service-slot"><a class="ms-mobile-service-card" href="./servicos/#cat-13"><h3>Vídeo</h3><p>Vídeos com IA e comerciais completos.</p><span class="ms-mobile-service-foot">Explorar os serviços</span></a></div></div></div><p class="service-landing-links" style="margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.7">Conheça também: <a href="/video-ia/" style="color:var(--green);text-decoration:underline;text-underline-offset:4px">Vídeos publicitários com IA</a><span aria-hidden="true"> · </span><a href="/landing-pages/" style="color:var(--green);text-decoration:underline;text-underline-offset:4px">Landing Pages HTML</a></p></div></section>
 <main id="afterWord" class="after-word">
 <section id="pdf" class="section"><div class="wrap"><div class="section-head"><div><h2>IDENTIDADE VISUAL</h2></div><p class="identity-hire-copy">Modelos que você pode contratar.</p></div><div class="stage"><div class="pdf-menu-shell"><button class="pdf-menu-toggle" id="pdfMenuToggle" type="button" aria-label="Selecionar modelo de identidade visual" aria-expanded="false" aria-controls="pdfTabs"><span class="pdf-menu-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">Selecionar modelo</span></button><div class="stage-side pdf-menu-panel" id="pdfTabs" inert aria-hidden="true"><button class="active" data-pdf="1j04wCMeiCb7JIvD2g2iHWrw06jynyCP9" data-pages="64">Book Completo</button><button data-pdf="1O70TxveLOia-045XtQzSBiBLJsVcUv91" data-pages="21">Brand Essencial</button><button data-pdf="1g2Vb8HoxaY2l4wv-TeZDi9laZhi3BPXP" data-pages="12">Manual Básico</button></div></div><div class="stage-main"><iframe id="pdfFrame" title="PDF Showcase" loading="lazy"></iframe><div class="stage-note">Selecione um modelo de identidade visual</div></div></div></div></section>
 <section id="three" class="section"><div class="wrap"><div class="section-head"><div><h2>3D interativo.</h2></div><p class="three-intro-copy">Ambientes e produtos em 3D para explorar diretamente na página. Escolha o asset à esquerda e interaja diretamente no viewer.</p></div><div class="stage three-project-stage"><aside class="stage-side three-sidebar" aria-label="Assets 3D"><div class="three-sidebar-group"><span class="three-sidebar-label">ASSETS 3D</span><div id="modelTabs" class="three-asset-list"><button class="active" type="button" data-model="black-skull-creatine-v2" data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/1551a3c0-7367-48e9-a011-c2baa38ab040.glb" data-alt="Black Skull Creatine em visualização 3D interativa" data-orbit-theta="180deg">Black Skull Creatine</button><button type="button" data-model="arma-cyberpunk" data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/76776a9a-dca3-45ab-9fef-8619cbb9b76a.glb" data-alt="Arma Cyberpunk em visualização 3D interativa" data-orbit-theta="0deg">Arma Cyberpunk</button><button type="button" data-model="arma-cyberpunk-v2" data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/69f50dbd-6639-47bb-9237-1359965e67df.glb" data-alt="Arma Cyberpunk V2 em visualização 3D interativa" data-orbit-theta="0deg">Arma Cyberpunk V2</button><button type="button" data-model="rejuvital" data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/8d8a225a-0a73-4dc1-93e2-cfa7cb448540.glb" data-alt="Rejuvital em visualização 3D interativa" data-orbit-theta="180deg" data-orbit-phi="75deg" data-orbit-radius="92%" data-fov="25deg">Rejuvital</button><button type="button" data-model="rejuvital-4ml" data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/e003adc4-76c5-4bbc-9b00-b2cc5c34f279.glb" data-alt="Rejuvital 4ML em visualização 3D interativa" data-orbit-theta="180deg" data-orbit-phi="75deg" data-orbit-radius="92%" data-fov="25deg">Rejuvital 4ML</button><button type="button" data-model="arencia-cleansing-balm" data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/b56bf8b1-cdab-445d-9fa5-4fe838d4be44.glb" data-alt="Arencia Cleansing Balm em visualização 3D interativa e animada" data-orbit-theta="25deg" data-orbit-phi="68deg" data-orbit-radius="118%" data-fov="28deg">Arencia</button></div></div></aside><div class="stage-main"><model-viewer id="modelViewer3D" camera-controls autoplay shadow-intensity="1.15" shadow-softness="0.8" exposure="1.08" environment-image="neutral" interaction-prompt="none" alt="Black Skull Creatine em visualização 3D interativa" data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/1551a3c0-7367-48e9-a011-c2baa38ab040.glb" camera-target="auto auto auto" camera-orbit="180deg 75deg 103%" field-of-view="28deg" touch-action="pan-y" loading="lazy"></model-viewer><div class="stage-note stage-note-3d" aria-label="Controles do visualizador 3D"><span class="stage-note-dot" aria-hidden="true"></span><span><b>INTERAÇÃO 3D</b><small>ARRASTE · GIRE · ZOOM</small></span></div></div></div></div></section>
@@ -1490,22 +1506,11 @@ function heroMediaProgressForScroll(y,span){
 }
 function ensureDeferredFrame(frame){if(!frame)return;const src=frame.dataset&&frame.dataset.src;if(src&&!frame.getAttribute('src'))frame.setAttribute('src',src)}
 let heroImmersiveProgress=0,heroImmersiveReady=false,heroImmersiveLast=-1;
-let heroImmersiveHolding=false,heroImmersiveBypassed=false,heroImmersivePreviousY=scrollY;
-const heroImmersiveMessage=document.createElement('span');
-const heroImmersiveContinue=document.createElement('button');
-heroImmersiveMessage.textContent=heroImmersiveStatus?.textContent||'Carregando personagem…';
-heroImmersiveContinue.type='button';heroImmersiveContinue.textContent='Continuar sem o personagem';heroImmersiveContinue.hidden=true;
-heroImmersiveStatus?.replaceChildren(heroImmersiveMessage,heroImmersiveContinue);
 function heroCharacterMetrics(){
   const span=Math.max(1,window.MSCasaHero?.legacySpan??hero.offsetHeight-innerHeight),timing=heroScrollTiming(span),top=hero.offsetTop;
-  return {...timing,heroTop:top,legacySpan:span,start:top+timing.characterStart,end:top+timing.characterEnd,ready:heroImmersiveReady,holding:heroImmersiveHolding,bypassed:heroImmersiveBypassed};
+  return {...timing,heroTop:top,legacySpan:span,start:top+timing.characterStart,end:top+timing.characterEnd,ready:heroImmersiveReady};
 }
 window.MSCase3Scroll={metrics:heroCharacterMetrics};
-heroImmersiveContinue.addEventListener('click',()=>{
-  heroImmersiveBypassed=true;heroImmersiveHolding=false;heroImmersiveContinue.hidden=true;
-  scrollTo({top:heroCharacterMetrics().end+1,behavior:'instant'});renderScroll();
-});
-function holdHeroCharacter(top){if(Math.abs(scrollY-top)>=.5)scrollTo({top,left:0,behavior:'instant'})}
 function loadHeroImmersiveCharacter(){
   if(!immersiveFrame)return;
   ensureDeferredFrame(immersiveFrame);
@@ -1522,38 +1527,28 @@ addEventListener('message',event=>{
   if(event.data?.type==='case3-character-ready'){
     heroImmersiveReady=true;
     heroImmersiveLast=-1;
-    if(heroImmersiveHolding){heroImmersiveProgress=0;holdHeroCharacter(heroCharacterMetrics().start);}
-    heroImmersiveHolding=false;heroImmersiveContinue.hidden=true;
     if(heroImmersiveStatus)heroImmersiveStatus.hidden=true;
     renderScroll();syncHeroImmersive(heroImmersiveProgress);
   }else if(event.data?.type==='case3-character-error'){
     heroImmersiveReady=false;
-    if(heroImmersiveStatus){heroImmersiveMessage.textContent='Personagem 3D indisponível no momento.';heroImmersiveStatus.hidden=false;heroImmersiveContinue.hidden=false;}
+    if(heroImmersiveStatus){heroImmersiveStatus.textContent='Personagem 3D indisponível no momento.';heroImmersiveStatus.hidden=false;}
   }
 });
 if(heroFullVideo){heroFullVideo.addEventListener('timeupdate',()=>{const a=parseFloat(heroFullVideo.dataset.segmentStart||''),b=parseFloat(heroFullVideo.dataset.segmentEnd||'');if(Number.isFinite(a)&&Number.isFinite(b)&&heroFullVideo.currentTime>=b){try{heroFullVideo.currentTime=a}catch(e){}}})}
 function setHeroState(state){if(state===lastState)return;lastState=state;const s=heroStates[state];cat.textContent=s.cat;title.textContent=s.title;title.classList.toggle('is-compact-title',!!s.compactTitle);title.classList.toggle('is-relaxed-title',!!s.relaxedTitle);desc.textContent=s.desc;const immersive=!!s.immersive,model3d=!!s.model3d,videoMedia=!!s.video,rawImage=!!s.rawImage,fullBleed=!!s.fullBleed;artCard&&artCard.classList.toggle('is-immersive',immersive);artCard&&artCard.classList.toggle('is-model-3d',model3d);artCard&&artCard.classList.toggle('is-video-media',videoMedia);artCard&&artCard.classList.toggle('is-raw-image',rawImage);artCard&&artCard.classList.toggle('is-full-bleed-source',fullBleed);if(heroFullMedia){heroFullMedia.classList.toggle('is-active',fullBleed);const hasFullVideo=!!s.fullVideo,hasFullYouTube=!!s.fullYouTube;heroFullMedia.classList.toggle('is-video',fullBleed&&hasFullVideo);heroFullMedia.classList.toggle('is-youtube',fullBleed&&hasFullYouTube);heroFullMedia.classList.toggle('is-image',fullBleed&&!hasFullVideo&&!hasFullYouTube);heroFullMedia.classList.toggle('show-podcast',fullBleed&&!!s.podcast);const fullPos=s.objectPosition||'50% 50%';if(heroFullImage)heroFullImage.style.objectPosition=fullPos;if(heroFullVideo)heroFullVideo.style.objectPosition=fullPos;if(fullBleed&&hasFullVideo){if(heroFullVideo&&heroFullVideo.getAttribute('src')!==s.fullVideo){heroFullVideo.setAttribute('src',s.fullVideo);heroFullVideo.load()}if(heroFullVideo){const segStart=Number.isFinite(s.videoStart)?s.videoStart:null,segEnd=Number.isFinite(s.videoEnd)?s.videoEnd:null;heroFullVideo.dataset.segmentStart=segStart==null?'':String(segStart);heroFullVideo.dataset.segmentEnd=segEnd==null?'':String(segEnd);const jumpToStart=()=>{if(segStart!=null&&Math.abs(heroFullVideo.currentTime-segStart)>.35){try{heroFullVideo.currentTime=segStart}catch(e){}}};if(heroFullVideo.readyState>=1)jumpToStart();else heroFullVideo.addEventListener('loadedmetadata',jumpToStart,{once:true});const fp=heroFullVideo.play();if(fp&&fp.catch)fp.catch(()=>{})}}else if(heroFullVideo){heroFullVideo.dataset.segmentStart='';heroFullVideo.dataset.segmentEnd='';heroFullVideo.pause();}if(fullBleed&&hasFullYouTube&&heroFullYouTube){const ytStart=Number.isFinite(s.youtubeStart)?'&start='+Math.floor(s.youtubeStart):'',ytEnd=Number.isFinite(s.youtubeEnd)?'&end='+Math.floor(s.youtubeEnd):'',yt='https://www.youtube.com/embed/'+s.fullYouTube+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+s.fullYouTube+'&modestbranding=1&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3'+ytStart+ytEnd;if(heroFullYouTube.getAttribute('src')!==yt)heroFullYouTube.setAttribute('src',yt)}if(fullBleed&&!hasFullVideo&&!hasFullYouTube&&heroFullImage){heroFullImage.alt=s.name||'';if(heroFullImage.getAttribute('src')!==s.img)heroFullImage.setAttribute('src',s.img)}}art.style.objectPosition=s.objectPosition||'50% 50%';if(heroCardVideo){if(videoMedia){if(s.videoSrc&&heroCardVideo.getAttribute('src')!==s.videoSrc){heroCardVideo.setAttribute('src',s.videoSrc);heroCardVideo.load()}const playPromise=heroCardVideo.play();if(playPromise&&playPromise.catch)playPromise.catch(()=>{})}else heroCardVideo.pause()}if(model3d){if(heroModel3D&&s.model){heroModel3D.setAttribute('loading','eager');prepareHeroWeapon();requestAnimationFrame(()=>{try{heroModel3D.updateFraming?.();heroModel3D.jumpCameraToGoal?.()}catch(_){}})}art.alt=s.name;art.style.opacity='0'}else if(immersive||videoMedia||fullBleed){art.alt=s.name;art.style.opacity='0'}else{art.style.opacity='.12';const preload=new Image();preload.onload=()=>{art.src=s.img;art.alt=s.name;requestAnimationFrame(()=>art.style.opacity='1')};preload.src=s.img}bars.forEach((b,i)=>b.classList.toggle('on',i===state))}
 const BACKGROUND_STORAGE_KEY='mensagemstudio-background';let backgroundProgress=0,activeBackground='01';try{if(localStorage.getItem(BACKGROUND_STORAGE_KEY)==='02')activeBackground='02'}catch(e){}const backgroundFrames={'01':cyberAngel,'02':cyberAngelLegacy};function ensureBackgroundFrame(code){const frame=backgroundFrames[code];if(!frame)return;const src=frame.dataset&&frame.dataset.src;if(src&&!frame.getAttribute('src'))frame.setAttribute('src',src)}function postBackground(frame,message){if(frame&&frame.contentWindow)frame.contentWindow.postMessage(message,'*')}function syncBackgroundFrame(code,instant=false){const frame=backgroundFrames[code];postBackground(frame,{type:'cyber-angel-progress',progress:backgroundProgress,instant})}function applyBackground(code,persist=true,hydrate=true){const next=code==='02'?'02':'01';if(hydrate)ensureBackgroundFrame(next);activeBackground=next;Object.entries(backgroundFrames).forEach(([key,frame])=>{if(!frame)return;const on=key===next;frame.classList.toggle('is-active',on);postBackground(frame,{type:'cyber-angel-active',active:on});if(on)postBackground(frame,{type:'cyber-angel-progress',progress:backgroundProgress,instant:true})});gmc.dataset.background=next;if(backgroundState)backgroundState.textContent=next;if(backgroundNext)backgroundNext.textContent=next==='01'?'02':'01';if(backgroundSwitcher)backgroundSwitcher.setAttribute('aria-label','Trocar fundo para '+(next==='01'?'02':'01'));if(persist){try{localStorage.setItem(BACKGROUND_STORAGE_KEY,next)}catch(e){}}}function getLandingEndScroll(y){if(!landingSentinel)return Math.max(afterWord.offsetTop+1,y+innerHeight);const sentinelDocY=y+landingSentinel.getBoundingClientRect().top;return sentinelDocY-innerHeight*.58}function updateGlobalCanvas(y){const start=afterWord.offsetTop-innerHeight*.08,end=Math.max(start+1,getLandingEndScroll(y));const reveal=clamp((y-start)/(innerHeight*.34));const p=clamp((y-start)/(end-start));backgroundProgress=p;document.documentElement.style.setProperty('--gmc-alpha',String(reveal));syncBackgroundFrame(activeBackground,false);gmc.dataset.progress=p.toFixed(4);gmc.dataset.landingEnd=Math.round(end);gmc.dataset.visible=reveal>.02?'true':'false'}
 function renderScroll(){
-  raf=0;let y=scrollY;
-  if((window.MSCenaHero?.ready||window.MSCenaHero?.bypassed)&&y<hero.offsetTop+hero.offsetHeight)hydrateHeroVideo();
+  raf=0;const y=scrollY;
+  if(window.MSCenaHero?.ready&&y<hero.offsetTop+hero.offsetHeight)hydrateHeroVideo();
   const hs=hero.offsetTop,hh=Math.max(1,window.MSCasaHero?.legacySpan??hero.offsetHeight-innerHeight),timing=heroScrollTiming(hh);
   const characterStart=hs+timing.characterStart,characterEnd=hs+timing.characterEnd;
-  if(y<characterStart-32)heroImmersiveBypassed=false;
   if(y>=hs+timing.filmEnd*.65&&y<=hs+hh)loadHeroImmersiveCharacter();
-  const crossesPending=heroImmersivePreviousY<characterStart&&y>=characterStart;
-  const insideCharacter=y>=characterStart&&y<characterEnd;
-  if(!window.MSCenaHero?.bypassed&&!heroImmersiveReady&&!heroImmersiveBypassed&&(insideCharacter||crossesPending||(heroImmersiveHolding&&y>=characterStart))&&y<=hs+hh){
-    heroImmersiveHolding=true;heroImmersiveProgress=0;heroImmersiveContinue.hidden=false;
-    holdHeroCharacter(characterStart);y=characterStart;
-  }else if(heroImmersiveHolding&&(y<characterStart-.5||y>hs+hh)){heroImmersiveHolding=false;heroImmersiveContinue.hidden=true;}
-  heroImmersivePreviousY=y;
   const p=clamp((y-hs)/hh),heroVideoEnd=heroVideoEndForSpan(hh),videoP=clamp((y-hs)/timing.filmEnd);
   document.documentElement.style.setProperty('--video-progress',videoP);
   if(videoReady)targetVideoTime=heroMediaProgressForScroll(y,hh)*Math.max(.01,video.duration-.045);
   const caseP=clamp((y-hs-timing.filmEnd)/(hh-timing.filmEnd)),reveal=clamp((y-hs-timing.filmEnd)/timing.revealSpan);
   if(y>=hs+timing.filmEnd*.4&&y<=hs+hh)warmHeroModelViewer();
-  if(heroImmersiveReady&&y>=hs+timing.filmEnd*.8)prepareHeroWeapon();
+  if(y>=hs+timing.filmEnd*.8&&y<=hs+hh)prepareHeroWeapon();
   document.documentElement.style.setProperty('--case-alpha',reveal);document.documentElement.style.setProperty('--case-veil',reveal*.96);
   caseStage.classList.toggle('live',reveal>.82);
   if(caseP>0){
@@ -1915,7 +1910,7 @@ bindTabs('#pdfTabs',()=>{});
   const load=()=>{
     if(loaded)return;
     loaded=true;
-    import('./pdf-click-viewer.js?v=20261227-paleta-marca').catch(err=>console.error('[PDF viewer] deferred import failed',err));
+    import('./pdf-click-viewer.js?v=20261230-celular').catch(err=>console.error('[PDF viewer] deferred import failed',err));
   };
   if(!('IntersectionObserver' in window)){load();return;}
   const io=new IntersectionObserver(entries=>{
@@ -1924,8 +1919,8 @@ bindTabs('#pdfTabs',()=>{});
   io.observe(section);
 })();
 </script>
-<script type="module" src="./catalog-sync.js?v=20261227-categorias"></script>
-<style id="ms-home-whatsapp-style">#msHomeWhatsapp{position:fixed;right:24px;bottom:24px;z-index:130;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 18px;border-radius:999px;background:#164dda;color:#fff;font:800 11px/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 14px 42px rgba(0,0,0,.38),0 0 26px rgba(36,87,255,.30);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(10px);transition:transform .2s ease,filter .2s ease}#msHomeWhatsapp:hover{transform:translateY(-2px);filter:brightness(1.06)}#msHomeWhatsapp:focus-visible{outline:2px solid #ffda27;outline-offset:4px}#msHomeWhatsapp i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.8}@media(max-width:760px){#msHomeWhatsapp{right:16px;bottom:max(78px,calc(66px + env(safe-area-inset-bottom)));min-height:46px;padding:0 15px}}</style><a id="msHomeWhatsapp" href="https://wa.me/5541999999937?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Mensagem%20Studio%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Falar com a Mensagem Studio pelo WhatsApp"><i></i>WhatsApp ↗</a><script src="./home-runtime.js?v=20261227-categorias"></script>
+<script type="module" src="./catalog-sync.js?v=20261230-abertura"></script>
+<script src="./home-runtime.js?v=20261231-ajustes"></script>
 <script type="module" src="./react-bits-border-glow/border-glow-service-cards.js?v=20261206-paleta-marca"></script>
 <script type="module" src="./scroll-reveal.js?v=20261202-blocos-encaixe"></script>
 <script src="./assets/ms-carousel-glass-buttons-v2.js?v=20261023-hero-blob-url-fix-v1" data-ms-carousel-glass-buttons-v2></script>
@@ -2284,14 +2279,20 @@ bindTabs('#pdfTabs',()=>{});
 #msUnifiedHeroStage{position:fixed;inset:0;z-index:4;overflow:hidden;background:#050605;pointer-events:none;contain:layout paint style}
 /* Release the pinned Hero viewport into the next section instead of hiding it one screen early. */
 #msUnifiedHeroStage.is-hero2{transform:translate3d(0,min(0px,calc(var(--unified-hero-bottom,100lvh) - 100%)),0)}
-#msUnifiedHeroStage .studio-services-link{position:absolute;right:clamp(18px,4vw,68px);top:86px;z-index:47;pointer-events:auto;padding:13px 20px;border-radius:32px;background:#ffda27;color:#132348;font:700 15px/1.2 'Work Sans',sans-serif;text-decoration:none;box-shadow:0 4px 18px #0003}
-#msUnifiedHeroStage .studio-services-link:hover{background:white}
-#msUnifiedHeroStage.is-hero2 .studio-services-link{display:none}
-@media(max-height:480px){#msUnifiedHeroStage .studio-services-link{top:auto;bottom:78px}}
+/* Abertura: mesma blocagem dos títulos da HeroScroll. Some conforme a cena anda e volta ao subir. */
+#msUnifiedHeroStage .abertura{position:absolute;inset:0;z-index:47;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:96px clamp(20px,6.4vw,112px) clamp(96px,13vh,150px);color:#f4f4f4;pointer-events:none;opacity:var(--abertura,1);background:linear-gradient(90deg,#05060899 0,#05060859 30%,#05060800 58%)}
+#msUnifiedHeroStage .abertura[hidden]{display:none}
+
+#msUnifiedHeroStage .abertura-tema{margin:0;color:#ffda27;font:600 13px/1.4 var(--ms-font-body,'Work Sans',sans-serif);letter-spacing:.14em;text-transform:uppercase}
+#msUnifiedHeroStage .abertura-titulo{margin:.36em 0 22px;font:400 clamp(52px,min(8.6vw,17vh),148px)/.95 var(--ms-font-display,'Fugaz One',Impact,sans-serif);letter-spacing:-.018em;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 28px #0000004d}
+#msUnifiedHeroStage .abertura-texto{margin:0 0 30px;max-width:26em;color:#dcdcdc;font:400 clamp(16px,1.5vw,21px)/1.5 var(--ms-font-body,'Work Sans',sans-serif);text-shadow:0 1px 14px #0009}
+#msUnifiedHeroStage .abertura-acoes{display:flex;flex-wrap:wrap;gap:12px}
+#msUnifiedHeroStage .abertura a{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:1px solid #ffffff3d;border-radius:9px;background:linear-gradient(145deg,#ffffff1b,#ffffff0a 34%,#18253c29 68%,#164dda11),#070c14b3;-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);box-shadow:inset 0 1px #ffffff38,0 12px 38px #0000004d;color:#f7f7f3;font:700 13px/1.2 var(--ms-font-body,'Work Sans',sans-serif);letter-spacing:.07em;text-transform:uppercase;text-decoration:none;transition:border-color .18s ease,color .18s ease,background-color .18s ease}
+#msUnifiedHeroStage .abertura a:hover{border-color:#ffda27;color:#ffda27}
+#msUnifiedHeroStage .abertura a:focus-visible{outline:2px solid #ffda27;outline-offset:4px}
 #msUnifiedHeroStage.is-after{display:none!important}
 #msUnifiedHeroStage.is-exiting .cena-hero-shared-ui{visibility:hidden!important;opacity:0!important}
 /* Keep the existing floating cards and their timings; only tighten their entrance. */
-#services.section{padding-block-start:clamp(56px,6vw,96px)}
 #msUnifiedHeroStage .cena-hero-1-sticky,
 #msUnifiedHeroStage .hero-sticky{position:absolute!important;inset:0!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;transform:none!important;transition:none!important}
 #msUnifiedHeroStage .cena-hero-1-sticky{z-index:2!important;opacity:1!important;visibility:visible!important;background:#050605!important}
@@ -2299,7 +2300,7 @@ bindTabs('#pdfTabs',()=>{});
 #msUnifiedHeroStage.is-hero2 .cena-hero-1-sticky{z-index:1!important;opacity:0!important;visibility:hidden!important}
 #msUnifiedHeroStage.is-hero2 .hero-sticky{z-index:2!important;opacity:1!important;visibility:visible!important}
 #msUnifiedHeroStage #cenaHero1Frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important;background:#050605!important}
-#msUnifiedHeroStage .cena-hero-shared-ui{position:absolute;inset:0;z-index:40;pointer-events:none;opacity:1!important;visibility:visible!important}
+#msUnifiedHeroStage .cena-hero-shared-ui{position:absolute;inset:0;z-index:48;pointer-events:none;opacity:1!important;visibility:visible!important}
 #msUnifiedHeroStage .cena-hero-shared-ui .hero-scroll-cue,
 #msUnifiedHeroStage .cena-hero-shared-ui .video-scroll-label,
 #msUnifiedHeroStage .cena-hero-shared-ui .video-scroll-meter{display:flex!important;visibility:visible!important;opacity:1!important}
@@ -2310,24 +2311,28 @@ bindTabs('#pdfTabs',()=>{});
 #msUnifiedHeroStage .hero-sticky .video-scroll-meter{display:none!important}
 #msUnifiedHeroStage #heroVideo{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 50%!important}
 #msUnifiedHeroStage.is-cena-loading .cena-hero-shared-ui{visibility:hidden!important;opacity:0!important}
-#msCenaHeroGate{position:absolute;z-index:46;inset:0;display:grid;place-items:center;overflow:auto;padding:max(76px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at center,#111c2b,#030910 75%);color:#eef3ff;text-align:center;pointer-events:auto}
+#msUnifiedHeroStage.is-cena-loading .cena-hero-shared-ui>*{visibility:hidden!important}
+/* Espera da cena: primeiro quadro do notebook ao fundo e um aviso discreto. A seção nunca sai da página. */
+#msCenaHeroGate{position:absolute;z-index:46;inset:0;display:grid;place-items:end center;padding:0 20px max(30px,env(safe-area-inset-bottom));background:#050605 url('./assets/cena-hero-1/abertura-notebook.webp') 50% 50%/cover;color:#f4f4f4;text-align:center;pointer-events:none}
 #msCenaHeroGate[hidden],#msCenaHeroGate [hidden]{display:none!important}
-#msCenaHeroGate .ms-cena-loader-ring{margin:0 auto 22px;width:64px;height:64px;border-radius:50%;border:1px solid #ffda2745;border-top-color:#ffda27;box-shadow:0 0 36px #ffda2730;animation:ms-cena-notebook-turn 1.6s linear infinite}
-#cenaHero1.inactive-scene{height:0!important;min-height:0!important}
-#msCenaHeroGate{background:linear-gradient(#030910b8,#030910ed),var(--scene-poster,none) center/cover,#030910}
-#msCenaHeroGate [data-skip]{display:block;margin:0 auto;background:#ffda27;color:#132348;border:0;padding:12px 22px;border-radius:24px}
-#msUnifiedHeroStage .scene-skip{position:absolute;z-index:47;right:clamp(18px,4vw,68px);top:144px;pointer-events:auto;min-height:44px;padding:9px 16px;background:#07152deb;color:white;border:1px solid #ffffff50;border-radius:24px;cursor:pointer}
-#msUnifiedHeroStage .scene-skip[hidden]{display:none!important}
-@media(max-height:480px){#msUnifiedHeroStage .scene-skip{top:70px}}
+#msCenaHeroGate .ms-cena-loader-ring{margin:0 auto 10px;width:26px;height:26px;border-radius:50%;border:2px solid #ffda2745;border-top-color:#ffda27;animation:ms-cena-notebook-turn 1.6s linear infinite}
+@media(prefers-reduced-motion:reduce){#cenaHero1{height:360vh;height:360svh}}
+@media(min-width:761px) and (max-width:1399px) and (min-height:481px){#msUnifiedHeroStage .abertura{padding-bottom:184px}}
+@media(max-height:480px) and (min-width:761px){#msUnifiedHeroStage .cena-hero-shared-ui .hero-scroll-cue{display:none!important}#msUnifiedHeroStage .abertura{padding-block:76px 64px}#msUnifiedHeroStage .abertura-titulo{margin:12px 0 8px;font-size:clamp(40px,13.5vh,60px)}#msUnifiedHeroStage .abertura-texto{margin-bottom:14px;font-size:15px}#msUnifiedHeroStage .abertura a{min-height:44px}}
 @keyframes ms-cena-notebook-turn{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#msCenaHeroGate .ms-cena-loader-ring{animation:none}}
-#msCenaHeroGate strong{display:block;font-size:clamp(27px,5vw,53px);line-height:1;letter-spacing:-.048em}
-#msCenaHeroGate p{margin:13px 0;color:#eff5ff;font-size:14px;line-height:1.5}
-#msCenaHeroGate progress{display:block;margin:0 auto 19px;width:min(65vw,290px);height:4px;accent-color:#ffda27}
-#msCenaHeroGate button{min-height:44px;padding:8px 13px;margin:3px;border:1px solid #e0edff69;background:#080f19d9;color:#f5f9ff;font:700 12px/1.2 Inter,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
-#msCenaHeroGate button:focus-visible{outline:2px solid #ffda27;outline-offset:3px}
+#msCenaHeroGate p{margin:0;font:600 13px/1.5 var(--ms-font-body,'Work Sans',sans-serif);text-shadow:0 1px 10px #000}
+#msCenaHeroGate progress{display:block;margin:8px auto 0;width:200px;height:3px;accent-color:#ffda27}
 @media(max-width:760px){
   #msUnifiedHeroStage{height:100svh}
+  #msUnifiedHeroStage .abertura{padding:84px 20px calc(176px + env(safe-area-inset-bottom));background:linear-gradient(0deg,#050608a6 0,#05060866 46%,#05060800 78%)}
+  #msUnifiedHeroStage .abertura-tema{font-size:12px}
+  #msUnifiedHeroStage .abertura-titulo{margin:16px 0 14px;font-size:clamp(34px,11.4vw,72px);line-height:.98}
+  #msUnifiedHeroStage .abertura-texto{margin-bottom:18px;font-size:16px;line-height:1.45}
+  #msUnifiedHeroStage .abertura-acoes{width:100%;max-width:420px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #msUnifiedHeroStage .abertura-acoes a:first-child{grid-column:1/-1}
+  #msUnifiedHeroStage .abertura a{min-height:48px;padding:0 10px}
+  #msCenaHeroGate{background-image:url('./assets/cena-hero-1/abertura-notebook-celular.webp');padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   #msUnifiedHeroStage .cena-hero-1-sticky,#msUnifiedHeroStage .hero-sticky{height:100svh!important;min-height:100svh!important}
 }
 </style>
@@ -2355,49 +2360,53 @@ bindTabs('#pdfTabs',()=>{});
     <strong>Preparando a cena do notebook</strong>
     <p role="status">Conectando ao visualizador 3D…</p>
     <progress max="100" aria-label="Carregamento da cena do notebook"></progress>
-    <button type="button" data-skip>Pular animação</button></div>`;
-  if(video?.poster)gate.style.setProperty('--scene-poster',`url("${video.poster}")`);
+    </div>`;
   stage.append(gate);
-  const shortcut = document.createElement('a');
-  shortcut.className = 'studio-services-link';
-  shortcut.href = './servicos/#especialidades';
-  shortcut.textContent = 'Ver serviços';
-  stage.append(shortcut);
-  const gateStatus=gate.querySelector('p'),gateBar=gate.querySelector('progress'),skip=gate.querySelector('[data-skip]');
-  const skipReady=skip.cloneNode(true);
-  skipReady.className='scene-skip';
-  skipReady.hidden=true;
-  stage.append(skipReady);
+  const intro=document.createElement('div');
+  intro.className='abertura';
+  intro.innerHTML=`<p class="abertura-tema">Design, vídeo e 3D</p>
+    <h2 class="abertura-titulo">Dê forma à<br>sua mensagem</h2>
+    <p class="abertura-texto">Marcas, campanhas, filmes e experiências 3D, da primeira ideia à entrega.</p>
+    <div class="abertura-acoes"><a href="./servicos/?orcamento=1#orcamento">Pedir orçamento</a><a href="#projects">Ver projetos</a><a class="studio-services-link" href="./servicos/#especialidades">Serviços</a></div>`;
+  stage.append(intro);
+  const gateStatus=gate.querySelector('p'),gateBar=gate.querySelector('progress');
   const loading=(label,progress)=>{
     gateStatus.textContent=label;
     if(Number.isFinite(progress))gateBar.value=progress;else gateBar.removeAttribute('value');
   };
-  const state={ready:false,error:false,bypassed:false,progress:0,waiting:false};
-  let loadTimer=0,raf=0,lastScene=-1,lastMode='';
-  const clamp=n=>Math.max(0,Math.min(1,n));
-  // Keep the film and the portfolio accessible even without a WebGL context.
-  function bypassScene(error=false){
-    if(state.bypassed)return;
+  const state={ready:false,recovering:false,progress:0,waiting:false};
+  // A direct section link is intentional; a normal Home visit starts with the full notebook.
+  const directSection=Boolean(location.hash&&document.getElementById(location.hash.slice(1))?.offsetTop>=heroSection.offsetTop);
+  let scrollLocked=!directSection,loadTimer=0,retryTimer=0,lastPercent=-1,retries=0;
+  const arm=()=>{
     clearTimeout(loadTimer);
-    state.bypassed=true;
+    if(!state.ready&&!state.recovering)loadTimer=setTimeout(recover,18000);
+  };
+  const recover=()=>{
+    if(state.recovering)return;
+    clearTimeout(loadTimer);
     state.ready=false;
-    state.error=error;
-    state.waiting=false;
-    const focusNext=gate.contains(document.activeElement)||document.activeElement===skipReady;
-    const inScene=scrollY<heroSection.offsetTop;
-    const offset=scrollY-heroSection.offsetTop;
-    gate.hidden=skipReady.hidden=true;
-    sceneSection.classList.add('inactive-scene');
-    frame.removeAttribute('src');
-    scrollTo({top:heroSection.offsetTop+(inScene?0:offset),behavior:'instant'});
-    if(focusNext){
-      heroSection.tabIndex=-1;
-      heroSection.focus({preventScroll:true});
-    }
-    window.dispatchEvent(new Event('resize'));
-    if(typeof renderScroll==='function')renderScroll();
+    state.recovering=true;
+    loading('Carregando a cena do notebook…');
+    const delay=[1000,3000,8000,15000][Math.min(retries++,3)];
+    retryTimer=setTimeout(()=>{
+      state.recovering=false;
+      lastPercent=-1;
+      frame.src=frame.dataset.src;
+      arm();
+      schedule();
+    },delay);
     schedule();
-  }
+  };
+  let raf=0,lastScene=-1,lastMode='',correcting=false,pendingScroll=null;
+  const clamp=n=>Math.max(0,Math.min(1,n));
+  const holdScroll=top=>{
+    if(correcting){pendingScroll=top;return;}
+    correcting=true;
+    const root=document.documentElement,behavior=root.style.scrollBehavior;
+    root.style.scrollBehavior='auto';scrollTo({top,behavior:'instant'});
+    requestAnimationFrame(()=>{root.style.scrollBehavior=behavior;correcting=false;if(pendingScroll!==null){const next=pendingScroll;pendingScroll=null;holdScroll(next);}schedule()});
+  };
   const postScene=p=>{
     if(Math.abs(p-lastScene)<.00015&&lastScene>=0)return;
     lastScene=p;
@@ -2418,15 +2427,13 @@ bindTabs('#pdfTabs',()=>{});
     const heroBottom=handoffY+heroSection.offsetHeight;
     const heroEnd=Math.max(handoffY+1,heroBottom-innerHeight);
     const span=Math.max(1,handoffY-sceneStart);
-    state.waiting=!state.ready&&!state.bypassed&&y<handoffY;
-    if(!state.ready&&!state.bypassed&&y>sceneStart+24){
-      bypassScene();
-      return;
-    }
+    if(!scrollLocked&&y<=sceneStart+2&&!location.hash)scrollLocked=true;
+    state.waiting=!state.ready&&(scrollLocked||(y>=sceneStart&&y<handoffY));
+    if(state.waiting&&y>sceneStart){holdScroll(sceneStart);y=sceneStart;}
     const scenePage=state.ready?clamp((y-sceneStart)/span):0;
     const sceneProgress=clamp(scenePage/.995);
     state.progress=sceneProgress;
-    const mode=!state.bypassed&&y<handoffY?'scene':(y<heroBottom?'hero2':'after');
+    const mode=y<handoffY?'scene':(y<heroBottom?'hero2':'after');
     const exiting=mode==='hero2'&&y>heroEnd;
 
     if(mode!==lastMode){
@@ -2443,43 +2450,43 @@ bindTabs('#pdfTabs',()=>{});
     stage.classList.toggle('is-after',mode==='after');
     stage.classList.toggle('is-exiting',exiting);
     if(mode==='hero2')stage.style.setProperty('--unified-hero-bottom',`${Math.max(0,heroBottom-y)}px`);
-    stage.classList.toggle('is-cena-loading',mode==='scene'&&!state.ready&&!state.bypassed);
-    gate.hidden=mode!=='scene'||state.ready||state.bypassed;
-    skipReady.hidden=mode!=='scene'||!state.ready||state.bypassed;
-    stage.style.setProperty('--unified-hero-meter',String(mode==='scene'?sceneProgress:heroMeter()));
-    if(!state.bypassed)postScene(mode==='scene'?sceneProgress:1);
+    stage.classList.toggle('is-cena-loading',mode==='scene'&&!state.ready);
+    gate.hidden=mode!=='scene'||state.ready;
+    const meter=mode==='scene'?sceneProgress:heroMeter();
+    stage.style.setProperty('--unified-hero-meter',String(meter));
+    const introOpacity=mode==='scene'?1-clamp((sceneProgress-.012)/.05):0;
+    stage.style.setProperty('--abertura',introOpacity.toFixed(3));
+    intro.hidden=introOpacity<.02;
+    intro.inert=introOpacity<.4;
+    postScene(mode==='scene'?sceneProgress:1);
   };
   const schedule=()=>{if(!raf)raf=requestAnimationFrame(update)};
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',schedule,{passive:true});
   addEventListener('orientationchange',schedule,{passive:true});
-  frame.addEventListener('load',()=>{if(!state.bypassed){lastScene=-1;queryScene();schedule()}});
-  for(const btn of [skip,skipReady])btn.addEventListener('click',()=>bypassScene());
-  frame.addEventListener('error',()=>bypassScene(true));
+  frame.addEventListener('load',()=>{lastScene=-1;queryScene();schedule()});
+  frame.addEventListener('error',recover);
   addEventListener('message',event=>{
-    if(state.bypassed||event.source!==frame.contentWindow)return;
+    if(event.source!==frame.contentWindow)return;
     const data=event.data;
-    if(data?.type==='MS_CENA_HERO_READY'&&data.visibleFrame===true){state.ready=true;state.error=false;clearTimeout(loadTimer);}
-    else if(data?.type==='MS_CENA_HERO_ERROR'){bypassScene(true);return;}
-    else if(data?.type==='MS_CENA_HERO_LOAD'&&!state.error&&!state.ready){
+    if(data?.type==='MS_CENA_HERO_READY'&&data.visibleFrame===true){state.ready=true;state.recovering=false;retries=0;clearTimeout(loadTimer);clearTimeout(retryTimer);}
+    else if(data?.type==='MS_CENA_HERO_ERROR'){recover();}
+    else if(data?.type==='MS_CENA_HERO_LOAD'&&!state.recovering&&!state.ready){
       const value=Number(data.progress),p=Number.isFinite(value)?Math.min(99,Math.round(clamp(value/100)*100)):null;
       const label=typeof data.label==='string'&&data.label.trim()?data.label:'Carregando o ambiente…';
       loading(p===null||p===0?label:`${label} ${p}%`,p);
+      if(p!==null&&p>lastPercent){lastPercent=p;arm();}
     }
     else if(data?.type==='MS_CENA_HERO_BOOT')queryScene();
     else return;
     lastScene=-1;schedule();
   });
-  window.MSCenaHero={get ready(){return state.ready},get bypassed(){return state.bypassed},metrics:()=>({...state,gateVisible:!gate.hidden})};
+  window.MSCenaHero={get ready(){return state.ready},metrics:()=>({...state,gateVisible:!gate.hidden})};
   /* Assign the source after moving the iframe and installing listeners: reparenting a loaded iframe restarts its document. */
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches || !('WebGL2RenderingContext' in window)){
-    bypassScene();
-  }else{
-    loadTimer=setTimeout(()=>{if(!state.ready)bypassScene(true)},18000);
-    if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;
-    queryScene();
-    schedule();
-  }
+  if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;
+  arm();
+  queryScene();
+  schedule();
 })();
 </script>
 <!-- CENA_HERO_1_PRODUCTION_V4_END -->
@@ -2492,7 +2499,8 @@ bindTabs('#pdfTabs',()=>{});
 <!-- MS_DEPLOY_EXACT_VIDEO_SCROLL_LABEL_REMOVAL_V1 -->
 <script defer src="/assets/ms-google-ads-conversion.js?v=20261215-medicao"></script>
 
-<script type="module" src="./assets/casa-processo.mjs?v=20261213-visita-opcional"></script>
+<script type="module" src="./assets/casa-processo.mjs?v=20261230-celular"></script>
+<script type="module" src="./assets/livro-servicos.mjs?v=20261231-caderno3d"></script>
 <script type="module" src="./assets/blocos-home.mjs?v=20261202-azul-amarelo"></script>
 <script id="ms-touch-services">
 (()=>{

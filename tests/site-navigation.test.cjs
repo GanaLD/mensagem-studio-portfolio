@@ -37,29 +37,31 @@ function fixture(){
   return {ctx,handlers,get,flush,log};
 }
 
-for(const mode of ['timeout','error','skip','reduced','ready','scroll','unsupported']){
+for(const mode of ['timeout','error','retry','reduced','ready','scroll','first-paint']){
   test('notebook scene • '+mode,()=>{
     const {ctx,get,handlers,flush}=fixture();
     const frame=get('cenaHero1Frame');
     frame.contentWindow={postMessage(){}};
+    frame.dataset.src='./assets/cena-hero-1/visualizador.html';
     get('hero').offsetTop=3000;
     ctx.matchMedia=()=>({matches:mode==='reduced'});
-    if(mode==='unsupported')delete ctx.WebGL2RenderingContext;
-    const scene=get('cenaHero1');
-    const add=scene.classList.add;
-    scene.classList.add=name=>{add(name);if(name==='inactive-scene')get('hero').offsetTop=0};
     vm.runInNewContext(home.split('<script id="cena-hero-1-v4-bridge">')[1].split('</script>')[0],ctx);
     flush();
+    const message=(type,visibleFrame)=>handlers.message({source:frame.contentWindow,data:{type,visibleFrame}});
     if(mode==='timeout')handlers.timeout();
-    if(mode==='skip')get('[data-skip]').click();
-    if(mode==='scroll'){ctx.scrollY=58;handlers.scroll()}
-    if(mode==='ready'||mode==='error')handlers.message({source:frame.contentWindow,data:{type:'MS_CENA_HERO_'+mode.toUpperCase(),visibleFrame:true}});
+    if(mode==='error'||mode==='retry')message('MS_CENA_HERO_ERROR',false);
+    if(mode==='retry'){
+      handlers.timeout();
+      assert.equal(frame.src,frame.dataset.src);
+    }
+    if(mode==='ready'||mode==='retry')message('MS_CENA_HERO_READY',true);
+    if(mode==='first-paint')message('MS_CENA_HERO_READY',false);
     flush();
-    assert.equal(ctx.MSCenaHero.bypassed,mode!=='ready');
-    assert.equal(ctx.MSCenaHero.ready,mode==='ready');
-    assert.equal(ctx.MSCenaHero.metrics().gateVisible,false);
+    const ready=mode==='ready'||mode==='retry';
+    assert.equal(ctx.MSCenaHero.ready,ready);
+    assert.equal(ctx.MSCenaHero.metrics().gateVisible,!ready);
     ctx.scrollY=545;handlers.scroll();flush();
-    assert.equal(ctx.scrollY,545);
+    assert.equal(ctx.scrollY,ready?545:0);
   });
 }
 test('briefing opens repeatedly and only counts visible transitions',()=>{
@@ -88,7 +90,7 @@ test('the carousel covers every category once',()=>{
   const cards=vm.runInNewContext(part(read('home-runtime.js'),'const AREAS=','function addStyles')+';AREAS');
   const categories=JSON.parse(services.match(/const CAT_ANCHORS=(\{.*?\});/)[1]);
   assert.deepEqual(Array.from(cards,c=>Number(c[0])).sort((a,b)=>a-b),Object.values(categories).sort((a,b)=>a-b));
-  const mobile = [...home.matchAll(/class="ms-mobile-service-card" href="\/servicos\/#cat-(\d+)"><h3>([^<]+)<\/h3>/g)];
+  const mobile = [...home.matchAll(/class="ms-mobile-service-card" href="(?:\.\/|\/)servicos\/#cat-(\d+)"><h3>([^<]+)<\/h3>/g)];
   assert.deepEqual(Object.fromEntries(mobile.map(([,id,title])=>[title, Number(id)])), categories);
   assert.doesNotMatch(read('home-round2.js')+read('home-round2d.js'),/card\.href = SERVICES_URL|open\(SERVICES_URL/);
 });
