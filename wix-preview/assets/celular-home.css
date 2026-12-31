@@ -8,9 +8,8 @@
   .ms-sound-dock .ms-sound-toggle{height:44px!important;min-width:72px!important}
   .ms-sound-dock .ms-sound-toggle .label{font-size:11px!important}
   .ms-sound-dock .ms-sound-more{width:44px!important;height:44px!important}
-  #msHomeWhatsapp{bottom:var(--ms-canto)!important}
-  .ms-sound-dock,#msHomeWhatsapp{transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s!important}
-  html.ms-descendo :is(.ms-sound-dock,#msHomeWhatsapp){transform:translateY(calc(100% + 32px));visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s!important}
+  .ms-sound-dock{transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s!important}
+  html.ms-descendo .ms-sound-dock{transform:translateY(calc(100% + 32px));visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s!important}
 
   /* Área de toque de 48px sem aumentar o desenho do botão. */
   :is(.ms-universal-menu-btn,.ms-quote-fab)::after{content:"";position:absolute;inset:-4px}
@@ -37,4 +36,4 @@
   .pdf-atual{display:grid;gap:3px;min-width:0;color:#fff;font:700 15px/1.25 'Work Sans',sans-serif}
   .pdf-atual small{color:#c3cbdd;font-size:13px;font-weight:400}
 }
-@media(prefers-reduced-motion:reduce){.ms-sound-dock,#msHomeWhatsapp{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.ms-sound-dock{transition:none!important}}

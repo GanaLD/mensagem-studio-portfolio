@@ -1,4 +1,4 @@
-// No celular, som e WhatsApp saem ao descer, para não cobrir o conteúdo, e voltam ao subir.
+// No celular, o som sai ao descer, para não cobrir o conteúdo, e volta ao subir. O WhatsApp fica sempre.
 (() => {
   const small=matchMedia('(max-width:760px)');
   const root=document.documentElement;
@@ -10,7 +10,7 @@
     if(Math.abs(delta)<6)return;
     last=scrollY;
     const busy=document.querySelector('.ms-sound-more[aria-expanded="true"]')
-      ||document.querySelector('.ms-sound-dock:focus-within,#msHomeWhatsapp:focus');
+      ||document.querySelector('.ms-sound-dock:focus-within');
     const atEnd=scrollY+innerHeight>root.scrollHeight-160;
     root.classList.toggle('ms-descendo',delta>0&&scrollY>120&&!busy&&!atEnd);
   },{passive:true});
