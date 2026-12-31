@@ -163,6 +163,9 @@ if(house){
       entryAnchor=Math.min(fraction,.999);
       trackStartUnits=Math.max(0,-top)/height;
     }
+    // The film can open deep in the section (refresh, anchor), and only later say it is a film:
+    // it then follows the page position instead of waiting for the few pixels that are left.
+    if(state.cinematic&&entryAnchor>.05)entryAnchor=0;
     const desktopTrack=state.visual&&!state.cinematic&&!reduced.matches&&entered;
     const trackUnits=Math.max(1.45,3-trackStartUnits);
     // Reserve a full viewport for the handoff without making the normal route longer.

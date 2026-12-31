@@ -1,4 +1,4 @@
-const SERVICES_URL='https://mensagemstudio.shop/servicos/';
+const SERVICES_URL='./servicos/';
 const BRIEFING_URL='https://mensagemstudio.shop/servicos/#briefing';
 const WHATSAPP_URL='https://wa.me/5541999999937?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Mensagem%20Studio%20e%20quero%20falar%20sobre%20um%20projeto.';
 const INSTAGRAM_URL='https://www.instagram.com/mensagem_studio/';
@@ -6,7 +6,8 @@ const BEHANCE_URL='https://www.behance.net/gabrieldesigner42';
 const LINKEDIN_URL='https://www.linkedin.com/in/gabriel-slompo-136531286/';
 const AREAS=[
 ['01','Social Media','Posts, stories, carrosséis e pacotes de criativos.'],
-['02','Vídeo','Reels, edição com motion, legendas, efeitos e vídeo PRO.'],
+['02','Edição de vídeo','Reels, edição com motion, legendas, efeitos e vídeo PRO.'],
+['13','Comerciais com IA','Vídeos com IA e comerciais completos para apresentar sua marca.'],
 ['03','Produção','Diária de serviços para captação e produção audiovisual.'],
 ['04','Motion e VFX','Animação de logotipo, motion design, VFX e packs de vídeo.'],
 ['05','Fotos','Correção, retoque avançado e pacotes de fotografia.'],
@@ -126,7 +127,7 @@ function upgradeServices(){
   const intro=section.querySelector('.section-head p');
   if(intro) intro.textContent='Design gráfico, social media, vídeo, motion e VFX, fotografia, identidade visual, campanhas, e-commerce, 3D e web para marcas que querem vender mais, fortalecer presença e transformar ideias em comunicação de alto impacto.';
   oldGrid.insertAdjacentHTML('afterend',`<div class="ms3d-shell" id="msServices3dShell" aria-label="Carrossel 3D das áreas de serviços">
-    <div class="ms3d-stage" id="msServicesStage"><div class="ms3d-deck" id="msServicesDeck">${AREAS.map(([n,title,desc],i)=>`<a class="ms3d-card" href="${SERVICES_URL}" data-index="${i}"><div class="ms3d-inner"><div class="ms3d-top" aria-hidden="true"></div><div class="ms3d-copy"><h3>${title}</h3><p>${desc}</p></div><div class="ms3d-foot"><span>Explorar os serviços</span></div></div></a>`).join('')}</div></div>
+    <div class="ms3d-stage" id="msServicesStage"><div class="ms3d-deck" id="msServicesDeck">${AREAS.map(([n,title,desc],i)=>`<a class="ms3d-card" href="${SERVICES_URL}#cat-${Number(n)}" data-index="${i}"><div class="ms3d-inner"><div class="ms3d-top" aria-hidden="true"></div><div class="ms3d-copy"><h3>${title}</h3><p>${desc}</p></div><div class="ms3d-foot"><span>Explorar os serviços</span></div></div></a>`).join('')}</div></div>
     
   </div>`);
   const shell=document.querySelector('#msServices3dShell'),stage=document.querySelector('#msServicesStage'),deck=document.querySelector('#msServicesDeck');
@@ -169,7 +170,7 @@ function upgradeServices(){
   stage.addEventListener('pointermove',e=>{if(!dragging||e.pointerId!==pointerId)return;const now=performance.now(),dx=e.clientX-startX,localDx=e.clientX-lastX,dt=Math.max(8,now-lastT),sensitivity=innerWidth<760?.28:.20;rotation=startRotation+dx*sensitivity;targetRotation=rotation;velocity=(localDx*sensitivity)/dt;if(Math.abs(dx)>7)suppressClick=true;lastX=e.clientX;lastT=now;render()});
   function endDrag(e){if(!dragging||(e&&e.pointerId!==pointerId))return;dragging=false;stage.classList.remove('is-dragging');try{stage.releasePointerCapture(pointerId)}catch{}pointerId=null;targetRotation=rotation+velocity*360;lastInteraction=performance.now()}
   stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
-  cards.forEach((card,i)=>{card.addEventListener('click',e=>{if(suppressClick){e.preventDefault();suppressClick=false;return}e.preventDefault();window.location.assign(SERVICES_URL)});card.addEventListener('mouseenter',()=>lastInteraction=performance.now());card.addEventListener('focus',()=>snapTo(i))});
+  cards.forEach((card,i)=>{card.addEventListener('click',e=>{if(suppressClick){e.preventDefault();suppressClick=false;return}});card.addEventListener('mouseenter',()=>lastInteraction=performance.now());card.addEventListener('focus',()=>snapTo(i))});
   let carouselVisible=false,carouselRaf=0;
   function tick(now){
     carouselRaf=0;
@@ -362,4 +363,4 @@ function init(){safeUpgrade('styles',addStyles);safeUpgrade('services',upgradeSe
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 
 // Load the Google Ads WhatsApp conversion handler on this entry page.
-(()=>{if (!/^(www\.)?mensagemstudio\.shop$/i.test(location.hostname) || /^\/wix-preview(?:\/|$)/i.test(location.pathname)) return;if(document.querySelector('script[src*="ms-google-ads-conversion.js"]'))return;const s=document.createElement('script');s.src='/assets/ms-google-ads-conversion.js?v=20261128-sitewide';s.async=true;document.head.appendChild(s)})();
+(()=>{if (!/^(www\.)?mensagemstudio\.shop$/i.test(location.hostname) || /^\/wix-preview(?:\/|$)/i.test(location.pathname)) return;if(document.querySelector('script[src*="ms-google-ads-conversion.js"]'))return;const s=document.createElement('script');s.src='/assets/ms-google-ads-conversion.js?v=20261213-protocolo';s.async=true;document.head.appendChild(s)})();
