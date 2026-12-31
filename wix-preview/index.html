@@ -122,9 +122,7 @@ header{position:fixed;z-index:100;top:0;left:0;right:0;height:72px;display:flex;
 }
 .hero-immersive-status[hidden]{display:none}
 #heroModel3D{touch-action:pan-y!important}
-.hero-immersive-status:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;padding:12px;background:#132348ea;border:1px solid #ffda2740;pointer-events:auto}
-.hero-immersive-status button{padding:9px 12px;border:1px solid #ffda2770;background:#101b35;color:#f4f4f4;font:700 11px Inter,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
-.hero-immersive-status button[hidden]{display:none}
+.hero-immersive-status:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;padding:12px;background:#132348ea;border:1px solid #ffda2740}
 @media(min-width:761px){
   /* Keep the character slot aligned vertically with the left hero copy. */
   .hero-art.is-immersive .hero-immersive-wrap{
@@ -875,8 +873,8 @@ body{overflow-x:clip!important}
 /* MOBILE PARITY V2 — desktop implementations adapted to touch without reverting visual language. */
 @media(max-width:760px){
   #hero{height:980svh!important}
-  #hero .hero-sticky{height:100svh!important;min-height:100svh!important;overflow:hidden!important}
-  #hero .hero-grid{
+  :is(#hero,#msUnifiedHeroStage) .hero-sticky{height:100svh!important;min-height:100svh!important;overflow:hidden!important}
+  :is(#hero,#msUnifiedHeroStage) .hero-grid{
     position:relative!important;
     display:block!important;
     width:100%!important;
@@ -886,9 +884,9 @@ body{overflow-x:clip!important}
   }
 
   /* Hero media is no longer a boxed card on mobile. */
-  #hero .hero-art,
-  #hero .hero-art.is-immersive,
-  #hero .hero-art.is-model-3d{
+  :is(#hero,#msUnifiedHeroStage) .hero-art,
+  :is(#hero,#msUnifiedHeroStage) .hero-art.is-immersive,
+  :is(#hero,#msUnifiedHeroStage) .hero-art.is-model-3d{
     position:absolute!important;
     z-index:4!important;
     left:0!important;
@@ -908,27 +906,27 @@ body{overflow-x:clip!important}
     align-self:auto!important;
     justify-self:auto!important;
   }
-  #hero .hero-immersive-wrap{
+  :is(#hero,#msUnifiedHeroStage) .hero-immersive-wrap{
     inset:0!important;
     padding:0 2vw!important;
     background:transparent!important;
     overflow:visible!important;
   }
-  #hero .hero-model-3d{
+  :is(#hero,#msUnifiedHeroStage) .hero-model-3d{
     inset:0!important;
     width:100%!important;
     height:100%!important;
     min-height:0!important;
     background:transparent!important;
   }
-  #hero .hero-3d-interaction{
+  :is(#hero,#msUnifiedHeroStage) .hero-3d-interaction{
     bottom:6px!important;
     min-width:0!important;
     padding:8px 10px!important;
   }
 
   /* Copy remains part of the same composition rather than a second stacked block. */
-  #hero .hero-copy{
+  :is(#hero,#msUnifiedHeroStage) .hero-copy{
     position:absolute!important;
     z-index:8!important;
     left:16px!important;
@@ -940,10 +938,10 @@ body{overflow-x:clip!important}
     padding:0!important;
     align-self:auto!important;
   }
-  #hero .hero-copy .kicker{font-size:10px!important;letter-spacing:.17em!important}
-  #hero .hero-copy h2,
-  #hero .hero-copy h2.is-compact-title,
-  #hero .hero-copy h2.is-relaxed-title{
+  :is(#hero,#msUnifiedHeroStage) .hero-copy .kicker{font-size:10px!important;letter-spacing:.17em!important}
+  :is(#hero,#msUnifiedHeroStage) .hero-copy h2,
+  :is(#hero,#msUnifiedHeroStage) .hero-copy h2.is-compact-title,
+  :is(#hero,#msUnifiedHeroStage) .hero-copy h2.is-relaxed-title{
     max-width:11ch!important;
     margin:7px 0 12px!important;
     font-size:clamp(38px,12.8vw,56px)!important;
@@ -953,7 +951,7 @@ body{overflow-x:clip!important}
     word-break:normal!important;
     hyphens:none!important;
   }
-  #hero .hero-copy p{
+  :is(#hero,#msUnifiedHeroStage) .hero-copy p{
     max-width:39ch!important;
     margin:0 0 14px!important;
     font-size:12.5px!important;
@@ -1023,8 +1021,8 @@ body{overflow-x:clip!important}
   #hero .cta-row .btn > *{position:relative!important;z-index:2!important}
   #hero .cta-row .btn b{display:none!important}
 
-  #hero .hero-progress{right:16px!important;bottom:16px!important}
-  #hero .hero-scroll-cue{bottom:68px!important}
+  :is(#hero,#msUnifiedHeroStage) .hero-progress{right:16px!important;bottom:16px!important}
+  :is(#hero,#msUnifiedHeroStage) .hero-scroll-cue{bottom:68px!important}
   #hero .video-scroll-meter{left:16px!important;right:16px!important;bottom:22px!important}
 
   /* Force the mobile renderer to paint the current 3D implementation. */
@@ -1042,13 +1040,13 @@ body{overflow-x:clip!important}
   }
 }
 @media(max-width:390px){
-  #hero .hero-art,
-  #hero .hero-art.is-immersive,
-  #hero .hero-art.is-model-3d{height:39svh!important;min-height:225px!important}
-  #hero .hero-copy h2,
-  #hero .hero-copy h2.is-compact-title,
-  #hero .hero-copy h2.is-relaxed-title{font-size:clamp(34px,12vw,48px)!important}
-  #hero .hero-copy p{font-size:12px!important}
+  :is(#hero,#msUnifiedHeroStage) .hero-art,
+  :is(#hero,#msUnifiedHeroStage) .hero-art.is-immersive,
+  :is(#hero,#msUnifiedHeroStage) .hero-art.is-model-3d{height:39svh!important;min-height:225px!important}
+  :is(#hero,#msUnifiedHeroStage) .hero-copy h2,
+  :is(#hero,#msUnifiedHeroStage) .hero-copy h2.is-compact-title,
+  :is(#hero,#msUnifiedHeroStage) .hero-copy h2.is-relaxed-title{font-size:clamp(34px,12vw,48px)!important}
+  :is(#hero,#msUnifiedHeroStage) .hero-copy p{font-size:12px!important}
 }
 </style>
 
@@ -1232,13 +1230,13 @@ body{overflow-x:clip!important}
   #msUnifiedHeroStage .hero-art.is-immersive .hero-immersive-wrap{
     top:-92px!important;
     bottom:92px!important;
-    left:-12%!important;
-    right:-12%!important;
-    padding:0!important;
+    left:0!important;
+    right:0!important;
+    padding:0 2vw!important;
     transform:none!important;
   }
   /* Weapon: shift only the model-viewer visual viewport by the same amount. */
-  #hero .hero-art.is-model-3d .hero-model-3d{
+  #msUnifiedHeroStage .hero-art.is-model-3d .hero-model-3d{
     top:-92px!important;
     bottom:92px!important;
   }
@@ -1340,7 +1338,7 @@ body{overflow-x:clip!important}
   </div>
 </section>
 <!-- CENA_HERO_1_PRODUCTION_END -->
-<section id="hero" class="content-layer"><div class="hero-sticky"><video id="heroVideo" class="hero-video" muted playsinline webkit-playsinline preload="none" poster="https://static.wixstatic.com/media/7992dba1-ceca-4a21-b8e6-14a673addafc/v1/fill/w_1080,h_1049,al_c/7992dba1-ceca-4a21-b8e6-14a673addafc" data-chunk-prefix="./assets/hero/hero-scroll"></video><div id="heroFullMedia" class="hero-full-media" aria-hidden="true"><img id="heroFullImage" alt=""><video id="heroFullVideo" muted loop playsinline preload="metadata"></video><iframe id="heroFullYouTube" class="hero-full-youtube" title="Showcase audiovisual" tabindex="-1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><span id="heroFullBadge" class="hero-full-badge"><i></i><b>PODCAST</b></span></div><div class="hero-shade"></div><div id="heroCaseStage" class="hero-case-stage"><div class="wrap hero-grid"><div class="hero-copy"><div class="kicker" id="heroCat">HTML</div><h2 id="heroTitle">IMERSÃO COMPLETA</h2><p id="heroDesc">esse HTML é um projeto imersivo e um serviço contratável para sua empresa.</p><div class="cta-row"><a class="btn primary ms-carousel-glass-btn" href="#projects">Ver projeto <b>↗</b></a><a class="btn ms-carousel-glass-btn" href="#services">Serviços <b>↓</b></a></div></div><div class="hero-art is-immersive"><img id="heroArt" alt="Projeto em destaque" src="https://static.wixstatic.com/media/7992dba1-ceca-4a21-b8e6-14a673addafc/v1/fill/w_1080,h_1049,al_c/7992dba1-ceca-4a21-b8e6-14a673addafc" width="1080" height="1049"><div id="heroImmersiveWrap" class="hero-immersive-wrap"><iframe id="heroImmersiveFrame" class="hero-immersive-character" title="Personagem 3D animado com asas" tabindex="-1" data-src="./assets/hero-immersive-3d/character.html?sequence=20261202-early-3d"></iframe><span id="heroImmersiveStatus" class="hero-immersive-status" role="status" aria-live="polite">Carregando personagem…</span></div><video id="heroCardVideo" class="hero-card-video" muted loop playsinline preload="none" src="./assets/hero/dermacast-laila.mp4"></video><model-viewer id="heroModel3D" class="hero-model-3d" data-src="./assets/hero-weapon/WEAPON_CYBERPUNK.glb" data-original-src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/76776a9a-dca3-45ab-9fef-8619cbb9b76a.glb" touch-action="pan-y" alt="Objeto 3D Arma Cyberpunk" camera-controls auto-rotate rotation-per-second="10deg" interaction-prompt="none" shadow-intensity="1.15" shadow-softness="0.8" exposure="1.05" environment-image="neutral" camera-target="auto auto auto" camera-orbit="0deg 75deg 103%" field-of-view="28deg" loading="eager"></model-viewer><span class="hero-3d-interaction" aria-hidden="true"><i></i><span><b>INTERAÇÃO 3D</b><small>ARRASTE · GIRE · ZOOM</small></span></span><span class="hero-podcast-badge" aria-hidden="true"><i></i><span><b>PODCAST</b></span></span></div></div></div><div class="hero-progress" id="heroProgress"><i class="on"></i><i></i></div><div class="hero-scroll-cue" aria-hidden="true"><span class="cue-label">Role para controlar</span><span class="cue-mouse"><span class="cue-wheel"></span></span><span class="cue-arrow"></span></div><div class="video-scroll-meter"><i></i></div></div></section>
+<section id="hero" class="content-layer"><div class="hero-sticky"><video id="heroVideo" class="hero-video" muted playsinline webkit-playsinline preload="none" poster="https://static.wixstatic.com/media/7992dba1-ceca-4a21-b8e6-14a673addafc/v1/fill/w_1080,h_1049,al_c/7992dba1-ceca-4a21-b8e6-14a673addafc" data-chunk-prefix="./assets/hero/hero-scroll"></video><div id="heroFullMedia" class="hero-full-media" aria-hidden="true"><img id="heroFullImage" alt=""><video id="heroFullVideo" muted loop playsinline preload="metadata"></video><iframe id="heroFullYouTube" class="hero-full-youtube" title="Showcase audiovisual" tabindex="-1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><span id="heroFullBadge" class="hero-full-badge"><i></i><b>PODCAST</b></span></div><div class="hero-shade"></div><div id="heroCaseStage" class="hero-case-stage"><div class="wrap hero-grid"><div class="hero-copy"><div class="kicker" id="heroCat">HTML</div><h2 id="heroTitle">IMERSÃO COMPLETA</h2><p id="heroDesc">esse HTML é um projeto imersivo e um serviço contratável para sua empresa.</p><div class="cta-row"><a class="btn primary ms-carousel-glass-btn" href="#projects">Ver projeto <b>↗</b></a><a class="btn ms-carousel-glass-btn" href="#services">Serviços <b>↓</b></a></div></div><div class="hero-art is-immersive"><img id="heroArt" alt="Projeto em destaque" src="https://static.wixstatic.com/media/7992dba1-ceca-4a21-b8e6-14a673addafc/v1/fill/w_1080,h_1049,al_c/7992dba1-ceca-4a21-b8e6-14a673addafc" width="1080" height="1049"><div id="heroImmersiveWrap" class="hero-immersive-wrap"><iframe id="heroImmersiveFrame" class="hero-immersive-character" title="Personagem 3D animado com asas" tabindex="-1" data-src="./assets/hero-immersive-3d/character.html?sequence=20261202-early-3d"></iframe><span id="heroImmersiveStatus" class="hero-immersive-status" role="status" aria-live="polite">Carregando personagem…</span></div><video id="heroCardVideo" class="hero-card-video" muted loop playsinline preload="none" src="./assets/hero/dermacast-laila.mp4"></video><model-viewer id="heroModel3D" class="hero-model-3d" data-src="./assets/hero-weapon/WEAPON_CYBERPUNK.glb" data-original-src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/76776a9a-dca3-45ab-9fef-8619cbb9b76a.glb" touch-action="pan-y" alt="Objeto 3D Arma Cyberpunk" camera-controls auto-rotate rotation-per-second="10deg" interaction-prompt="none" shadow-intensity="1.15" shadow-softness="0.8" exposure="1.05" environment-image="neutral" camera-target="auto auto auto" camera-orbit="0deg 75deg 103%" field-of-view="34deg" loading="eager"></model-viewer><span class="hero-3d-interaction" aria-hidden="true"><i></i><span><b>INTERAÇÃO 3D</b><small>ARRASTE · GIRE · ZOOM</small></span></span><span class="hero-podcast-badge" aria-hidden="true"><i></i><span><b>PODCAST</b></span></span></div></div></div><div class="hero-progress" id="heroProgress"><i class="on"></i><i></i></div><div class="hero-scroll-cue" aria-hidden="true"><span class="cue-label">Role para controlar</span><span class="cue-mouse"><span class="cue-wheel"></span></span><span class="cue-arrow"></span></div><div class="video-scroll-meter"><i></i></div></div></section>
 <section id="caderno" class="content-layer"><!-- LIVRO_SERVICOS_START -->
 <div class="livro" id="livroServicos" role="region" aria-label="Serviços no caderno da Mensagem Studio"><div class="livro-palco">
 <canvas class="livro-canvas" aria-hidden="true"></canvas>
@@ -1505,22 +1503,11 @@ function heroMediaProgressForScroll(y,span){
 }
 function ensureDeferredFrame(frame){if(!frame)return;const src=frame.dataset&&frame.dataset.src;if(src&&!frame.getAttribute('src'))frame.setAttribute('src',src)}
 let heroImmersiveProgress=0,heroImmersiveReady=false,heroImmersiveLast=-1;
-let heroImmersiveHolding=false,heroImmersiveBypassed=false,heroImmersivePreviousY=scrollY;
-const heroImmersiveMessage=document.createElement('span');
-const heroImmersiveContinue=document.createElement('button');
-heroImmersiveMessage.textContent=heroImmersiveStatus?.textContent||'Carregando personagem…';
-heroImmersiveContinue.type='button';heroImmersiveContinue.textContent='Continuar sem o personagem';heroImmersiveContinue.hidden=true;
-heroImmersiveStatus?.replaceChildren(heroImmersiveMessage,heroImmersiveContinue);
 function heroCharacterMetrics(){
   const span=Math.max(1,window.MSCasaHero?.legacySpan??hero.offsetHeight-innerHeight),timing=heroScrollTiming(span),top=hero.offsetTop;
-  return {...timing,heroTop:top,legacySpan:span,start:top+timing.characterStart,end:top+timing.characterEnd,ready:heroImmersiveReady,holding:heroImmersiveHolding,bypassed:heroImmersiveBypassed};
+  return {...timing,heroTop:top,legacySpan:span,start:top+timing.characterStart,end:top+timing.characterEnd,ready:heroImmersiveReady};
 }
 window.MSCase3Scroll={metrics:heroCharacterMetrics};
-heroImmersiveContinue.addEventListener('click',()=>{
-  heroImmersiveBypassed=true;heroImmersiveHolding=false;heroImmersiveContinue.hidden=true;
-  scrollTo({top:heroCharacterMetrics().end+1,behavior:'instant'});renderScroll();
-});
-function holdHeroCharacter(top){if(Math.abs(scrollY-top)>=.5)scrollTo({top,left:0,behavior:'instant'})}
 function loadHeroImmersiveCharacter(){
   if(!immersiveFrame)return;
   ensureDeferredFrame(immersiveFrame);
@@ -1537,38 +1524,28 @@ addEventListener('message',event=>{
   if(event.data?.type==='case3-character-ready'){
     heroImmersiveReady=true;
     heroImmersiveLast=-1;
-    if(heroImmersiveHolding){heroImmersiveProgress=0;holdHeroCharacter(heroCharacterMetrics().start);}
-    heroImmersiveHolding=false;heroImmersiveContinue.hidden=true;
     if(heroImmersiveStatus)heroImmersiveStatus.hidden=true;
     renderScroll();syncHeroImmersive(heroImmersiveProgress);
   }else if(event.data?.type==='case3-character-error'){
     heroImmersiveReady=false;
-    if(heroImmersiveStatus){heroImmersiveMessage.textContent='Personagem 3D indisponível no momento.';heroImmersiveStatus.hidden=false;heroImmersiveContinue.hidden=false;}
+    if(heroImmersiveStatus){heroImmersiveStatus.textContent='Personagem 3D indisponível no momento.';heroImmersiveStatus.hidden=false;}
   }
 });
 if(heroFullVideo){heroFullVideo.addEventListener('timeupdate',()=>{const a=parseFloat(heroFullVideo.dataset.segmentStart||''),b=parseFloat(heroFullVideo.dataset.segmentEnd||'');if(Number.isFinite(a)&&Number.isFinite(b)&&heroFullVideo.currentTime>=b){try{heroFullVideo.currentTime=a}catch(e){}}})}
 function setHeroState(state){if(state===lastState)return;lastState=state;const s=heroStates[state];cat.textContent=s.cat;title.textContent=s.title;title.classList.toggle('is-compact-title',!!s.compactTitle);title.classList.toggle('is-relaxed-title',!!s.relaxedTitle);desc.textContent=s.desc;const immersive=!!s.immersive,model3d=!!s.model3d,videoMedia=!!s.video,rawImage=!!s.rawImage,fullBleed=!!s.fullBleed;artCard&&artCard.classList.toggle('is-immersive',immersive);artCard&&artCard.classList.toggle('is-model-3d',model3d);artCard&&artCard.classList.toggle('is-video-media',videoMedia);artCard&&artCard.classList.toggle('is-raw-image',rawImage);artCard&&artCard.classList.toggle('is-full-bleed-source',fullBleed);if(heroFullMedia){heroFullMedia.classList.toggle('is-active',fullBleed);const hasFullVideo=!!s.fullVideo,hasFullYouTube=!!s.fullYouTube;heroFullMedia.classList.toggle('is-video',fullBleed&&hasFullVideo);heroFullMedia.classList.toggle('is-youtube',fullBleed&&hasFullYouTube);heroFullMedia.classList.toggle('is-image',fullBleed&&!hasFullVideo&&!hasFullYouTube);heroFullMedia.classList.toggle('show-podcast',fullBleed&&!!s.podcast);const fullPos=s.objectPosition||'50% 50%';if(heroFullImage)heroFullImage.style.objectPosition=fullPos;if(heroFullVideo)heroFullVideo.style.objectPosition=fullPos;if(fullBleed&&hasFullVideo){if(heroFullVideo&&heroFullVideo.getAttribute('src')!==s.fullVideo){heroFullVideo.setAttribute('src',s.fullVideo);heroFullVideo.load()}if(heroFullVideo){const segStart=Number.isFinite(s.videoStart)?s.videoStart:null,segEnd=Number.isFinite(s.videoEnd)?s.videoEnd:null;heroFullVideo.dataset.segmentStart=segStart==null?'':String(segStart);heroFullVideo.dataset.segmentEnd=segEnd==null?'':String(segEnd);const jumpToStart=()=>{if(segStart!=null&&Math.abs(heroFullVideo.currentTime-segStart)>.35){try{heroFullVideo.currentTime=segStart}catch(e){}}};if(heroFullVideo.readyState>=1)jumpToStart();else heroFullVideo.addEventListener('loadedmetadata',jumpToStart,{once:true});const fp=heroFullVideo.play();if(fp&&fp.catch)fp.catch(()=>{})}}else if(heroFullVideo){heroFullVideo.dataset.segmentStart='';heroFullVideo.dataset.segmentEnd='';heroFullVideo.pause();}if(fullBleed&&hasFullYouTube&&heroFullYouTube){const ytStart=Number.isFinite(s.youtubeStart)?'&start='+Math.floor(s.youtubeStart):'',ytEnd=Number.isFinite(s.youtubeEnd)?'&end='+Math.floor(s.youtubeEnd):'',yt='https://www.youtube.com/embed/'+s.fullYouTube+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+s.fullYouTube+'&modestbranding=1&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3'+ytStart+ytEnd;if(heroFullYouTube.getAttribute('src')!==yt)heroFullYouTube.setAttribute('src',yt)}if(fullBleed&&!hasFullVideo&&!hasFullYouTube&&heroFullImage){heroFullImage.alt=s.name||'';if(heroFullImage.getAttribute('src')!==s.img)heroFullImage.setAttribute('src',s.img)}}art.style.objectPosition=s.objectPosition||'50% 50%';if(heroCardVideo){if(videoMedia){if(s.videoSrc&&heroCardVideo.getAttribute('src')!==s.videoSrc){heroCardVideo.setAttribute('src',s.videoSrc);heroCardVideo.load()}const playPromise=heroCardVideo.play();if(playPromise&&playPromise.catch)playPromise.catch(()=>{})}else heroCardVideo.pause()}if(model3d){if(heroModel3D&&s.model){heroModel3D.setAttribute('loading','eager');prepareHeroWeapon();requestAnimationFrame(()=>{try{heroModel3D.updateFraming?.();heroModel3D.jumpCameraToGoal?.()}catch(_){}})}art.alt=s.name;art.style.opacity='0'}else if(immersive||videoMedia||fullBleed){art.alt=s.name;art.style.opacity='0'}else{art.style.opacity='.12';const preload=new Image();preload.onload=()=>{art.src=s.img;art.alt=s.name;requestAnimationFrame(()=>art.style.opacity='1')};preload.src=s.img}bars.forEach((b,i)=>b.classList.toggle('on',i===state))}
 const BACKGROUND_STORAGE_KEY='mensagemstudio-background';let backgroundProgress=0,activeBackground='01';try{if(localStorage.getItem(BACKGROUND_STORAGE_KEY)==='02')activeBackground='02'}catch(e){}const backgroundFrames={'01':cyberAngel,'02':cyberAngelLegacy};function ensureBackgroundFrame(code){const frame=backgroundFrames[code];if(!frame)return;const src=frame.dataset&&frame.dataset.src;if(src&&!frame.getAttribute('src'))frame.setAttribute('src',src)}function postBackground(frame,message){if(frame&&frame.contentWindow)frame.contentWindow.postMessage(message,'*')}function syncBackgroundFrame(code,instant=false){const frame=backgroundFrames[code];postBackground(frame,{type:'cyber-angel-progress',progress:backgroundProgress,instant})}function applyBackground(code,persist=true,hydrate=true){const next=code==='02'?'02':'01';if(hydrate)ensureBackgroundFrame(next);activeBackground=next;Object.entries(backgroundFrames).forEach(([key,frame])=>{if(!frame)return;const on=key===next;frame.classList.toggle('is-active',on);postBackground(frame,{type:'cyber-angel-active',active:on});if(on)postBackground(frame,{type:'cyber-angel-progress',progress:backgroundProgress,instant:true})});gmc.dataset.background=next;if(backgroundState)backgroundState.textContent=next;if(backgroundNext)backgroundNext.textContent=next==='01'?'02':'01';if(backgroundSwitcher)backgroundSwitcher.setAttribute('aria-label','Trocar fundo para '+(next==='01'?'02':'01'));if(persist){try{localStorage.setItem(BACKGROUND_STORAGE_KEY,next)}catch(e){}}}function getLandingEndScroll(y){if(!landingSentinel)return Math.max(afterWord.offsetTop+1,y+innerHeight);const sentinelDocY=y+landingSentinel.getBoundingClientRect().top;return sentinelDocY-innerHeight*.58}function updateGlobalCanvas(y){const start=afterWord.offsetTop-innerHeight*.08,end=Math.max(start+1,getLandingEndScroll(y));const reveal=clamp((y-start)/(innerHeight*.34));const p=clamp((y-start)/(end-start));backgroundProgress=p;document.documentElement.style.setProperty('--gmc-alpha',String(reveal));syncBackgroundFrame(activeBackground,false);gmc.dataset.progress=p.toFixed(4);gmc.dataset.landingEnd=Math.round(end);gmc.dataset.visible=reveal>.02?'true':'false'}
 function renderScroll(){
-  raf=0;let y=scrollY;
-  if((window.MSCenaHero?.ready||window.MSCenaHero?.bypassed)&&y<hero.offsetTop+hero.offsetHeight)hydrateHeroVideo();
+  raf=0;const y=scrollY;
+  if(window.MSCenaHero?.ready&&y<hero.offsetTop+hero.offsetHeight)hydrateHeroVideo();
   const hs=hero.offsetTop,hh=Math.max(1,window.MSCasaHero?.legacySpan??hero.offsetHeight-innerHeight),timing=heroScrollTiming(hh);
   const characterStart=hs+timing.characterStart,characterEnd=hs+timing.characterEnd;
-  if(y<characterStart-32)heroImmersiveBypassed=false;
   if(y>=hs+timing.filmEnd*.65&&y<=hs+hh)loadHeroImmersiveCharacter();
-  const crossesPending=heroImmersivePreviousY<characterStart&&y>=characterStart;
-  const insideCharacter=y>=characterStart&&y<characterEnd;
-  if(!window.MSCenaHero?.bypassed&&!heroImmersiveReady&&!heroImmersiveBypassed&&(insideCharacter||crossesPending||(heroImmersiveHolding&&y>=characterStart))&&y<=hs+hh){
-    heroImmersiveHolding=true;heroImmersiveProgress=0;heroImmersiveContinue.hidden=false;
-    holdHeroCharacter(characterStart);y=characterStart;
-  }else if(heroImmersiveHolding&&(y<characterStart-.5||y>hs+hh)){heroImmersiveHolding=false;heroImmersiveContinue.hidden=true;}
-  heroImmersivePreviousY=y;
   const p=clamp((y-hs)/hh),heroVideoEnd=heroVideoEndForSpan(hh),videoP=clamp((y-hs)/timing.filmEnd);
   document.documentElement.style.setProperty('--video-progress',videoP);
   if(videoReady)targetVideoTime=heroMediaProgressForScroll(y,hh)*Math.max(.01,video.duration-.045);
   const caseP=clamp((y-hs-timing.filmEnd)/(hh-timing.filmEnd)),reveal=clamp((y-hs-timing.filmEnd)/timing.revealSpan);
   if(y>=hs+timing.filmEnd*.4&&y<=hs+hh)warmHeroModelViewer();
-  if(heroImmersiveReady&&y>=hs+timing.filmEnd*.8)prepareHeroWeapon();
+  if(y>=hs+timing.filmEnd*.8&&y<=hs+hh)prepareHeroWeapon();
   document.documentElement.style.setProperty('--case-alpha',reveal);document.documentElement.style.setProperty('--case-veil',reveal*.96);
   caseStage.classList.toggle('live',reveal>.82);
   if(caseP>0){
@@ -2337,15 +2314,12 @@ bindTabs('#pdfTabs',()=>{});
 #msCenaHeroGate[hidden],#msCenaHeroGate [hidden]{display:none!important}
 #msCenaHeroGate .ms-cena-loader-ring{margin:0 auto 10px;width:26px;height:26px;border-radius:50%;border:2px solid #ffda2745;border-top-color:#ffda27;animation:ms-cena-notebook-turn 1.6s linear infinite}
 @media(prefers-reduced-motion:reduce){#cenaHero1{height:360vh;height:360svh}}
-#cenaHero1.sem-3d{height:200vh;height:200svh}
 @media(min-width:761px) and (max-width:1399px) and (min-height:481px){#msUnifiedHeroStage .abertura{padding-bottom:184px}}
 @media(max-height:480px) and (min-width:761px){#msUnifiedHeroStage .cena-hero-shared-ui .hero-scroll-cue{display:none!important}#msUnifiedHeroStage .abertura{padding-block:76px 64px}#msUnifiedHeroStage .abertura-titulo{margin:12px 0 8px;font-size:clamp(40px,13.5vh,60px)}#msUnifiedHeroStage .abertura-texto{margin-bottom:14px;font-size:15px}#msUnifiedHeroStage .abertura a{min-height:44px}}
 @keyframes ms-cena-notebook-turn{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#msCenaHeroGate .ms-cena-loader-ring{animation:none}}
 #msCenaHeroGate p{margin:0;font:600 13px/1.5 var(--ms-font-body,'Work Sans',sans-serif);text-shadow:0 1px 10px #000}
 #msCenaHeroGate progress{display:block;margin:8px auto 0;width:200px;height:3px;accent-color:#ffda27}
-#msCenaHeroGate button{pointer-events:auto;min-height:44px;margin-top:10px;padding:0 18px;border:1px solid #ffffff3d;border-radius:9px;background:#070c14d9;color:#f7f7f3;font:700 13px/1.2 var(--ms-font-body,'Work Sans',sans-serif);cursor:pointer;touch-action:manipulation}
-#msCenaHeroGate button:focus-visible{outline:2px solid #ffda27;outline-offset:3px}
 @media(max-width:760px){
   #msUnifiedHeroStage{height:100svh}
   #msUnifiedHeroStage .abertura{padding:84px 20px calc(176px + env(safe-area-inset-bottom));background:linear-gradient(0deg,#050608a6 0,#05060866 46%,#05060800 78%)}
@@ -2380,9 +2354,10 @@ bindTabs('#pdfTabs',()=>{});
   const gate=document.createElement('div');
   gate.id='msCenaHeroGate';gate.hidden=true;
   gate.innerHTML=`<div><div class="ms-cena-loader-ring" aria-hidden="true"></div>
-    <p role="status">Preparando a cena do notebook</p>
+    <strong>Preparando a cena do notebook</strong>
+    <p role="status">Conectando ao visualizador 3D…</p>
     <progress max="100" aria-label="Carregamento da cena do notebook"></progress>
-    <button type="button" data-retry hidden>Tentar novamente</button></div>`;
+    </div>`;
   stage.append(gate);
   const intro=document.createElement('div');
   intro.className='abertura';
@@ -2391,65 +2366,43 @@ bindTabs('#pdfTabs',()=>{});
     <p class="abertura-texto">Marcas, campanhas, filmes e experiências 3D, da primeira ideia à entrega.</p>
     <div class="abertura-acoes"><a href="./servicos/?orcamento=1#orcamento">Pedir orçamento</a><a href="#projects">Ver projetos</a><a class="studio-services-link" href="./servicos/#especialidades">Serviços</a></div>`;
   stage.append(intro);
-  const gateStatus=gate.querySelector('p'),gateBar=gate.querySelector('progress'),gateRing=gate.querySelector('.ms-cena-loader-ring'),retry=gate.querySelector('[data-retry]');
+  const gateStatus=gate.querySelector('p'),gateBar=gate.querySelector('progress');
   const loading=(label,progress)=>{
     gateStatus.textContent=label;
     if(Number.isFinite(progress))gateBar.value=progress;else gateBar.removeAttribute('value');
   };
-  // A cena do notebook faz parte da página: ela nunca é recolhida nem descarregada.
-  // Enquanto carrega, a rolagem espera no começo dela. Se o 3D falhar, a rolagem é liberada
-  // sobre o primeiro quadro, com "Tentar novamente", e a cena volta a carregar ao subir.
-  const state={ready:false,error:false,released:false,progress:0,waiting:false};
-  let loadTimer=0,raf=0,lastScene=-1,lastMode='',lastPercent=-1,freeUntil=0,passed=false,correcting=false;
-  const clamp=n=>Math.max(0,Math.min(1,n));
-  const webgl='WebGL2RenderingContext' in window;
-  const letThrough=ms=>{freeUntil=performance.now()+ms;setTimeout(()=>schedule(),ms+30)};
-  // Links diretos, botões da página e a posição restaurada ao recarregar passam pela espera.
-  if(location.hash.length>1||/reload|back_forward/.test(performance.getEntriesByType?.('navigation')?.[0]?.type||''))letThrough(3500);
-  document.addEventListener('click',event=>{
-    if(!state.ready&&!state.released&&event.target.closest?.('a,button')&&!gate.contains(event.target))letThrough(2500);
-  },true);
-  const setShort=on=>{
-    if(sceneSection.classList.contains('sem-3d')===on)return;
-    const beyond=scrollY>=heroSection.offsetTop,before=heroSection.offsetTop;
-    sceneSection.classList.toggle('sem-3d',on);
-    if(beyond)jump(scrollY+heroSection.offsetTop-before);
-    dispatchEvent(new Event('resize'));
-  };
-  const jump=top=>{
-    const root=document.documentElement,behavior=root.style.scrollBehavior;
-    root.style.scrollBehavior='auto';
-    scrollTo({top,behavior:'instant'});
-    root.style.scrollBehavior=behavior;
-  };
-  const hold=top=>{
-    if(correcting)return;
-    correcting=true;
-    jump(top);
-    requestAnimationFrame(()=>{correcting=false;schedule()});
-  };
-  const release=label=>{
-    clearTimeout(loadTimer);
-    state.released=state.error=true;
-    loading(label);
-    setShort(true);
-    if(typeof renderScroll==='function')renderScroll();
-    schedule();
-  };
+  const state={ready:false,recovering:false,progress:0,waiting:false};
+  // A direct section link is intentional; a normal Home visit starts with the full notebook.
+  const directSection=Boolean(location.hash&&document.getElementById(location.hash.slice(1))?.offsetTop>=heroSection.offsetTop);
+  let scrollLocked=!directSection,loadTimer=0,retryTimer=0,lastPercent=-1,retries=0;
   const arm=()=>{
     clearTimeout(loadTimer);
-    if(!state.ready)loadTimer=setTimeout(()=>{if(!state.ready)release('A cena do notebook está demorando.')},18000);
+    if(!state.ready&&!state.recovering)loadTimer=setTimeout(recover,18000);
   };
-  const load=again=>{
-    if(!webgl){release('Este navegador não abre a cena 3D do notebook.');retry.hidden=true;return;}
-    state.error=false;lastPercent=-1;
-    loading('Preparando a cena do notebook');
-    if(again){
-      const url=new URL(frame.dataset.src,location.href);
-      url.searchParams.set('retry',Date.now());
-      frame.src=url.href;
-    }else if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;
-    lastScene=-1;arm();schedule();
+  const recover=()=>{
+    if(state.recovering)return;
+    clearTimeout(loadTimer);
+    state.ready=false;
+    state.recovering=true;
+    loading('Carregando a cena do notebook…');
+    const delay=[1000,3000,8000,15000][Math.min(retries++,3)];
+    retryTimer=setTimeout(()=>{
+      state.recovering=false;
+      lastPercent=-1;
+      frame.src=frame.dataset.src;
+      arm();
+      schedule();
+    },delay);
+    schedule();
+  };
+  let raf=0,lastScene=-1,lastMode='',correcting=false,pendingScroll=null;
+  const clamp=n=>Math.max(0,Math.min(1,n));
+  const holdScroll=top=>{
+    if(correcting){pendingScroll=top;return;}
+    correcting=true;
+    const root=document.documentElement,behavior=root.style.scrollBehavior;
+    root.style.scrollBehavior='auto';scrollTo({top,behavior:'instant'});
+    requestAnimationFrame(()=>{root.style.scrollBehavior=behavior;correcting=false;if(pendingScroll!==null){const next=pendingScroll;pendingScroll=null;holdScroll(next);}schedule()});
   };
   const postScene=p=>{
     if(Math.abs(p-lastScene)<.00015&&lastScene>=0)return;
@@ -2471,11 +2424,9 @@ bindTabs('#pdfTabs',()=>{});
     const heroBottom=handoffY+heroSection.offsetHeight;
     const heroEnd=Math.max(handoffY+1,heroBottom-innerHeight);
     const span=Math.max(1,handoffY-sceneStart);
-    const free=performance.now()<freeUntil;
-    if(free&&y>=handoffY)passed=true;
-    else if(!free&&y<=sceneStart+2)passed=false;
-    state.waiting=!state.ready&&!state.released&&!free&&!passed;
-    if(state.waiting&&y>sceneStart){hold(sceneStart);y=sceneStart;}
+    if(!scrollLocked&&y<=sceneStart+2&&!location.hash)scrollLocked=true;
+    state.waiting=!state.ready&&(scrollLocked||(y>=sceneStart&&y<handoffY));
+    if(state.waiting&&y>sceneStart){holdScroll(sceneStart);y=sceneStart;}
     const scenePage=state.ready?clamp((y-sceneStart)/span):0;
     const sceneProgress=clamp(scenePage/.995);
     state.progress=sceneProgress;
@@ -2489,7 +2440,6 @@ bindTabs('#pdfTabs',()=>{});
       }
       heroShell.inert = mode !== 'hero2';
       sceneShell.inert = mode !== 'scene';
-      if(mode==='scene'&&lastMode&&state.error&&webgl)setTimeout(load,0,true);
       lastMode=mode;
     }
 
@@ -2499,11 +2449,9 @@ bindTabs('#pdfTabs',()=>{});
     if(mode==='hero2')stage.style.setProperty('--unified-hero-bottom',`${Math.max(0,heroBottom-y)}px`);
     stage.classList.toggle('is-cena-loading',mode==='scene'&&!state.ready);
     gate.hidden=mode!=='scene'||state.ready;
-    gateBar.hidden=gateRing.hidden=state.error;
-    retry.hidden=!state.error||!webgl;
     const meter=mode==='scene'?sceneProgress:heroMeter();
     stage.style.setProperty('--unified-hero-meter',String(meter));
-    const introOpacity=mode==='scene'?1-clamp(((state.ready?meter:(y-sceneStart)/span)-.012)/.05):0;
+    const introOpacity=mode==='scene'?1-clamp((sceneProgress-.012)/.05):0;
     stage.style.setProperty('--abertura',introOpacity.toFixed(3));
     intro.hidden=introOpacity<.02;
     intro.inert=introOpacity<.4;
@@ -2514,24 +2462,26 @@ bindTabs('#pdfTabs',()=>{});
   addEventListener('resize',schedule,{passive:true});
   addEventListener('orientationchange',schedule,{passive:true});
   frame.addEventListener('load',()=>{lastScene=-1;queryScene();schedule()});
-  retry.addEventListener('click',()=>load(true));
+  frame.addEventListener('error',recover);
   addEventListener('message',event=>{
     if(event.source!==frame.contentWindow)return;
     const data=event.data;
-    if(data?.type==='MS_CENA_HERO_READY'&&data.visibleFrame===true){state.ready=true;state.error=state.released=false;clearTimeout(loadTimer);setShort(false);}
-    else if(data?.type==='MS_CENA_HERO_ERROR'){state.ready=false;release('Não foi possível abrir a cena 3D do notebook.');}
-    else if(data?.type==='MS_CENA_HERO_LOAD'&&!state.error&&!state.ready){
+    if(data?.type==='MS_CENA_HERO_READY'&&data.visibleFrame===true){state.ready=true;state.recovering=false;retries=0;clearTimeout(loadTimer);clearTimeout(retryTimer);}
+    else if(data?.type==='MS_CENA_HERO_ERROR'){recover();}
+    else if(data?.type==='MS_CENA_HERO_LOAD'&&!state.recovering&&!state.ready){
       const value=Number(data.progress),p=Number.isFinite(value)?Math.min(99,Math.round(clamp(value/100)*100)):null;
-      loading(p?`Preparando a cena do notebook ${p}%`:'Preparando a cena do notebook',p);
+      const label=typeof data.label==='string'&&data.label.trim()?data.label:'Carregando o ambiente…';
+      loading(p===null||p===0?label:`${label} ${p}%`,p);
       if(p!==null&&p>lastPercent){lastPercent=p;arm();}
     }
     else if(data?.type==='MS_CENA_HERO_BOOT')queryScene();
     else return;
     lastScene=-1;schedule();
   });
-  window.MSCenaHero={get ready(){return state.ready},get bypassed(){return state.released&&!state.ready},metrics:()=>({...state,gateVisible:!gate.hidden})};
+  window.MSCenaHero={get ready(){return state.ready},metrics:()=>({...state,gateVisible:!gate.hidden})};
   /* Assign the source after moving the iframe and installing listeners: reparenting a loaded iframe restarts its document. */
-  load();
+  if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;
+  arm();
   queryScene();
   schedule();
 })();

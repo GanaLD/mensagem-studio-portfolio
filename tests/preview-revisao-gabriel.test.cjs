@@ -13,6 +13,29 @@ test('a cena do notebook nunca é pulada na Home do preview', () => {
   assert.match(home, /cena-hero-1\/visualizador\.html/);
 });
 
+test('só a abertura do notebook retém a rolagem enquanto carrega', () => {
+  const home = ler('index.html');
+  const bridge = home.split('<script id="cena-hero-1-v4-bridge">')[1].split('</script>')[0];
+  assert.match(bridge, /state\.waiting=!state\.ready/);
+  assert.match(bridge, /MS_CENA_HERO_READY.*visibleFrame===true/);
+  assert.match(bridge, /MS_CENA_HERO_ERROR.*recover\(\)/);
+  assert.doesNotMatch(bridge, /Tentar novamente|sem-3d|bypassed/);
+  const hero = home.split('let heroImmersiveProgress=')[1].split('let heroWeaponPromise=')[0];
+  assert.doesNotMatch(hero, /scrollTo\(|holdHeroCharacter/);
+  assert.match(home, /#msUnifiedHeroStage \.hero-art\.is-model-3d \.hero-model-3d/);
+});
+
+test('WhatsApp mantém o relevo frontal e inclina somente com mouse', () => {
+  const css = ler('assets/whatsapp-flutuante.css');
+  const js = ler('assets/whatsapp-flutuante.js');
+  assert.doesNotMatch(css, /@keyframes|animation:/);
+  assert.match(css, /rotateX\(var\(--rx,0deg\)\) rotateY\(var\(--ry,0deg\)\)/);
+  assert.match(css, /translateZ\(/);
+  assert.match(js, /event\.pointerType !== 'mouse'/);
+  assert.match(js, /'pointerleave'/);
+  assert.match(js, /removeProperty\('--r[xy]'\)/);
+});
+
 test('livro antes da GSAP e carrossel de serviços depois dela', () => {
   const home = ler('index.html');
   const posicoes = ['<section id="caderno"', 'id="word"', '<section id="services"', 'id="afterWord"'].map((t) => home.indexOf(t));

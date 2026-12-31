@@ -14,7 +14,7 @@
   // WhatsApp flutuante, o mesmo em todas as páginas.
   if (!window.__MS_WHATSAPP__ && !document.querySelector('script[src*="whatsapp-flutuante.js"]')) {
     const whatsapp = document.createElement('script');
-    whatsapp.src = ROOT + 'assets/whatsapp-flutuante.js?v=20261231-amarelo';
+    whatsapp.src = ROOT + 'assets/whatsapp-flutuante.js?v=20261231-hover';
     document.head.appendChild(whatsapp);
   }
 
