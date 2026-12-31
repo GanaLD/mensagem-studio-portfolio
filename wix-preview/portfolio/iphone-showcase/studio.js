@@ -10,6 +10,16 @@ const coarsePointer=matchMedia('(pointer: coarse)').matches||navigator.maxTouchP
 const state={time:0,playing:false,speed:2,camera:'cinematic',color:'#431523',screen:'art',loaded:false,hostVisible:window.parent===window,userPaused:false};
 let model,mixer,action,phoneTilt,menu,art,timeline,filmCamera;
 let duration=54;
+// Sem janela: a página pede um canvas maior que a seção (folga). O aparelho mantém o tamanho e a
+// sobra fica livre em volta, para o zoom não encontrar borda.
+const folga=Math.min(2,Math.max(1,Number(new URLSearchParams(location.search).get('folga'))||1));
+if(folga>1){
+  document.documentElement.classList.add('sem-janela');
+  document.documentElement.style.setProperty('--sobra',`${(folga-1)/(2*folga)*100}vh`);
+}
+const abertura=(fov,extra=1)=>THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(fov/2))*extra*folga));
+const RETOMAR_MS=4500;
+let retomar=0,volta=null,rolagemDaPagina=-1e9;
 const materials=new Map();
 const originalColors=new Map();
 const viewport=$('viewport');
@@ -48,12 +58,48 @@ if(coarsePointer){
   renderer.domElement.style.touchAction='pan-y';
 }
 controls.addEventListener('start',()=>{
+  clearTimeout(retomar);
+  volta=null;
   state.camera='free';
   state.playing=false;
   state.userPaused=true;
   updateCameraButtons();
   drawState();
 });
+
+// Depois de girar ou dar zoom, a cena volta sozinha, com a câmera indo suave até o filme.
+controls.addEventListener('end',()=>{
+  clearTimeout(retomar);
+  if(reducedMotion)return;
+  retomar=setTimeout(()=>{
+    if(state.camera!=='free')return;
+    volta={inicio:performance.now(),pos:camera.position.clone(),quat:camera.quaternion.clone(),fov:camera.fov};
+    ensureAutoplay();
+  },RETOMAR_MS);
+});
+// A roda dá zoom com o mouse no aparelho; fora dele, no limite do zoom ou com a página em
+// movimento, ela rola a página.
+const caixa=new THREE.Box3(),canto=new THREE.Vector3();
+function sobreAparelho(event){
+  if(!phoneTilt)return false;
+  const r=renderer.domElement.getBoundingClientRect();
+  const x=(event.clientX-r.left)/r.width*2-1,y=1-(event.clientY-r.top)/r.height*2;
+  caixa.setFromObject(phoneTilt);
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(let i=0;i<8;i++){
+    canto.set(i&1?caixa.max.x:caixa.min.x,i&2?caixa.max.y:caixa.min.y,i&4?caixa.max.z:caixa.min.z).applyMatrix4(camera.matrixWorldInverse);
+    if(canto.z>-camera.near)return true; // câmera dentro do aparelho
+    canto.applyMatrix4(camera.projectionMatrix);
+    x0=Math.min(x0,canto.x);x1=Math.max(x1,canto.x);y0=Math.min(y0,canto.y);y1=Math.max(y1,canto.y);
+  }
+  return x>x0&&x<x1&&y>y0&&y<y1;
+}
+viewport.addEventListener('wheel',event=>{
+  if(folga===1)return;
+  const d=controls.getDistance(),fora=event.deltaY>0;
+  const limite=fora?d>=controls.maxDistance*.995:d<=controls.minDistance*1.005;
+  if(limite||performance.now()-rolagemDaPagina<350||!sobreAparelho(event))event.stopPropagation();
+},{capture:true,passive:true});
 
 const pmrem=new THREE.PMREMGenerator(renderer);
 const env=new RoomEnvironment();
@@ -91,13 +137,21 @@ resize();
 
 function cameraStep(snap=false){
   if(!state.loaded||state.camera==='free')return;
-  const narrow=camera.aspect<1?1/Math.max(.60,camera.aspect):1;
+  const aspecto=camera.aspect*folga; // proporção da seção, sem a sobra
+  const narrow=aspecto<1?1/Math.max(.60,aspecto):1;
   target.set(0,0,0);
   if(state.camera==='cinematic'&&filmCamera){
     model.updateMatrixWorld(true);
     filmCamera.getWorldPosition(camera.position);
     filmCamera.getWorldQuaternion(camera.quaternion);
-    camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(filmCamera.fov/2))*Math.max(1,(16/9)/camera.aspect)));
+    camera.fov=abertura(filmCamera.fov,Math.max(1,(16/9)/aspecto));
+    if(volta){
+      const t=Math.min(1,(performance.now()-volta.inicio)/1600),k=t*t*(3-2*t);
+      camera.position.lerpVectors(volta.pos,camera.position,k);
+      camera.quaternion.slerpQuaternions(volta.quat,camera.quaternion.clone(),k);
+      camera.fov=THREE.MathUtils.lerp(volta.fov,camera.fov,k);
+      if(t===1)volta=null;
+    }
     camera.near=.005;
     camera.far=2;
     camera.updateProjectionMatrix();
@@ -117,7 +171,7 @@ function cameraStep(snap=false){
     }
     desired.copy(base.multiplyScalar(narrow).applyQuaternion(q)).add(target);
   }
-  camera.fov=28;
+  camera.fov=abertura(28);
   camera.updateProjectionMatrix();
   if(snap){
     camera.position.copy(desired);
@@ -137,6 +191,8 @@ function updateCameraButtons(){
   });
 }
 function setCamera(name){
+  clearTimeout(retomar);
+  volta=null;
   if(name!=='free'&&name!=='cinematic'&&!presets[name])return;
   state.camera=name;
   if(name==='cinematic'){
@@ -217,6 +273,7 @@ function seek(value,pause=true){
   if(!Number.isFinite(t))return;
   state.time=THREE.MathUtils.clamp(t,0,duration);
   if(pause){
+    clearTimeout(retomar);
     state.playing=false;
     state.userPaused=true;
   }
@@ -236,6 +293,7 @@ function ensureAutoplay(reset=false){
 
 function playPause(){
   if(!state.loaded)return;
+  clearTimeout(retomar);
   if(state.time>=duration)state.time=0;
   state.playing=!state.playing;
   state.userPaused=!state.playing;
@@ -304,6 +362,7 @@ $('retry').addEventListener('click',()=>location.reload());
 
 window.addEventListener('message',event=>{
   const data=event.data||{};
+  if(data.type==='iphone-showcase-page-scroll'){rolagemDaPagina=performance.now();return;}
   if(data.type!=='iphone-showcase-visibility')return;
   state.hostVisible=Boolean(data.visible);
   if(!state.hostVisible){

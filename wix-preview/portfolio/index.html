@@ -489,7 +489,7 @@ main>.wrap>.lead{
 <link rel="stylesheet" href="../assets/processo-portfolio.css?v=20261206-paleta-marca">
 <link rel="stylesheet" href="../assets/projetos-encaixe.css?v=20261202-v1">
 <link rel="stylesheet" href="../assets/ms-fundo.css?v=20261206-visual-v1">
-<link rel="stylesheet" href="../assets/projetos-cena.css?v=20261227-botoes">
+<link rel="stylesheet" href="../assets/projetos-cena.css?v=20261231-infinito">
 <style>
 @media(max-width:640px){main h1{font-size:min(16.5vw,92px)!important}main .lead{line-height:1.55;color:#c4c8c0}}
 #grid .card:focus-within{outline:3px solid #ffda27;outline-offset:3px}
@@ -502,7 +502,7 @@ main>.wrap>.lead{
 </style></head>
 <body><header class="top"><a class="brand" href="../">MENSAGEM STUDIO</a><nav class="nav"><a href="../">Home</a><a class="on" href="./">Projetos</a><a href="../servicos/">Serviços</a><a href="../sobre/">Sobre</a></nav><span class="right">Portfólio selecionado</span></header><main><div class="projects-shader" aria-hidden="true"></div><div class="projects-hero-media" aria-hidden="true"><video id="projectsHeroVideo" class="projects-hero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1"><source src="https://d2ol7oe51mr4n9.cloudfront.net/user_2wayxIrYymbrFzIPfYY8jkYgTU2/688144e1-4fb7-4d05-86c3-3273e4238efc.mp4" type="video/mp4"></video></div><div class="wrap"><div class="kicker">PORTFÓLIO</div><h1><span class="sr-only">Portfólio de Design, Branding, Vídeo, Motion e 3D — </span>Projetos</h1><p class="lead">Veja como apresentamos marcas e produtos em campanhas, vídeos e projetos 3D. Escolha uma categoria e abra um projeto para ver os detalhes.</p><div class="projects-filter-shell" aria-label="Filtros de projetos"><div class="filters" id="filters"></div></div><section id="iphone3d" class="iphone-showcase-shell" aria-label="iPhone 18 — showcase 3D interativo">
 <h2 class="sr-only">iPhone 18 — showcase 3D interativo</h2>
-<iframe id="iphoneShowcaseFrame" class="iphone-showcase-frame" title="Showcase 3D interativo do iPhone 18 — Mensagem Studio" data-src="./iphone-showcase/index.html?v=20260918-autoplay-fix-v1" loading="lazy" fetchpriority="low" allow="fullscreen"></iframe>
+<iframe id="iphoneShowcaseFrame" class="iphone-showcase-frame" title="Showcase 3D interativo do iPhone 18 — Mensagem Studio" data-src="./iphone-showcase/index.html?folga=1.5&amp;v=20261231-infinito" loading="lazy" fetchpriority="low" allow="fullscreen"></iframe>
 </section>
 <div class="grid" id="grid">
 <article class="card featured" data-cat="3D" data-project-slug="produto-3d-egeo" data-cats="3D|Produto" data-preview-video="https://video.wixstatic.com/video/ef8a3a_090b5e48acfb4b89a58abb8b56b7f551/720p/mp4/file.mp4"><a class="card-project-link" href="./produto-3d-egeo/"><div class="media"><img loading="eager" decoding="async" fetchpriority="high" src="https://static.wixstatic.com/media/ef8a3a_4c36901c2391413a94b821cb081437f9f000.jpg/v1/fill/w_864,h_1080,al_c/ef8a3a_4c36901c2391413a94b821cb081437f9f000.jpg" alt="Produto 3D EGEO"></div><div class="text"><small>3D / Produto</small><h2>Modelagem e Render 3D | EGEO</h2><p>Modelagem e render 3D de produto com materiais, iluminação e CGI para publicidade e campanhas.</p><span class="badge">Ver projeto ↗</span></div></a></article>
@@ -601,6 +601,10 @@ main>.wrap>.lead{
   };
 
   frame.addEventListener('load',sendVisibility);
+  // enquanto a página rola, a roda do mouse continua sendo da página, mesmo sobre o aparelho
+  addEventListener('scroll',()=>{
+    if(inView&&frame.contentWindow)frame.contentWindow.postMessage({type:'iphone-showcase-page-scroll'},'*');
+  },{passive:true});
   addEventListener('message',event=>{
     if(event.source===frame.contentWindow&&event.data?.type==='iphone-showcase-ready'){
       sendVisibility();
@@ -812,6 +816,5 @@ buildProjectRubberSegment();
 
 <script type="module" src="../assets/showcase-playback.mjs?v=20261202-viewport-video"></script>
 <script type="module" src="../assets/projetos-encaixe.mjs?v=20261202-v1"></script>
-<script type="module" src="../assets/projetos-cena.mjs?v=20261206-visual-v1"></script>
 <script defer src="../assets/ms-fundo.js?v=20261206-visual-v1" data-fundo-host="main" data-fundo-after=".projects-shader" data-spot="#grid > .card"></script>
 </body></html>
