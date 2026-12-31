@@ -73,7 +73,7 @@ controls.addEventListener('end',()=>{
   if(reducedMotion)return;
   retomar=setTimeout(()=>{
     if(state.camera!=='free')return;
-    volta={inicio:performance.now(),pos:camera.position.clone(),quat:camera.quaternion.clone(),fov:camera.fov};
+    guardarPartida();
     ensureAutoplay();
   },RETOMAR_MS);
 });
@@ -100,6 +100,52 @@ viewport.addEventListener('wheel',event=>{
   const limite=fora?d>=controls.maxDistance*.995:d<=controls.minDistance*1.005;
   if(limite||performance.now()-rolagemDaPagina<350||!sobreAparelho(event))event.stopPropagation();
 },{capture:true,passive:true});
+
+// O zoom para rente à superfície: a câmera não entra no aparelho.
+const METADE=[.0393,.082,.0117],RENTE=.016;
+const eixo=new THREE.Vector3(),centro=new THREE.Vector3(),meio=new THREE.Vector3(),giro=new THREE.Quaternion();
+// Distância de `origem` até sair do aparelho, seguindo `direcao` (unitária).
+function saidaDoAparelho(origem,direcao){
+  phoneTilt.getWorldQuaternion(giro).invert();
+  phoneTilt.getWorldPosition(meio);
+  eixo.copy(direcao).applyQuaternion(giro);
+  centro.copy(origem).sub(meio).applyQuaternion(giro);
+  let saida=1;
+  for(let i=0;i<3;i++){
+    const d=eixo.getComponent(i);
+    if(Math.abs(d)>1e-4)saida=Math.min(saida,(Math.sign(d)*METADE[i]-centro.getComponent(i))/d);
+  }
+  return Math.max(0,saida);
+}
+const rumo=new THREE.Vector3();
+function limitarZoom(){
+  if(folga===1||state.camera!=='free'||!phoneTilt)return;
+  rumo.copy(camera.position).sub(controls.target).normalize();
+  controls.minDistance=Math.max(.008,saidaDoAparelho(controls.target,rumo)+RENTE);
+}
+// Volta ao filme contornando o aparelho, com ele sempre no quadro, em vez de atravessá-lo.
+const polo=new THREE.Spherical(),olhar=new THREE.Matrix4(),mira=new THREE.Quaternion(),nucleo=new THREE.Vector3(),reto=new THREE.Quaternion();
+function mirar(posicao){return mira.setFromRotationMatrix(olhar.lookAt(posicao,nucleo,camera.up));}
+function guardarPartida(){
+  phoneTilt.getWorldPosition(nucleo);
+  volta={inicio:performance.now(),fov:camera.fov,
+    polo:new THREE.Spherical().setFromVector3(rumo.copy(camera.position).sub(nucleo)),
+    desvio:mirar(camera.position).clone().invert().multiply(camera.quaternion)};
+}
+function contornar(k){
+  phoneTilt.getWorldPosition(nucleo);
+  const desvio=mirar(camera.position).clone().invert().multiply(camera.quaternion);
+  polo.setFromVector3(rumo.copy(camera.position).sub(nucleo));
+  const curva=Math.atan2(Math.sin(polo.theta-volta.polo.theta),Math.cos(polo.theta-volta.polo.theta));
+  polo.set(THREE.MathUtils.lerp(volta.polo.radius,polo.radius,k),THREE.MathUtils.lerp(volta.polo.phi,polo.phi,k),volta.polo.theta+curva*k);
+  rumo.setFromSphericalCoords(1,polo.phi,polo.theta);
+  const raio=Math.max(polo.radius,saidaDoAparelho(nucleo,rumo)+RENTE*4*k*(1-k));
+  camera.position.copy(nucleo).addScaledVector(rumo,raio);
+  // O desvio do zoom (lentes, detalhe) some logo no começo; o enquadramento do filme entra aos poucos.
+  camera.quaternion.copy(mirar(camera.position))
+    .multiply(volta.desvio.clone().slerp(reto,Math.min(1,k*3)))
+    .multiply(reto.clone().slerp(desvio,k));
+}
 
 const pmrem=new THREE.PMREMGenerator(renderer);
 const env=new RoomEnvironment();
@@ -147,8 +193,7 @@ function cameraStep(snap=false){
     camera.fov=abertura(filmCamera.fov,Math.max(1,(16/9)/aspecto));
     if(volta){
       const t=Math.min(1,(performance.now()-volta.inicio)/1600),k=t*t*(3-2*t);
-      camera.position.lerpVectors(volta.pos,camera.position,k);
-      camera.quaternion.slerpQuaternions(volta.quat,camera.quaternion.clone(),k);
+      contornar(k);
       camera.fov=THREE.MathUtils.lerp(volta.fov,camera.fov,k);
       if(t===1)volta=null;
     }
@@ -393,7 +438,10 @@ renderer.setAnimationLoop(now=>{
     drawState();
   }
   cameraStep();
-  if(state.camera!=='cinematic')controls.update();
+  if(state.camera!=='cinematic'){
+    limitarZoom();
+    controls.update();
+  }
   renderer.render(scene,camera);
 });
 renderer.domElement.addEventListener('webglcontextlost',event=>{
