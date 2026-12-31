@@ -71,9 +71,8 @@
     document.addEventListener('click', e => {
       const card = e.target.closest?.('#msServices3dShell .ms3d-card');
       if (!card) return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      window.open(SERVICES_URL, '_blank', 'noopener');
+      // Let the anchor preserve the category and native keyboard/modifier behavior.
+      e.stopPropagation();
     }, true);
   }
 
