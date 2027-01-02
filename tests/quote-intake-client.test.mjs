@@ -7,7 +7,7 @@ import { TextEncoder } from "node:util";
 
 const source = fs.readFileSync(new URL("../assets/quote-intake.js", import.meta.url), "utf8");
 
-function createHarness({ email = "cliente.teste@example.test", marketing = false, consent = false, attribution, response, deferFetch = false, hasService = true, popupBlocked = false } = {}) {
+function createHarness({ email = "cliente.teste@example.test", marketing = false, consent = false, attribution, response, deferFetch = false, hasService = true, popupBlocked = false, multipleServices = false } = {}) {
   const values = {
     clientName: "Cliente Fictício",
     clientEmail: email,
@@ -48,9 +48,18 @@ function createHarness({ email = "cliente.teste@example.test", marketing = false
     querySelector(selector) {
       if (selector === "strong") return { textContent: "Arte avulsa para post ou story" };
       if (selector === ".qty span") return { textContent: "2" };
+      if (selector === "small") return { textContent: "Social Media · A partir de R$ 50,00" };
       return null;
     },
   };
+  const secondItem = { querySelector(selector) {
+    return ({
+      strong: { textContent: "Modelo 3D de produto" },
+      ".qty span": { textContent: "1" },
+      small: { textContent: "3D · A partir de R$ 100,00" },
+    })[selector] || null;
+  } };
+  const total = { textContent: hasService ? (multipleServices ? "Estimativa inicial: R$ 200,00" : "Estimativa inicial: R$ 100,00") : "" };
   const session = new Map();
   let fetchCalls = 0;
   const posted = [];
@@ -94,9 +103,9 @@ function createHarness({ email = "cliente.teste@example.test", marketing = false
   };
   const document = {
     getElementById(id) {
-      return ({ drawer, newQuote, sendBtn: send, whatsappFallback: whatsapp, retryQuote: retry, quoteFeedback: status })[id] || controls[id] || null;
+      return ({ drawer, newQuote, sendBtn: send, whatsappFallback: whatsapp, retryQuote: retry, quoteFeedback: status, total })[id] || controls[id] || null;
     },
-    querySelectorAll(selector) { if(selector.startsWith("#items button"))return [quantity]; return selector === "#items .item" && hasService ? [item] : []; },
+    querySelectorAll(selector) { if(selector.startsWith("#items button"))return [quantity]; return selector === "#items .item" && hasService ? (multipleServices ? [item, secondItem] : [item]) : []; },
   };
   const context = {
     window, document, crypto: webcrypto, TextEncoder, fetch: fakeFetch,
@@ -164,9 +173,14 @@ test("successful request stores the protocol and analytics contain no e-mail or 
   assert.equal(h.popups[0].opener, null);
   const url = new URL(h.opened[0]);
   assert.equal(url.hostname, "wa.me");
-  assert.match(url.searchParams.get("text"), /MS-0123456789ABCDEF0123456789ABCDEF/);
-  assert.doesNotMatch(url.searchParams.get("text"), /cliente\.teste|briefing|Cliente Fictício/i);
-  assert.match(h.status.textContent, /envie no WhatsApp/i);
+  const message = url.searchParams.get("text");
+  assert.match(message, /Quero solicitar um orçamento/);
+  assert.match(message, /Arte avulsa para post ou story — 2x — A partir de R\$ 50,00/);
+  assert.match(message, /Estimativa inicial: R\$ 100,00/);
+  assert.match(message, /Nome: Cliente Fictício/);
+  assert.match(message, /Detalhes: Briefing fictício/);
+  assert.doesNotMatch(message, /MS-0123456789ABCDEF0123456789ABCDEF|cliente\.teste|consentimento/i);
+  assert.match(h.status.textContent, /envie pelo WhatsApp/i);
   assert.doesNotMatch(JSON.stringify(h.events), /cliente\.teste|fictício|Marca de Teste/i);
   assert.equal(h.send.hidden, true);
 });
@@ -208,7 +222,9 @@ test("blocked pop-up keeps the saved request and gives an explicit WhatsApp acti
   assert.equal(h.opened.length, 0);
   assert.deepEqual(h.events.map((e) => e.name), ["quote_submit", "ads"]);
   h.whatsapp.onclick();
-  assert.match(new URL(h.opened[0]).searchParams.get("text"), /MS-0123456789ABCDEF0123456789ABCDEF/);
+  const message = new URL(h.opened[0]).searchParams.get("text");
+  assert.match(message, /Arte avulsa para post ou story/);
+  assert.doesNotMatch(message, /MS-0123456789ABCDEF0123456789ABCDEF/);
   assert.deepEqual(h.events.map((e) => e.name), ["quote_submit", "ads", "whatsapp_click"]);
   assert.equal(h.fetchCount(), 1);
 });
@@ -283,4 +299,23 @@ test("a failed request leaves the cart editable", async () => {
   assert.equal(h.drawer["data-locked"], false);
   assert.equal(h.newQuote.hidden, true);
   assert.equal(h.whatsapp.hidden, false);
+});
+
+test("custom WhatsApp message includes every displayed service, quote estimate and briefing without email or protocol", async () => {
+  const h = createHarness({ email: "", multipleServices: true });
+  h.controls.details.value = "Foto & vídeo — revisão?";
+  await h.send.onclick();
+  const message = new URL(h.opened[0]).searchParams.get("text");
+  assert.match(message, /Arte avulsa para post ou story — 2x/);
+  assert.match(message, /Modelo 3D de produto — 1x/);
+  assert.match(message, /Estimativa inicial: R\$ 200,00/);
+  assert.match(message, /Marca de Teste/);
+  assert.match(message, /Prazo desejado: Sem prazo/);
+  assert.match(message, /Foto & vídeo — revisão\?/);
+  assert.doesNotMatch(message, /MS-[A-F0-9]{32}/);
+  assert.deepEqual(h.posted[0].services, [{ name: "Arte avulsa para post ou story", quantity: 2 }, { name: "Modelo 3D Produto", quantity: 1 }]);
+  // The retry button must use the original saved message, not changed form data.
+  h.controls.details.value = "não deve aparecer";
+  h.whatsapp.onclick();
+  assert.equal(new URL(h.opened[1]).searchParams.get("text"), message);
 });
